@@ -1,5 +1,5 @@
 # Nome do executável final
-TARGET = mercado
+TARGET = Server
  
 # Compilador
 CXX = g++
@@ -9,9 +9,7 @@ SRC_DIR = src
 INC_DIR = include
 BUILD_DIR = build
  
-CXXFLAGS = -Wall -Wextra -std=c++17 -I$(INC_DIR)
- 
-LDFLAGS = -lsqlite3
+CXXFLAGS = -Wall -Wextra -std=c++17 -I$(INC_DIR) -g
  
 # Busca todos os arquivos .cpp dentro de src/
 SRCS = $(wildcard $(SRC_DIR)/*.cpp)
@@ -23,25 +21,25 @@ OBJS = $(SRCS:$(SRC_DIR)/%.cpp=$(BUILD_DIR)/%.o)
 all: directories $(TARGET)
  
 directories:
-    @mkdir -p $(BUILD_DIR)
+	@mkdir -p $(BUILD_DIR)
  
 # Regra para criar o executável
 $(TARGET): $(OBJS)
-    @echo "Linkando..."
-    $(CXX) $(OBJS) -o $(TARGET) $(LDFLAGS)
-    @echo "Build completo: $(TARGET)"
+	@echo "Linkando..."
+	$(CXX) $(OBJS) -o $(TARGET)
+	@echo "Build completo: $(TARGET)"
  
 # Regra para compilar cada .cpp em .o
 $(BUILD_DIR)/%.o: $(SRC_DIR)/%.cpp
-    @echo "Compilando $<..."
-    $(CXX) $(CXXFLAGS) -c $< -o $@
+	@echo "Compilando $<..."
+	$(CXX) $(CXXFLAGS) -c $< -o $@
  
 # Limpar
 clean:
-    @echo "Limpando build..."
-    rm -rf $(BUILD_DIR)
+	@echo "Limpando build..."
+	rm -rf $(BUILD_DIR) $(TARGET)
  
 # Rodar
 run: all
-    @echo "Executando..."
-    ./$(TARGET)
+	@echo "Executando..."
+	./$(TARGET)

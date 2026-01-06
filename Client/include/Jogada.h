@@ -1,0 +1,52 @@
+#pragma once
+#include <iostream>
+
+#define   TAM_TABULEIRO  8
+#define   PECAS_BRANCAS 'W'
+#define   PECAS_PRETAS  'B'
+
+class Jogada
+{
+    private:  
+        char    jogador;
+        int     select_i;
+        int     select_j;
+        int     posi_inicio;
+        int     posj_inicio;
+        int     posi_destino;
+        int     posj_destino;
+        bool    captura;
+
+
+    public:
+        Jogada(/* args */);
+        
+        void addI();
+        void dimI();
+        void addJ();
+        void dimJ();
+        void setI(int i);
+        void setJ(int j);
+        int  getI();
+        int  getJ();
+
+        bool getCaptura();
+        void setCaptura(bool captura);
+
+        void setInicio(int posicao_i);
+        void setJnicio(int posicao_j);
+        void setIdestino(int posicao_i);
+        void setJdestino(int posicao_j);
+
+
+        void alteraJogador();
+        
+        char getJogador() const;
+
+        int  getPosi_inicio()  const;
+        int  getPosj_inicio()  const;
+        int  getPosi_destino() const;
+        int  getPosj_destino() const;
+
+
+};

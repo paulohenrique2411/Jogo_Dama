@@ -6,6 +6,9 @@ Conexao::Conexao(){
     iniciaServ();
 }
 
+Conexao::~Conexao(){
+    fecharConexoes();
+}
 
 
 void Conexao::iniciaServ(){
@@ -16,7 +19,7 @@ void Conexao::iniciaServ(){
     m_socket_escuta = socket(AF_INET, SOCK_STREAM, 0);
 
     if(m_socket_escuta == 0){
-        perror("Erro ao criar o socket de escuta.");
+        perror("[ERROR] Erro ao criar o socket de escuta.");
         exit(EXIT_FAILURE);
     }
 
@@ -29,35 +32,28 @@ void Conexao::iniciaServ(){
     ret = bind(m_socket_escuta, (struct sockaddr*)&endereco_servidor, sizeof(endereco_servidor));
 
     if(ret < 0){
-        perror("falha ao tentar realizar o bind.");
+        perror("[ERROR] falha ao tentar realizar o bind.");
         exit(EXIT_FAILURE);
     }
 
     listen(m_socket_escuta, MAXCON);
 
+    cout << "[INFO] Servidor Iniciado com Sucesso\n";
 }
 
-bool Conexao::novaConexao(char peca){
+int Conexao::novaConexao(){
 
-    sockaddr_in endereco_cliente;
-    socklen_t client_size =sizeof(endereco_cliente);
+    sockaddr_in endereco_jogador;
+    socklen_t client_size =sizeof(endereco_jogador);
     
-    int socket_client = accept(m_socket_escuta, (struct sockaddr*)&endereco_cliente, &client_size);
+    int socket_client = accept(m_socket_escuta, (struct sockaddr*)&endereco_jogador, &client_size);
 
     if(socket_client < 0){
-        perror("Falha ao tentar aceitar a conexão do cliente");
-        return false;
+        perror("[ERROR] Falha ao tentar aceitar a conexão do jogador");
+        return {};
     }
 
-    cout << "Conexão do jogador das peças " << peca << " realizada com sucesso.";
-
-    return true;
-    // if(m_jogadores.size() + 1 < 3){
-
-    // }else{
-    //     perror("A quantidade de jogadores possiveis foi excedida para essa partida.");
-    //     return false;
-    // }
+    return socket_client;
 
 }
 
@@ -69,7 +65,7 @@ bool Conexao::send_msg(char jogador, string mensagem){
     int ret = send(socket,mensagem.c_str(), mensagem.length(),0);
 
     if(ret < 0){
-        cout << "Falha ao enviar mensagem para o socket " << socket << endl;
+        cout << "[ERROR] Falha ao enviar mensagem para o socket " << socket << endl;
         fecharConexao(jogador);
         return false;
     }
@@ -81,7 +77,7 @@ bool Conexao::receive_msg(char jogador, string& mensagem){
     recv(m_jogadores[jogador], &mensagem, sizeof(mensagem), 0);
 
     if(mensagem.empty()){
-        cout << "falha ao receber a mensagem do jogador " << jogador << " do socket " << m_jogadores[jogador] << endl;
+        cout << "[ERROR] falha ao receber a mensagem do jogador " << jogador << " do socket " << m_jogadores[jogador] << endl;
         fecharConexao(jogador);
         return false;
     }
@@ -96,37 +92,55 @@ void Conexao::fecharConexao(char jogador){
         close(m_jogadores[jogador]);
         m_jogadores.erase(jogador);
     }else{
-        perror("O jogador com esse caracter não está disponivel.");
+        perror("[INFO] O jogador com esse caracter não está disponivel.");
+    }
+}
+
+void Conexao::fecharConexoes(){
+
+    if(m_jogadores.size() > 0){
+        for (auto [key, socket] : m_jogadores)
+        {
+            close(socket);
+            m_jogadores.erase(key);
+        }        
     }
 }
 
 bool Conexao::conexaoJogadores(){
 
-    vector<struct pollfd> fds;
+    cout << "[INFO] Aguardando jogadores realizarem a conexão\n";
+   while (m_jogadores.size() < 2)
+   {
+        int socket_jogador = novaConexao();
 
-    struct pollfd pfd;
-    pfd.fd = m_socket_escuta;
-    pfd.events = POLLIN;
+        
+        if(!addConexao(socket_jogador)) return false;
+        
+   }
+   
+   return true;
+}
 
-    fds.push_back(pfd);
+bool Conexao::addConexao(const int socket_jogador){
 
-    while(m_jogadores.size() < 1){
-
-
-        int poll_count = poll(fds.data(), fds.size(), -1);
-
-        if(poll_count < 0){
-            perror("erro ao tentar realizar o evento de polling.");
-            return false;
+    if(m_jogadores.size() + 1 < 3){
+    
+        if (m_jogadores.size() == 1 )
+        {
+            m_jogadores.insert({PECAS_PRETAS, socket_jogador});
+            cout << "[INFO] Conexão do jogador das peças " << PECAS_PRETAS << " realizada com sucesso.\n";
+            send_msg(PECAS_BRANCAS,to_string(PECAS_BRANCAS));
+        }else{
+            m_jogadores.insert({PECAS_BRANCAS, socket_jogador});
+            cout << "[INFO] Conexão do jogador das peças " << PECAS_BRANCAS << " realizada com sucesso.\n";
+            send_msg(PECAS_PRETAS, to_string(PECAS_PRETAS));
         }
 
-        if(fds[0].revents & POLLIN){
+    }else{
+        perror("[INFO] Houve uma tenativa de conexão porém a quantidade de jogadores possiveis foi excedida para essa partida.\n");
+        return false;
+    }
 
-            struct sockaddr_in endereco_cliente;
-            socklen_t cliente_len = sizeof(endereco_cliente);
-            int socket_cliente
-        }
-
-
-    } 
+    return true;
 }
