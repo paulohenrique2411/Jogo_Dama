@@ -247,12 +247,14 @@ bool Tabuleiro::validaJogada_des(Jogada& j)
             {
         
                 if ((m_tabuleiro[j.getPosi_inicio() + (i * direcao_i)][j.getPosj_inicio() + (i * direcao_j)] == POS_PRETAS ||
-                m_tabuleiro[j.getPosi_inicio() + (i * direcao_i)][j.getPosj_inicio() + ( i * direcao_j)] == DAMAS_PRETAS))
+                m_tabuleiro[j.getPosi_inicio() + (i * direcao_i)][j.getPosj_inicio() + ( i * direcao_j)] == DAMAS_PRETAS) &&
+                (j.getPosi_inicio() + (i * direcao_i)) < (j.getI() * direcao_i) &&  (j.getPosj_inicio() + ( i * direcao_j)) < (j.getJ() * direcao_j))
                 {
                     pos_para_captura.push_back({j.getPosi_inicio() + (i * direcao_i), j.getPosj_inicio() + (i * direcao_j)});
                     j.setCaptura(true);
                 }else if((m_tabuleiro[j.getPosi_inicio() + (i * direcao_i)][j.getPosj_inicio() + (i * direcao_j)] == POS_BRANCAS ||
-                    m_tabuleiro[j.getPosi_inicio() + (i * direcao_i)][j.getPosj_inicio() + ( i * direcao_j)] == DAMAS_BRANCAS)){
+                    m_tabuleiro[j.getPosi_inicio() + (i * direcao_i)][j.getPosj_inicio() + ( i * direcao_j)] == DAMAS_BRANCAS) &&
+                    (j.getPosi_inicio() + (i * direcao_i)) < (j.getI() * direcao_i) &&  (j.getPosj_inicio() + ( i * direcao_j)) < (j.getJ() * direcao_j)){
                     return false;
                 }
 
@@ -304,12 +306,14 @@ bool Tabuleiro::validaJogada_des(Jogada& j)
             {
         
                 if ((m_tabuleiro[j.getPosi_inicio() + (i * direcao_i)][j.getPosj_inicio() + (i * direcao_j)] == POS_BRANCAS ||
-                m_tabuleiro[j.getPosi_inicio() + (i * direcao_i)][j.getPosj_inicio() + ( i * direcao_j)] == DAMAS_BRANCAS))
+                m_tabuleiro[j.getPosi_inicio() + (i * direcao_i)][j.getPosj_inicio() + ( i * direcao_j)] == DAMAS_BRANCAS) &&
+                (j.getPosi_inicio() + (i * direcao_i)) < (j.getI() * direcao_i) &&  (j.getPosj_inicio() + ( i * direcao_j)) < (j.getJ() * direcao_j))
                 {
                     pos_para_captura.push_back({j.getPosi_inicio() + (i * direcao_i), j.getPosj_inicio() + (i * direcao_j)});
                     j.setCaptura(true);
                 }else if((m_tabuleiro[j.getPosi_inicio() + (i * direcao_i)][j.getPosj_inicio() + (i * direcao_j)] == POS_PRETAS ||
-                    m_tabuleiro[j.getPosi_inicio() + (i * direcao_i)][j.getPosj_inicio() + ( i * direcao_j)] == DAMAS_PRETAS)){
+                    m_tabuleiro[j.getPosi_inicio() + (i * direcao_i)][j.getPosj_inicio() + ( i * direcao_j)] == DAMAS_PRETAS) &&
+                (j.getPosi_inicio() + (i * direcao_i)) < (j.getI() * direcao_i) &&  (j.getPosj_inicio() + ( i * direcao_j)) < (j.getJ() * direcao_j)){
                     return false;
                 }
 
