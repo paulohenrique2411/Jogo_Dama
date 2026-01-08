@@ -68,6 +68,8 @@ while (true)
     }else{
         if(!c->recv_jogada(*j)) return;
 
+        if(tab->validaCapturaAll(*j)) j->setCaptura(true);
+
         if(tab->validaJogada_des(*j)){
 
         tab->alteraTabuleiro(*j);
