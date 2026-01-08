@@ -119,6 +119,8 @@ void Movimentacao::selecionarPosicao(){
             {
                  desativaModoRaw();
 
+                 tab->verificarDama();
+
                 if(tab->validaCapturaAll(*j)) j->setCaptura(true);
 
                  if(!pos_selecionada && tab->validaJogada_ini(*j)){
@@ -163,8 +165,6 @@ void Movimentacao::selecionarPosicao(){
                     pos_selecionada = false;
                     continue;
                 }
-
-                 tab->verificarDama();
 
                  return;
 

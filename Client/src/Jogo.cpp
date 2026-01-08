@@ -67,6 +67,8 @@ while (true)
         minhavez = false;
     }else{
         if(!c->recv_jogada(*j)) return;
+        
+        tab->verificarDama();
 
         if(tab->validaCapturaAll(*j)) j->setCaptura(true);
 
