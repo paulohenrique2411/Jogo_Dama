@@ -94,6 +94,10 @@ void Jogada::alteraJogador(){
     
 }
 
+void Jogada::setJogador(const char& jogador){
+    this->jogador = jogador;
+}
+
 char Jogada::getJogador() const{
     return jogador;
 }

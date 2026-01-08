@@ -10,6 +10,16 @@ Conexao::~Conexao(){
     fecharConexoes();
 }
 
+template <typename T>
+string Conexao::s(T texto){
+
+    stringstream ss;
+
+    ss << texto;
+
+    return  ss.str();
+}
+
 
 void Conexao::iniciaServ(){
 
@@ -58,8 +68,10 @@ int Conexao::novaConexao(){
 }
 
 
-bool Conexao::send_msg(char jogador, string mensagem){
+bool Conexao::send_msg(string jogador, string mensagem){
     
+    if(m_jogadores.find(jogador) == m_jogadores.end()) return false;
+
     int socket = m_jogadores[jogador];
 
     int ret = send(socket,mensagem.c_str(), mensagem.length(),0);
@@ -70,23 +82,36 @@ bool Conexao::send_msg(char jogador, string mensagem){
         return false;
     }
     
+    cout << "Mensagem enviada para o socket " << m_jogadores[jogador] << " :" << mensagem << endl;
+    
+
     return true;
 }
 
-bool Conexao::receive_msg(char jogador, string& mensagem){
-    recv(m_jogadores[jogador], &mensagem, sizeof(mensagem), 0);
+bool Conexao::receive_msg(string jogador, string& mensagem){
 
-    if(mensagem.empty()){
+    if(m_jogadores.find(jogador) == m_jogadores.end()) return false;
+
+    char buffer[256] = {};
+
+    int bytes = recv(m_jogadores[jogador], buffer, sizeof(buffer) - 1, 0);
+
+    if(bytes <= 0){
         cout << "[ERROR] falha ao receber a mensagem do jogador " << jogador << " do socket " << m_jogadores[jogador] << endl;
         fecharConexao(jogador);
         return false;
     }
+
+    mensagem = string(buffer);
+
+    cout << "Mensagem recebida do socket " << m_jogadores[jogador] << " :" << mensagem << endl;
+
     return true;
 }
 
 
 
-void Conexao::fecharConexao(char jogador){
+void Conexao::fecharConexao(string jogador){
 
     if(m_jogadores.count(jogador)){
         close(m_jogadores[jogador]);
@@ -102,9 +127,9 @@ void Conexao::fecharConexoes(){
         for (auto [key, socket] : m_jogadores)
         {
             close(socket);
-            m_jogadores.erase(key);
         }        
     }
+    m_jogadores.clear();
 }
 
 bool Conexao::conexaoJogadores(){
@@ -118,7 +143,8 @@ bool Conexao::conexaoJogadores(){
         if(!addConexao(socket_jogador)) return false;
         
    }
-   
+   send_msg(s(PECAS_BRANCAS),s(PECAS_BRANCAS));
+   send_msg(s(PECAS_PRETAS), s(PECAS_PRETAS));
    return true;
 }
 
@@ -126,15 +152,14 @@ bool Conexao::addConexao(const int socket_jogador){
 
     if(m_jogadores.size() + 1 < 3){
     
-        if (m_jogadores.size() == 1 )
+        if (m_jogadores.size() == 0 )
         {
-            m_jogadores.insert({PECAS_PRETAS, socket_jogador});
-            cout << "[INFO] Conexão do jogador das peças " << PECAS_PRETAS << " realizada com sucesso.\n";
-            send_msg(PECAS_BRANCAS,to_string(PECAS_BRANCAS));
-        }else{
-            m_jogadores.insert({PECAS_BRANCAS, socket_jogador});
+            cout << socket_jogador << endl;
+            m_jogadores.insert({s(PECAS_BRANCAS), socket_jogador});
             cout << "[INFO] Conexão do jogador das peças " << PECAS_BRANCAS << " realizada com sucesso.\n";
-            send_msg(PECAS_PRETAS, to_string(PECAS_PRETAS));
+        }else{
+            m_jogadores.insert({s(PECAS_PRETAS), socket_jogador});
+            cout << "[INFO] Conexão do jogador das peças " << PECAS_PRETAS << " realizada com sucesso.\n";
         }
 
     }else{

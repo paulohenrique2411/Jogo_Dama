@@ -9,53 +9,107 @@ Jogo::Jogo(Conexao* c): c(c){
 
 void Jogo::inicioJogo(){
 
+    string jogador;
     string resposta;
 
-    c->receive_msg(resposta);
+    if(!c->receive_msg(jogador)) return;
+
+    system("clear");
 
     msgInicio();
 
+    cin >> resposta;
+    c->send_msg(resposta);
 
-    if (resposta[0] == PECAS_BRANCAS)
-    {
-        resposta = {};
-        cin >> resposta;
-
-        c->send_msg(resposta);
-
-        if(toupper(resposta[0]) == NAO){
-            cout << "Obrigado por jogar :) \n";
-            return;
-        }
-
-        resposta = {};
-        c->receive_msg(resposta);
-
-        if(toupper(resposta[0]) == NAO){
-            cout << "O outro jogador não quis jogador :( \n";
-            return;
-        }
-    }else{
-        resposta = {};
-        cin >> resposta;
-        c->send_msg(resposta);
-
-        if(toupper(resposta[0]) == NAO){
-            cout << "Obrigado por jogar :) \n";
-            return;
-        }
-
-        resposta = {};
-        c->receive_msg(resposta);
-
-        if(toupper(resposta[0]) == NAO){
-            cout << "O outro jogador não quis jogador :( \n";
-            return;
-        }
-
+    if(toupper(resposta[0]) == NAO){
+        cout << "Obrigado por jogar :) \n";
+        return;
     }
+
+    resposta = {};
+    if(!c->receive_msg(resposta)) return;
+
+    if(toupper(resposta[0]) == NAO){
+        cout << "O outro jogador não quis jogador :( \n";
+        return;
+    }
+
         
 
-    
+    fluxoJogo(jogador[0]);
+
+    return;
+}
+
+
+void Jogo::fluxoJogo(const char& jogador){
+
+Jogada*             j = new Jogada;
+Tabuleiro*          tab = new Tabuleiro;
+bool                minhavez;
+
+minhavez = (jogador == PECAS_BRANCAS)? true : false;
+
+j->setJogador(jogador);
+
+Movimentacao mov(tab, j, c);
+
+tab->limpaTela();
+msgJogadorVez(j->getJogador());
+tab->mostraTabuleiro(j->getJogador());
+SINALIZA
+
+
+while (true)
+{
+    if(minhavez){
+        mov.selecionarPosicao();
+        minhavez = false;
+    }else{
+        if(!c->recv_jogada(*j)) return;
+
+        if(tab->validaJogada_des(*j)){
+
+        tab->alteraTabuleiro(*j);
+
+        if(j->getCaptura() && tab->validaCaptura(*j)){
+                tab->limpaTela();
+                msgCaptura(j->getJogador());
+                tab->mostraTabuleiro(jogador);
+                tab->ultimaJogada(*j);
+                SINALIZA
+                minhavez = false;
+            }else{
+                j->setCaptura(false);
+                j->setJogador(jogador);
+                tab->limpaTela();
+                msgJogadorVez();
+                tab->mostraTabuleiro(jogador);
+                tab->ultimaJogada(*j);
+                minhavez = true;
+            }
+            
+        }else if(j->getCaptura()){
+            tab->limpaTela();
+            msgCapturarNv(j->getJogador());
+            tab->mostraTabuleiro(jogador);
+            SINALIZA
+            continue;
+        }else{
+            tab->limpaTela();
+            msgJogadaInv(j->getJogador());
+            tab->mostraTabuleiro(jogador);
+            SINALIZA
+            continue;
+        }
+        j->setJogador(jogador);
+        minhavez = true;
+    }
+}
+
+
+delete j;
+delete tab;
+
 
 }

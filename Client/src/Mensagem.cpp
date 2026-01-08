@@ -18,17 +18,23 @@ void Mensagem::msgCaptura(const char& jogador){
 void Mensagem::msgCapturarNv(const char& jogador){
     if(jogador == PECAS_BRANCAS){
         SINALIZA
-        cout << "          Jogador da peças " <<  NOME_JOGADOR_W << " precisa comer as peças " << NOME_JOGADOR_B << endl;
+        cout << "          Jogador da peças " <<  NOME_JOGADOR_W << " tentou jogar sem capturar as peças " << NOME_JOGADOR_B << endl;
         SINALIZA
     }else{
         SINALIZA
-        cout << "          Jogador da peças " <<  NOME_JOGADOR_B << " precisa comer as peças " << NOME_JOGADOR_W << endl;
+        cout << "          Jogador da peças " <<  NOME_JOGADOR_B << " tentou jogar sem capturar as peças " << NOME_JOGADOR_W << endl;
         SINALIZA
     }
 }
 
+void Mensagem::msgCapturarNv(){
+        SINALIZA
+        cout << "          Você precisa comer uma das peças do oponente"  << endl;
+        SINALIZA
+}
+
 void Mensagem::msgJogadorVez(const char& jogador){
-    if(jogador == PECAS_BRANCAS){
+    if(jogador != PECAS_BRANCAS){
         SINALIZA
         cout << "             Vez do Jogador das peças " << NOME_JOGADOR_W << " fazer a jogada " << endl;
         SINALIZA
@@ -37,6 +43,12 @@ void Mensagem::msgJogadorVez(const char& jogador){
         cout << "             Vez do Jogador das peças " << NOME_JOGADOR_B << " fazer a jogada " << endl;
         SINALIZA
     }
+}
+
+void Mensagem::msgJogadorVez(){
+        SINALIZA
+        cout << "                     SUA VEZ DE FAZER A JOGADA" << endl;
+        SINALIZA
 }
 
 void Mensagem::msgDama(const char& jogador){

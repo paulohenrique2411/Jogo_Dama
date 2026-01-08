@@ -49,7 +49,7 @@ void Tabuleiro::mostraTabuleiro(const char& jogador, Matriz tabuleiro){
 
     if(jogador == PECAS_PRETAS){
 
-        cout << "    ";
+        cout << "              ";
         for (int i = 0; i < TAM_TABULEIRO; i++)
         {
             cout << "  " << letras[i] << "  ";
@@ -57,7 +57,7 @@ void Tabuleiro::mostraTabuleiro(const char& jogador, Matriz tabuleiro){
         cout << endl;
     
         for(int i = 0; i  < TAM_TABULEIRO; i++){
-            cout << "  " << i << " "; 
+            cout << "           " << i << " "; 
             for(int j = 0; j < TAM_TABULEIRO; j++){
 
                 if(tabuleiro[i][j] == POS_BRANCAS || tabuleiro[i][j] == DAMAS_BRANCAS)
@@ -77,6 +77,7 @@ void Tabuleiro::mostraTabuleiro(const char& jogador, Matriz tabuleiro){
         }
     }else{
 
+        cout << "          ";
         for (int i = TAM_TABULEIRO; i > -1 ; i--)
         {
             cout << "  " << letras[i] << "  ";
@@ -84,7 +85,7 @@ void Tabuleiro::mostraTabuleiro(const char& jogador, Matriz tabuleiro){
         cout << endl;
 
         for(int i = TAM_TABULEIRO - 1; i >= 0 ; i--){
-            cout << "  " << i << " "; 
+            cout << "            " << i << " "; 
             for (int j = TAM_TABULEIRO - 1; j >= 0; j--)
             {
                 if(tabuleiro[i][j] == POS_BRANCAS || tabuleiro[i][j] == DAMAS_BRANCAS)
@@ -102,7 +103,77 @@ void Tabuleiro::mostraTabuleiro(const char& jogador, Matriz tabuleiro){
             cout << RESETA_COR << endl;
        }
     }
+}
 
+
+
+void Tabuleiro::mostraTabuleiro(const char& jogador){
+
+    char letras[TAM_TABULEIRO] = {'A','B','C','D','E','F','G','H'};
+
+    
+
+    if(jogador == PECAS_PRETAS){
+
+        cout << "              ";
+        for (int i = 0; i < TAM_TABULEIRO; i++)
+        {
+            cout << "  " << letras[i] << "  ";
+        }
+        cout << endl;
+    
+        for(int i = 0; i  < TAM_TABULEIRO; i++){
+            cout << "            " << i << " "; 
+            for(int j = 0; j < TAM_TABULEIRO; j++){
+
+                if(m_tabuleiro[i][j] == POS_BRANCAS || m_tabuleiro[i][j] == DAMAS_BRANCAS)
+                {
+                    cout << COR_PRETO << COR_BRANCA << m_tabuleiro[i][j];
+
+                }else if(m_tabuleiro[i][j] == POS_PRETAS || m_tabuleiro[i][j] == DAMAS_PRETAS)
+                {
+                    cout << COR_CIANO << m_tabuleiro[i][j];
+                
+                }else{
+                    cout << RESETA_COR << m_tabuleiro[i][j];
+                }
+                
+            }
+            cout << RESETA_COR << endl;
+        }
+    }else{
+
+        cout << "          ";
+        for (int i = TAM_TABULEIRO; i > -1 ; i--)
+        {
+            cout << "  " << letras[i] << "  ";
+        }
+        cout << endl;
+
+        for(int i = TAM_TABULEIRO - 1; i >= 0 ; i--){
+            cout << "            " << i << " "; 
+            for (int j = TAM_TABULEIRO - 1; j >= 0; j--)
+            {
+                if(m_tabuleiro[i][j] == POS_BRANCAS || m_tabuleiro[i][j] == DAMAS_BRANCAS)
+                {
+                    cout << COR_PRETO << COR_BRANCA << m_tabuleiro[i][j];
+
+                }else if(m_tabuleiro[i][j] == POS_PRETAS || m_tabuleiro[i][j] == DAMAS_PRETAS)
+                {
+                    cout << COR_CIANO << m_tabuleiro[i][j];
+                
+                }else{
+                    cout << RESETA_COR << m_tabuleiro[i][j];
+                }
+            }
+            cout << RESETA_COR << endl;
+       }
+    }
+
+}
+
+void Tabuleiro::limpaTela(){
+    system("clear");
 }
 
 bool Tabuleiro::validaJogada_ini(Jogada j) const
@@ -322,7 +393,7 @@ bool Tabuleiro::validaCaptura(Jogada& jo){
                 dir_i = direcoes[i][0];
                 dir_j = direcoes[i][1];
 
-                if(validaLimite(dir_i * LIMITE_SIMPLES + jo.getPosi_destino() , dir_i * LIMITE_SIMPLES + jo.getPosi_destino())){
+                if(validaLimite(dir_i * LIMITE_SIMPLES + jo.getPosi_destino() , dir_j * LIMITE_SIMPLES + jo.getPosj_destino())){
 
                     if(m_tabuleiro[(dir_i + jo.getPosi_destino())][(dir_j + jo.getPosj_destino())] == POS_PRETAS && 
                         m_tabuleiro[(dir_i * LIMITE_SIMPLES + jo.getPosi_destino())][(dir_j * LIMITE_SIMPLES + jo.getPosj_destino())] == POS_VAZIO ){
@@ -341,7 +412,7 @@ bool Tabuleiro::validaCaptura(Jogada& jo){
 
                 for (int limite = 1; limite < TAM_TABULEIRO; limite++)
                 {
-                    if(validaLimite((dir_i * limite) + dir_i + jo.getPosi_destino() , (dir_i * limite) + dir_j + jo.getPosi_destino())){
+                    if(validaLimite((dir_i * limite) + dir_i + jo.getPosi_destino() , (dir_j * limite) + dir_j + jo.getPosj_destino())){
 
                         if(m_tabuleiro[((dir_i * limite) + jo.getPosi_destino())][((dir_j * limite) + jo.getPosj_destino())] == POS_PRETAS && 
                             m_tabuleiro[((dir_i * limite) + dir_i + jo.getPosi_destino())][((dir_j * limite) + dir_j + jo.getPosj_destino())] == POS_VAZIO ){
@@ -357,23 +428,159 @@ bool Tabuleiro::validaCaptura(Jogada& jo){
         }
     
     }else if(jo.getJogador() == PECAS_PRETAS){
-        for (int i = 0; i < 4; i++)
-        {
-            dir_i = direcoes[i][0];
-            dir_j = direcoes[i][1];
 
-                if( validaLimite(dir_i * LIMITE_SIMPLES + jo.getPosi_destino() , dir_i * LIMITE_SIMPLES + jo.getPosi_destino()) ){
+        if(m_tabuleiro[jo.getPosi_destino()][jo.getPosj_destino()] == POS_PRETAS){
+            for (int i = 0; i < 4; i++)
+            {
+                dir_i = direcoes[i][0];
+                dir_j = direcoes[i][1];
 
-                        if(m_tabuleiro[(dir_i * 1 + jo.getPosi_destino())][(dir_j * 1 + jo.getPosj_destino())] == POS_BRANCAS && 
-                            m_tabuleiro[(dir_i * LIMITE_SIMPLES + jo.getPosi_destino())][(dir_j * LIMITE_SIMPLES + jo.getPosj_destino())] == POS_VAZIO ){
+                    if( validaLimite(dir_i * LIMITE_SIMPLES + jo.getPosi_destino() , dir_j * LIMITE_SIMPLES + jo.getPosj_destino()) ){
+
+                            if(m_tabuleiro[(dir_i * 1 + jo.getPosi_destino())][(dir_j * 1 + jo.getPosj_destino())] == POS_BRANCAS && 
+                                m_tabuleiro[(dir_i * LIMITE_SIMPLES + jo.getPosi_destino())][(dir_j * LIMITE_SIMPLES + jo.getPosj_destino())] == POS_VAZIO ){
+                                jo.setInicio(jo.getPosi_destino());
+                                jo.setJnicio(jo.getPosj_destino());
+                                    return true;
+                            }
+                        }   
+            }
+        }else if(m_tabuleiro[jo.getPosi_destino()][jo.getPosj_destino()] == DAMAS_PRETAS){
+
+            for (int i = 0; i < 4; i++)
+            {
+                dir_i = direcoes[i][0];
+                dir_j = direcoes[i][1];
+
+                for (int limite = 1; limite < TAM_TABULEIRO; limite++)
+                {
+                    if(validaLimite((dir_i * limite) + dir_i + jo.getPosi_destino() , (dir_j * limite) + dir_j + jo.getPosj_destino())){
+
+                        if(m_tabuleiro[((dir_i * limite) + jo.getPosi_destino())][((dir_j * limite) + jo.getPosj_destino())] == POS_BRANCAS && 
+                            m_tabuleiro[((dir_i * limite) + dir_i + jo.getPosi_destino())][((dir_j * limite) + dir_j + jo.getPosj_destino())] == POS_VAZIO ){
                             jo.setInicio(jo.getPosi_destino());
                             jo.setJnicio(jo.getPosj_destino());
                                 return true;
                         }
-                    }   
+                    }
+                }
+                   
+            }
+
         }
+    
     }
     
+
+    return false;
+
+}
+
+bool Tabuleiro::validaCapturaAll(Jogada& jo){
+
+    int     direcoes[4][2] = {{-1,-1},{-1,1},{1,-1},{1,1}};
+    int     dir_i, dir_j;
+
+    if(jo.getJogador() == PECAS_BRANCAS){
+
+        for (int i = 0; i < TAM_TABULEIRO; i++)
+        {
+            for (int j = 0; j < TAM_TABULEIRO; j++)
+            {
+        
+
+        if(m_tabuleiro[i][j] == POS_BRANCAS){
+            for (int di = 0; di < 4; di++)
+            {
+                dir_i = direcoes[di][0];
+                dir_j = direcoes[di][1];
+
+                if(validaLimite(dir_i * LIMITE_SIMPLES + i , dir_j * LIMITE_SIMPLES + j)){
+
+                    if(m_tabuleiro[(dir_i + i)][(dir_j + j)] == POS_PRETAS && 
+                        m_tabuleiro[(dir_i * LIMITE_SIMPLES + i)][(dir_j * LIMITE_SIMPLES + j)] == POS_VAZIO ){
+                            return true;
+                    }
+                }   
+            }
+        }else if(m_tabuleiro[i][j] == DAMAS_BRANCAS){
+
+            for (int i = 0; i < 4; i++)
+            {
+                dir_i = direcoes[i][0];
+                dir_j = direcoes[i][1];
+
+                for (int limite = 1; limite < TAM_TABULEIRO; limite++)
+                {
+                    if(validaLimite((dir_i * limite) + dir_i + i , (dir_j * limite) + dir_j + j)){
+
+                        if(m_tabuleiro[((dir_i * limite) + i)][((dir_j * limite) + j)] == POS_PRETAS && 
+                            m_tabuleiro[((dir_i * limite) + dir_i + i)][((dir_j * limite) + dir_j + j)] == POS_VAZIO ){
+                                return true;
+                        }
+                    }
+                }
+                   
+            }
+
+        }
+
+         }
+            
+        }
+    
+    }else if(jo.getJogador() == PECAS_PRETAS){
+
+        for (int i = 0; i < TAM_TABULEIRO; i++)
+        {
+            for (int j = 0; j < TAM_TABULEIRO; j++)
+            {
+                
+            
+        
+
+        if(m_tabuleiro[i][j] == POS_PRETAS){
+
+        for (int di = 0; di < 4; di++)
+        {
+            dir_i = direcoes[di][0];
+            dir_j = direcoes[di][1];
+
+                if( validaLimite(dir_i * LIMITE_SIMPLES + i , dir_j * LIMITE_SIMPLES + j) ){
+
+                        if(m_tabuleiro[(dir_i * 1 + i)][(dir_j * 1 + j)] == POS_BRANCAS && 
+                            m_tabuleiro[(dir_i * LIMITE_SIMPLES + i)][(dir_j * LIMITE_SIMPLES + j)] == POS_VAZIO ){
+                                return true;
+                        }
+                    }   
+        }
+        }else if(m_tabuleiro[i][j] == DAMAS_PRETAS){
+
+            for (int di = 0; di < 4; di++)
+            {
+                dir_i = direcoes[di][0];
+                dir_j = direcoes[di][1];
+
+                for (int limite = 1; limite < TAM_TABULEIRO; limite++)
+                {
+                    if(validaLimite((dir_i * limite) + dir_i + i , (dir_j * limite) + dir_j + j)){
+
+                        if(m_tabuleiro[((dir_i * limite) + i)][((dir_j * limite) + j)] == POS_BRANCAS && 
+                            m_tabuleiro[((dir_i * limite) + dir_i + i)][((dir_j * limite) + dir_j + j)] == POS_VAZIO ){
+                                return true;
+                        }
+                    }
+                }
+                   
+            }
+
+        }
+        
+        }
+            
+        }
+    
+    }
 
     return false;
 
@@ -386,11 +593,11 @@ void Tabuleiro::alteraTabuleiro(Jogada j){
         if(m_tabuleiro[j.getPosi_inicio()][j.getPosj_inicio()] == POS_BRANCAS){
             m_tabuleiro[j.getPosi_inicio()][j.getPosj_inicio()] = POS_VAZIO;
             m_tabuleiro[j.getPosi_destino()][j.getPosj_destino()] = POS_BRANCAS;
-            mostraTabuleiro(j.getJogador(), m_tabuleiro);
+
         }else if(m_tabuleiro[j.getPosi_inicio()][j.getPosj_inicio()] == DAMAS_BRANCAS){
             m_tabuleiro[j.getPosi_inicio()][j.getPosj_inicio()] = POS_VAZIO;
             m_tabuleiro[j.getPosi_destino()][j.getPosj_destino()] = DAMAS_BRANCAS;
-            mostraTabuleiro(j.getJogador(), m_tabuleiro);
+
         }
     
     }else if(j.getJogador() == PECAS_PRETAS)
@@ -398,15 +605,25 @@ void Tabuleiro::alteraTabuleiro(Jogada j){
         if(m_tabuleiro[j.getPosi_inicio()][j.getPosj_inicio()] == POS_PRETAS){
             m_tabuleiro[j.getPosi_inicio()][j.getPosj_inicio()] = POS_VAZIO;
             m_tabuleiro[j.getPosi_destino()][j.getPosj_destino()] = POS_PRETAS;
-            mostraTabuleiro(j.getJogador(), m_tabuleiro);
+
         }else if(m_tabuleiro[j.getPosi_inicio()][j.getPosj_inicio()] == DAMAS_PRETAS){
             m_tabuleiro[j.getPosi_inicio()][j.getPosj_inicio()] = POS_VAZIO;
             m_tabuleiro[j.getPosi_destino()][j.getPosj_destino()] = DAMAS_PRETAS;
-            mostraTabuleiro(j.getJogador(), m_tabuleiro);
+
         }
         
     }
     
+}
+
+void Tabuleiro::ultimaJogada(Jogada j){
+
+    char letras[TAM_TABULEIRO] = {'A','B','C','D','E','F','G','H'};
+
+    SINALIZA
+    cout << "                ultima jogada:  " << letras[j.getPosj_inicio()] << j.getPosi_inicio() << " -> " << letras[j.getPosj_destino()] << j.getPosi_destino() << endl;
+    SINALIZA
+
 }
 
 Matriz Tabuleiro::copiaTabuleiro(){

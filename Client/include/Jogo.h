@@ -1,7 +1,8 @@
 #pragma once
 #include <vector>
-#include "Conexao.h"
-#include "Mensagem.h"
+#include "Conexao_cli.h"
+#include "Tabuleiro.h"
+#include "Movimentacao.h"
 
 struct Jogador
 {
@@ -21,6 +22,9 @@ class Jogo : public Mensagem
 {
 private:
     Conexao* c;
+
+    void fluxoJogo(const char& jogador);
+
 public:
     Jogo(Conexao* c);
 

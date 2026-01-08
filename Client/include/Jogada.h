@@ -40,7 +40,7 @@ class Jogada
 
 
         void alteraJogador();
-        
+        void setJogador(const char& jogador);
         char getJogador() const;
 
         int  getPosi_inicio()  const;

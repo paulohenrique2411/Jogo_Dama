@@ -8,6 +8,7 @@
 #include <unistd.h>
 #include <string.h>
 #include <map>
+#include "Jogada.h"
 
 
 #define   PECAS_BRANCAS 'W'
@@ -33,7 +34,8 @@ public:
     bool send_msg( string mensagem);
     bool receive_msg( string& mensagem);
     
-
+    bool send_jogada(Jogada j);
+    bool recv_jogada(Jogada& j);
 };
 
 

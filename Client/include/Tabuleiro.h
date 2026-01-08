@@ -5,6 +5,8 @@
 #include <array>
 #include <cmath>
 #include "Jogada.h"
+#include "Mensagem.h"
+#include <cstdlib>
 
 using namespace std;
 
@@ -17,7 +19,7 @@ using namespace std;
 
 using Matriz = array<array<string, TAM_TABULEIRO>,TAM_TABULEIRO>;
 
-class Tabuleiro
+class Tabuleiro : public Mensagem
 {
     public:
 
@@ -38,6 +40,9 @@ class Tabuleiro
 
         void criaTabuleiro();
         void mostraTabuleiro(const char& Jogador, Matriz tabuleiro);
+        void mostraTabuleiro(const char& Jogador);
+
+        void limpaTela();
         
         bool validaJogada_ini(Jogada j) const;
         bool validaJogada_des(Jogada& j);
@@ -48,8 +53,10 @@ class Tabuleiro
         bool validaLimite(int i, int j);
         int validaDirecao(int pos_i, int pos_j);
         bool validaCaptura(Jogada& jo);
+        bool validaCapturaAll(Jogada& jo);
         
         void alteraTabuleiro(Jogada j);
+        void ultimaJogada(Jogada j);
 
         void selecionaPos(Jogada j);
 

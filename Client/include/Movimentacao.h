@@ -3,6 +3,7 @@
 #include <termios.h>
 #include <cstring>
 #include "Tabuleiro.h"
+#include "Conexao_cli.h"
 
 using namespace std;
 
@@ -12,15 +13,16 @@ using namespace std;
 #define SETA_ESQUERDA   'D'
 #define ENTER           10
 
-class Movimentacao
+class Movimentacao : public Mensagem
 {
 private:
     static struct termios orig_termios;
     Tabuleiro*   tab;
     Jogada*      j;
+    Conexao*     c;
 
 public:
-    Movimentacao(Tabuleiro* tab, Jogada* j);
+    Movimentacao(Tabuleiro* tab, Jogada* j, Conexao* c);
     ~Movimentacao();
 
     void ativaModoRaw();

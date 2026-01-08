@@ -7,8 +7,12 @@
 #include <vector>
 #include <unistd.h>
 #include <string.h>
+#include <sstream>
+#include <string>
 #include <map>
 
+#define    PECAS_BRANCAS       "W"
+#define    PECAS_PRETAS        "B"
 
 #define PORTA 8080
 #define MAXCON 2
@@ -21,12 +25,9 @@ private:
     int m_socket_escuta;
     map<string,int> m_jogadores;
 
-    static constexpr string_view    PECAS_BRANCAS       = "W";
-    static constexpr string_view    PECAS_PRETAS        = "B";
-
     int novaConexao();
 
-    void fecharConexao(char jogador);
+    void fecharConexao(string jogador);
     void fecharConexoes();
 
     
@@ -35,12 +36,15 @@ private:
 
     void iniciaServ();
 
+    template <typename T>
+    string s(T texto);
+
 public:
     Conexao(/* args */);
     ~Conexao();
 
-    bool send_msg(char jogador, string mensagem);
-    bool receive_msg(char jogador, string& mensagem);
+    bool send_msg(string jogador, string mensagem);
+    bool receive_msg(string jogador, string& mensagem);
 
     bool conexaoJogadores();
 

@@ -2,8 +2,10 @@
 #include <iostream>
 #include <vector>
 #include <string>
-#include "Conexao.h"
+#include "Conexao_cli.h"
 #include "Jogo.h"
+#include "Mensagem.h"
+
 using namespace std;
 
 
@@ -27,6 +29,7 @@ int main()
     Conexao c;
 
     Jogo jo(&c);
+
 
     return 0;
 }

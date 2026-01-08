@@ -9,15 +9,17 @@ using namespace std;
 int main(){
 
     Conexao      c;
-    bool         ret = true;
     string       mensagem;
-    if(!c.conexaoJogadores()){
-        while (ret)
+    if(c.conexaoJogadores()){
+
+        cout << "[DEBUG] Iniciando loop de mensagem..." << endl;
+        while (true)
         {
-            ret = c.receive_msg(PECAS_BRANCAS,mensagem);
-            ret = c.send_msg(PECAS_PRETAS, mensagem);
-            ret = c.receive_msg(PECAS_PRETAS, mensagem);
-            ret = c.send_msg(PECAS_BRANCAS, mensagem);
+            if(!c.receive_msg(PECAS_BRANCAS,mensagem)) break;
+            if(!c.send_msg(PECAS_PRETAS, mensagem)) break;
+
+            if(!c.receive_msg(PECAS_PRETAS, mensagem)) break;
+            if(!c.send_msg(PECAS_BRANCAS, mensagem)) break;
         }
         
     }else{

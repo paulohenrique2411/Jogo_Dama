@@ -2,7 +2,7 @@
 
 struct termios Movimentacao::orig_termios;
 
-Movimentacao::Movimentacao(Tabuleiro* tab, Jogada* j): tab(tab), j(j)
+Movimentacao::Movimentacao(Tabuleiro* tab, Jogada* j, Conexao* c): tab(tab), j(j), c(c)
 {
 
     ativaModoRaw();
@@ -28,8 +28,10 @@ void Movimentacao::ativaModoRaw(){
 
 void Movimentacao::selecionarPosicao(){
 
-    char     c = {0};
+    char     tecla = {0};
     bool     pos_selecionada = false;
+
+    tab->limpaTela();
 
     ativaModoRaw();
 
@@ -41,14 +43,16 @@ void Movimentacao::selecionarPosicao(){
         j->setI(0);
         j->setJ(0);
     }
-    
 
+    msgJogadorVez();
+    tab->mostraTabuleiro(j->getJogador());
+    tab->ultimaJogada(*j);
     while (true)
     {
 
-        if(read(STDIN_FILENO, &c, 1) == 1){
+        if(read(STDIN_FILENO, &tecla, 1) == 1){
 
-            if(c == 27){    
+            if(tecla == 27){    
 
                 char seq[2];
 
@@ -67,8 +71,10 @@ void Movimentacao::selecionarPosicao(){
                             j->addI();
                         }
                         
+                        tab->limpaTela();
+                        msgJogadorVez();
                         tab->selecionaPos(*j);
-                    
+                        SINALIZA
                     break;
                     case SETA_BAIXO:
                         if(j->getJogador() == PECAS_PRETAS){
@@ -77,7 +83,10 @@ void Movimentacao::selecionarPosicao(){
                             j->dimI();
                         }
         
+                        tab->limpaTela();
+                        msgJogadorVez();
                         tab->selecionaPos(*j);
+                        SINALIZA
                     break;
                     case SETA_DIREITA:
                         if(j->getJogador() == PECAS_PRETAS){
@@ -86,7 +95,10 @@ void Movimentacao::selecionarPosicao(){
                             j->dimJ();
                         }
                         
+                        tab->limpaTela();
+                        msgJogadorVez();
                         tab->selecionaPos(*j);
+                        SINALIZA
                     break;
                     case SETA_ESQUERDA:
                         if(j->getJogador() == PECAS_PRETAS){
@@ -94,41 +106,60 @@ void Movimentacao::selecionarPosicao(){
                         }else{
                             j->addJ();
                         }
+
+                        tab->limpaTela();
+                        msgJogadorVez();
                         tab->selecionaPos(*j);
+                        SINALIZA
                     break;
                     }
                 }
                 
-            }else if (c == ENTER)
+            }else if (tecla == ENTER)
             {
                  desativaModoRaw();
+
+                if(tab->validaCapturaAll(*j)) j->setCaptura(true);
 
                  if(!pos_selecionada && tab->validaJogada_ini(*j)){
                     j->setInicio(j->getI());
                     j->setJnicio(j->getJ());
                     pos_selecionada = true;
-                    cout << "foi" << endl;
+                    continue;
                  }else if(pos_selecionada && tab->validaJogada_des(*j)){
-                    
                     j->setIdestino(j->getI());
-                    j->setJdestino(j->getJ());
-                    cout << "mundança feita" << endl;                    
+                    j->setJdestino(j->getJ());             
                     tab->alteraTabuleiro(*j);  
 
-                    if(tab->validaCaptura(*j) && j->getCaptura()){
-                        cout << "captura denovo meu fio" << endl;
+                    if(j->getCaptura() && tab->validaCaptura(*j)){
+                        tab->limpaTela();
+                        msgCaptura(j->getJogador());
+                        tab->mostraTabuleiro(j->getJogador());
+                        tab->ultimaJogada(*j);
+                        c->send_jogada(*j);
                         pos_selecionada = true;
                         continue;
                     }else{
+                        tab->limpaTela();
+                        tab->msgJogadorVez(j->getJogador());
+                        tab->mostraTabuleiro(j->getJogador());
+                        tab->ultimaJogada(*j);
                         j->setCaptura(false);
                         pos_selecionada = false;
                     }
-
+                    c->send_jogada(*j);
                  }else if(j->getCaptura()){
-                    cout << "Movimento inválido, Capture a peca do oponente" << endl;
+                    tab->limpaTela();
+                    msgCapturarNv();
+                    tab->mostraTabuleiro(j->getJogador());
+                    SINALIZA
+                    pos_selecionada = false;
                     continue;
                  }else{
-                    cout << "Posicao inválida";
+                    tab->limpaTela();
+                    msgJogadaInv();
+                    tab->mostraTabuleiro(j->getJogador());
+                    SINALIZA
                     continue;
                 }
 
