@@ -368,8 +368,8 @@ void Tabuleiro::verificarDama(){
     {
         if(m_tabuleiro[0][i] == POS_PRETAS){
             m_tabuleiro[0][i] = DAMAS_PRETAS;
-        }else if(m_tabuleiro[TAM_TABULEIRO][i] == POS_BRANCAS){
-            m_tabuleiro[TAM_TABULEIRO][i] = DAMAS_BRANCAS;
+        }else if(m_tabuleiro[TAM_TABULEIRO - 1][i] == POS_BRANCAS){
+            m_tabuleiro[TAM_TABULEIRO - 1][i] = DAMAS_BRANCAS;
         }
     }
     
