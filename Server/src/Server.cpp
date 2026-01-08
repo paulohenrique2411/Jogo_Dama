@@ -17,15 +17,15 @@ int main(){
         {
             if(!c.receive_msg(PECAS_BRANCAS,mensagem)) break;
             cout << "[DEBUG] " << mensagem[mensagem.size() - 1] - '0' << endl;
-            if(mensagem[mensagem.size() - 1] - '0' == 1 ) continue;
             if(!c.send_msg(PECAS_PRETAS, mensagem)) break;
+            if(mensagem[mensagem.size() - 1] - '0' == 1 ) continue;
 
             volta:
 
             if(!c.receive_msg(PECAS_PRETAS, mensagem)) break;
             cout << "[DEBUG] " << mensagem[mensagem.size() - 1] - '0' << endl;
-            if(mensagem[mensagem.size() - 1] - '0' == 1 ) goto volta;
             if(!c.send_msg(PECAS_BRANCAS, mensagem)) break;
+            if(mensagem[mensagem.size() - 1] - '0' == 1 ) goto volta;
         }
         
     }else{
