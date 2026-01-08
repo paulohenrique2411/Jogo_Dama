@@ -160,6 +160,7 @@ void Movimentacao::selecionarPosicao(){
                     msgJogadaInv();
                     tab->mostraTabuleiro(j->getJogador());
                     SINALIZA
+                    pos_selecionada = false;
                     continue;
                 }
 

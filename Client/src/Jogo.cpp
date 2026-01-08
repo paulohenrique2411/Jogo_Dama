@@ -79,14 +79,13 @@ while (true)
                 tab->ultimaJogada(*j);
                 SINALIZA
                 minhavez = false;
+                continue;
             }else{
                 j->setCaptura(false);
-                j->setJogador(jogador);
                 tab->limpaTela();
                 msgJogadorVez();
                 tab->mostraTabuleiro(jogador);
                 tab->ultimaJogada(*j);
-                minhavez = true;
             }
             
         }else if(j->getCaptura()){
