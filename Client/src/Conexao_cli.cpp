@@ -108,7 +108,7 @@ bool Conexao::recv_jogada(Jogada& j){
         j.setI(dados[3][0] - '0'); 
         j.setJdestino(dados[4][0] - '0');
         j.setJ(dados[4][0] - '0');
-        j.setCaptura(dados[5][0] - '0');
+        // j.setCaptura(dados[5][0] - '0');
     }else{
         perror("[INFO] Dados da jogada não está completo\n");
         return false;
