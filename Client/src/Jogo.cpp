@@ -81,6 +81,7 @@ while (true)
         ret = validaRetorno(*j, *tab, minhavez);
 
         if(ret == REINICIA){
+            j->setFinalPartida(0);
             continue;
         }else if(ret == PARA){
             return;
@@ -126,6 +127,15 @@ while (true)
         j->setJogador(jogador);
         minhavez = true;
     }
+
+    ret = validaRetorno(*j, *tab, minhavez);
+
+        if(ret == REINICIA){
+            j->setFinalPartida(0);
+            continue;
+        }else if(ret == PARA){
+            return;
+        }
 }
 
 
@@ -224,8 +234,10 @@ bool Jogo::finalPartida(int tipo, Tabuleiro tab){
 
 
 int Jogo::validaRetorno(Jogada j, Tabuleiro& tab,bool& vez){
+
+    c->send_jogada(j);
+
     if(j.getFinalPartida() == EMPATE){
-            c->send_jogada(j);
             if(finalPartida(EMPATE, tab)){
                 tab.resetaPartida();
                 vez = (jo.m_pecas == PECAS_BRANCAS)? true : false;
@@ -234,7 +246,6 @@ int Jogo::validaRetorno(Jogada j, Tabuleiro& tab,bool& vez){
             msgAgradecimento();
             return PARA;
         }else if(j.getFinalPartida() == VITORIA){
-            c->send_jogada(j);
             if(finalPartida(VITORIA, tab)){
                 tab.resetaPartida();
                 vez = (jo.m_pecas == PECAS_BRANCAS)? true : false;
