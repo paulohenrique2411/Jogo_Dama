@@ -143,7 +143,7 @@ void Movimentacao::selecionarPosicao(){
                         continue;
                     }else{
                         tab->limpaTela();
-                        tab->msgJogadorVez(j->getJogador());
+                        msgJogadorVez(j->getJogador());
                         tab->mostraTabuleiro(j->getJogador());
                         tab->ultimaJogada(*j);
                         j->setCaptura(false);

@@ -19,7 +19,7 @@ using namespace std;
 
 using Matriz = array<array<string, TAM_TABULEIRO>,TAM_TABULEIRO>;
 
-class Tabuleiro : public Mensagem
+class Tabuleiro
 {
     public:
 

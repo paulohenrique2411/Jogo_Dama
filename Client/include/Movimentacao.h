@@ -3,6 +3,7 @@
 #include <termios.h>
 #include <cstring>
 #include "Tabuleiro.h"
+#include "Mensagem.h"
 #include "Conexao_cli.h"
 
 using namespace std;
@@ -12,7 +13,7 @@ using namespace std;
 #define SETA_DIREITA    'C'
 #define SETA_ESQUERDA   'D'
 #define ENTER           10
-#define EMPATE          101
+// #define EMPATE          101
 
 class Movimentacao : public Mensagem
 {

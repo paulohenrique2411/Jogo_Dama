@@ -75,7 +75,7 @@ while (true)
     }else{
         if(!c->recv_jogada(*j) || !c->receive_msg(mensagem)) return;
         
-        if(stoi(mensagem) == 101) finalPartida()
+        // if(stoi(mensagem) == 101) finalPartida();
 
         tab->verificarDama();
 
@@ -128,37 +128,37 @@ delete tab;
 
 
 
-void Jogo::finalPartida(int tipo, Tabuleiro tab){
+// void Jogo::finalPartida(int tipo, Tabuleiro tab){
 
-    switch (tipo)
-    {
-    case EMPATE:
-        jo.empate ++;
-        msgFinalPartida(EMPATE, jo);
-        break;
-    case VITORIA:
-        if(tab.getQntde_brancas() == 0 && jo.m_pecas == PECAS_PRETAS){
-            jo.vitorias ++;
-            jo.adv_derrotas ++;
-            msgFinalPartida(VITORIA_B, jo);
-        }else if(tab.getQntde_pretas() == 0 && jo.m_pecas == PECAS_BRANCAS ){
-            jo.vitorias ++;
-            jo.adv_derrotas ++;
-            msgFinalPartida(VITORIA_W, jo);
-        }else if(tab.getQntde_brancas() == 0 && jo.m_pecas == PECAS_BRANCAS){
-            jo.derrotas ++;
-            jo.adv_vitorias ++;
-            msgFinalPartida(VITORIA_B, jo);
-        }else{
-            jo.derrotas ++;
-            jo.adv_vitorias ++;
-            msgFinalPartida(VITORIA_W, jo);
-        }
-        break;
+//     switch (tipo)
+//     {
+//     case EMPATE:
+//         jo.empate ++;
+//         // msgFinalPartida(EMPATE, jo);
+//         break;
+//     case VITORIA:
+//         if(tab.getQntde_brancas() == 0 && jo.m_pecas == PECAS_PRETAS){
+//             jo.vitorias ++;
+//             jo.adv_derrotas ++;
+//             // msgFinalPartida(VITORIA_B, jo);
+//         }else if(tab.getQntde_pretas() == 0 && jo.m_pecas == PECAS_BRANCAS ){
+//             jo.vitorias ++;
+//             jo.adv_derrotas ++;
+//             // msgFinalPartida(VITORIA_W, jo);
+//         }else if(tab.getQntde_brancas() == 0 && jo.m_pecas == PECAS_BRANCAS){
+//             jo.derrotas ++;
+//             jo.adv_vitorias ++;
+//             // msgFinalPartida(VITORIA_B, jo);
+//         }else{
+//             jo.derrotas ++;
+//             jo.adv_vitorias ++;
+//             // msgFinalPartida(VITORIA_W, jo);
+//         }
+//         break;
     
-    default:
-        break;
-    }
+//     default:
+//         break;
+//     }
 
 
-}
+// }

@@ -96,28 +96,31 @@ void Mensagem::msgInicio(){
     SINALIZA
 }
 
-void Mensagem::msgFinalPartida(int tipo,Jogador jo){
+// void Mensagem::msgFinalPartida(int tipo,Jogador jo){
 
-    switch (tipo)
-    {
-    case EMPATE:
-        SINALIZA
-        cout << "                   A partida deu empate o placar está assim:\n";
-        cout << "                                     Você:\n";
-        cout << "                Vitórias: " << jo.vitorias << " Derrotas: " << jo.derrotas << endl;
-        cout << "                                     Adversário:\n";
-        cout << "                Vitórias: " << jo.adv_vitorias << " Derrotas: " << jo.adv_derrotas << endl;
-        cout << "                                    Empates: " << jo.empate << endl;
-        SINALIZA
-        cout << "                        digite [S] para jogar novamente \n";
-        cout << "                                     ou\n";
-        cout << "              [N] para sair do jogo, em seguida pressione [ENTER]\n";
-        SINALIZA
-        break;
-    case VITORIA
+//     switch (tipo)
+//     {
+//     case EMPATE:
+//         SINALIZA
+//         cout << "                   A partida deu empate o placar está assim:\n";
+//         cout << "                                     Você:\n";
+//         cout << "                Vitórias: " << jo.vitorias << " Derrotas: " << jo.derrotas << endl;
+//         cout << "                                     Adversário:\n";
+//         cout << "                Vitórias: " << jo.adv_vitorias << " Derrotas: " << jo.adv_derrotas << endl;
+//         cout << "                                    Empates: " << jo.empate << endl;
+//         SINALIZA
+//         cout << "                        digite [S] para jogar novamente \n";
+//         cout << "                                     ou\n";
+//         cout << "              [N] para sair do jogo, em seguida pressione [ENTER]\n";
+//         SINALIZA
+//         break;
+//     case VITORIA:
+
+
+//     break;
     
-    default:
-        break;
-    }
+//     default:
+//         break;
+//     }
 
-}
+// }
