@@ -125,7 +125,7 @@ void Movimentacao::selecionarPosicao(){
                     j->setFinalPartida(VITORIA);
                     c->send_jogada(*j);
                 }
-                
+
                 if(tab->validaCapturaAll(*j)) j->setCaptura(true);
 
                  if(!pos_selecionada && tab->validaJogada_ini(*j)){
@@ -175,6 +175,8 @@ void Movimentacao::selecionarPosicao(){
                  return;
 
             }else if (tecla == EMPATE){
+                desativaModoRaw();
+
                 j->setFinalPartida(EMPATE);
                 c->send_jogada(*j);
                 return;
