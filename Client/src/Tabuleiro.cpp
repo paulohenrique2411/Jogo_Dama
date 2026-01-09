@@ -435,7 +435,7 @@ bool Tabuleiro::validaCaptura(Jogada& jo){
                 if(validaLimite(dir_i * LIMITE_SIMPLES + posi_destino , dir_j * LIMITE_SIMPLES + posj_destino)){
 
                     if((m_tabuleiro[(dir_i + posi_destino)][(dir_j + posj_destino)] == POS_PRETAS ||
-                        m_tabuleiro[(dir_i * 1 + posi_destino)][(dir_j * 1 + posj_destino)] == DAMAS_PRETAS) && 
+                        m_tabuleiro[(dir_i + posi_destino)][(dir_j + posj_destino)] == DAMAS_PRETAS) && 
                         m_tabuleiro[(dir_i * LIMITE_SIMPLES + posi_destino)][(dir_j * LIMITE_SIMPLES + posj_destino)] == POS_VAZIO ){
                             return true;
                     }
@@ -453,9 +453,11 @@ bool Tabuleiro::validaCaptura(Jogada& jo){
                     if(validaLimite((dir_i * limite) + dir_i + posi_destino , (dir_j * limite) + dir_j + posj_destino)){
 
                         if((m_tabuleiro[((dir_i * limite) + posi_destino)][((dir_j * limite) + posj_destino)] == POS_PRETAS ||
-                            m_tabuleiro[(dir_i * 1 + posi_destino)][(dir_j * 1 + posj_destino)] == DAMAS_PRETAS) && 
+                            m_tabuleiro[(dir_i * limite + posi_destino)][(dir_j * limite + posj_destino)] == DAMAS_PRETAS) && 
                             m_tabuleiro[((dir_i * limite) + dir_i + posi_destino)][((dir_j * limite) + dir_j + posj_destino)] == POS_VAZIO ){
                                 return true;
+                        }else{
+                            break;
                         }
                     }
                 }
@@ -474,8 +476,8 @@ bool Tabuleiro::validaCaptura(Jogada& jo){
 
                     if( validaLimite(dir_i * LIMITE_SIMPLES + posi_destino , dir_j * LIMITE_SIMPLES + posj_destino) ){
 
-                            if((m_tabuleiro[(dir_i * 1 + posi_destino)][(dir_j * 1 + posj_destino)] == POS_BRANCAS ||
-                                m_tabuleiro[(dir_i * 1 + posi_destino)][(dir_j * 1 + posj_destino)] == DAMAS_BRANCAS) && 
+                            if((m_tabuleiro[(dir_i + posi_destino)][(dir_j + posj_destino)] == POS_BRANCAS ||
+                                m_tabuleiro[(dir_i + posi_destino)][(dir_j + posj_destino)] == DAMAS_BRANCAS) && 
                                 m_tabuleiro[(dir_i * LIMITE_SIMPLES + posi_destino)][(dir_j * LIMITE_SIMPLES + posj_destino)] == POS_VAZIO ){
                                     return true;
                             }
@@ -493,9 +495,11 @@ bool Tabuleiro::validaCaptura(Jogada& jo){
                     if(validaLimite((dir_i * limite) + dir_i + posi_destino , (dir_j * limite) + dir_j + posj_destino)){
 
                         if((m_tabuleiro[((dir_i * limite) + posi_destino)][((dir_j * limite) + posj_destino)] == POS_BRANCAS ||
-                            m_tabuleiro[(dir_i * 1 + posi_destino)][(dir_j * 1 + posj_destino)] == DAMAS_BRANCAS) && 
+                            m_tabuleiro[(dir_i * limite + posi_destino)][(dir_j * limite + posj_destino)] == DAMAS_BRANCAS) && 
                             m_tabuleiro[((dir_i * limite) + dir_i + posi_destino)][((dir_j * limite) + dir_j + posj_destino)] == POS_VAZIO ){
                                 return true;
+                        }else{
+                            break;
                         }
                     }
                 }
@@ -530,7 +534,7 @@ bool Tabuleiro::validaCapturaAll(Jogada& jo){
                 dir_i = direcoes[di][0];
                 dir_j = direcoes[di][1];
 
-                if(validaLimite( i + dir_i * LIMITE_SIMPLES , j + dir_j * LIMITE_SIMPLES)){
+                if(validaLimite( i + dir_i * LIMITE_SIMPLES , j + dir_j * LIMITE_SIMPLES) && di != ESQUERDA_CIMA && di != DIREITA_CIMA){
 
                     if((m_tabuleiro[(dir_i + i)][(dir_j + j)] == POS_PRETAS  || m_tabuleiro[(dir_i + i)][(dir_j + j)] == DAMAS_PRETAS) && 
                         m_tabuleiro[(dir_i * LIMITE_SIMPLES + i)][(dir_j * LIMITE_SIMPLES + j)] == POS_VAZIO ){
@@ -581,7 +585,7 @@ bool Tabuleiro::validaCapturaAll(Jogada& jo){
             dir_i = direcoes[di][0];
             dir_j = direcoes[di][1];
 
-                if( validaLimite(dir_i * LIMITE_SIMPLES + i , dir_j * LIMITE_SIMPLES + j) ){
+                if( validaLimite(dir_i * LIMITE_SIMPLES + i , dir_j * LIMITE_SIMPLES + j) && di != ESQUERDA_BAIXO && di != DIREITA_BAIXO){
 
                         if((m_tabuleiro[(dir_i + i)][(dir_j + j)] == POS_BRANCAS || m_tabuleiro[(dir_i + i)][(dir_j + j)] == DAMAS_BRANCAS) && 
                             m_tabuleiro[(dir_i * LIMITE_SIMPLES + i)][(dir_j * LIMITE_SIMPLES + j)] == POS_VAZIO ){
