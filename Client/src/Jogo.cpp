@@ -78,7 +78,7 @@ while (true)
 
         ret = validaRetorno(*j, *tab, minhavez);
 
-        if(ret == CONTINUA){
+        if(ret == REINICIA){
             continue;
         }else if(ret == PARA){
             return;
@@ -202,7 +202,7 @@ int Jogo::validaRetorno(Jogada j, Tabuleiro& tab,bool& vez){
             if(finalPartida(EMPATE, tab)){
                 tab.resetaPartida();
                 vez = (jo.m_pecas == PECAS_BRANCAS)? true : false;
-                return CONTINUA;
+                return REINICIA;
             }
             msgAgradecimento();
             return PARA;
@@ -211,11 +211,11 @@ int Jogo::validaRetorno(Jogada j, Tabuleiro& tab,bool& vez){
             if(finalPartida(VITORIA, tab)){
                 tab.resetaPartida();
                 vez = (jo.m_pecas == PECAS_BRANCAS)? true : false;
-                return CONTINUA;
+                return REINICIA;
             }
             msgAgradecimento();
             return PARA;
         }
 
-    return PARA;
+    return CONTINUA;
 }

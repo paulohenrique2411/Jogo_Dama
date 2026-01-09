@@ -8,8 +8,9 @@
 #define SIM        'S'
 #define NAO        'N'
 
-#define CONTINUA    1
+#define REINICIA    1
 #define PARA        2
+#define CONTINUA    3
 
 class Jogo : public Mensagem
 {
