@@ -7,6 +7,21 @@ using namespace std;
 
 #define SINALIZADOR     "================================================================================"
 
+#define VITORIA     1
+#define VITORIA_W   2
+#define VITORIA_B   3
+#define EMPATE      101 //LETRA E
+
+struct Jogador
+{
+    int     vitorias;
+    int     derrotas;
+    int     adv_vitorias;
+    int     adv_derrotas;
+    int     empate;
+    char    m_pecas;
+};
+
 class Mensagem
 {
 private:
@@ -29,7 +44,7 @@ public:
     void msgJogadaInv(const char& jogador);
     void msgJogadaInv();
 
-    // void msgFinalPartida(int tipo,Jogador jo);
+    void msgFinalPartida(int tipo,Jogador jo);
 
     void msgInicio();
 };

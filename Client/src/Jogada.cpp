@@ -8,6 +8,7 @@ Jogada::Jogada(){
     posj_inicio  =  {};
     posi_destino =  {};
     posj_destino =  {};
+    finalpartida =  {};
 }
 
 bool Jogada::getCaptura(){
@@ -116,4 +117,12 @@ int  Jogada::getPosi_destino() const{
 
 int  Jogada::getPosj_destino() const{
     return posj_destino;
+}
+
+void Jogada::setFinalPartida(int tipo){
+    finalpartida = tipo;
+}
+
+int Jogada::getFinalPartida(){
+    return finalpartida;
 }

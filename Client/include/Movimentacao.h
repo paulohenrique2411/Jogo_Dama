@@ -13,7 +13,6 @@ using namespace std;
 #define SETA_DIREITA    'C'
 #define SETA_ESQUERDA   'D'
 #define ENTER           10
-// #define EMPATE          101
 
 class Movimentacao : public Mensagem
 {

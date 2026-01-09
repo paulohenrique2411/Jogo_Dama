@@ -3,6 +3,7 @@
 Tabuleiro::Tabuleiro(){
     qntde_pecas_brancas = QNTDE_PECAS;
     qntde_pecas_pretas = QNTDE_PECAS;
+    
     criaTabuleiro();
 }
 
@@ -334,8 +335,11 @@ bool Tabuleiro::validaJogada_des(Jogada& j)
                     qntde_pecas_pretas--;
                 }
             
-                return true;
+                
             }
+
+            return true;
+
         }
 
     }
@@ -701,4 +705,11 @@ int Tabuleiro::getQntde_brancas(){
 }
 int Tabuleiro::getQntde_pretas(){
     return qntde_pecas_pretas;
+}
+
+bool Tabuleiro::verificaVitoria(){
+    if(qntde_pecas_brancas == 0 || qntde_pecas_pretas == 0){
+        return true;
+    }
+    return false;
 }

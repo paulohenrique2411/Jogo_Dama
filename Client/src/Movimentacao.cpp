@@ -166,10 +166,17 @@ void Movimentacao::selecionarPosicao(){
                     continue;
                 }
 
+                if(tab->verificaVitoria()){
+                    j->setFinalPartida(VITORIA);
+                    c->send_jogada(*j);
+                }
+
                  return;
 
-            }else{
-                
+            }else if (tecla == EMPATE){
+                j->setFinalPartida(EMPATE);
+                c->send_jogada(*j);
+                return;
             }
 
         }

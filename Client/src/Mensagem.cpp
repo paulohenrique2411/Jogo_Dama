@@ -5,11 +5,11 @@
 void Mensagem::msgCaptura(const char& jogador){
     if(jogador == PECAS_BRANCAS){
         SINALIZA
-        cout << "   Jogador da peças " <<  NOME_JOGADOR_W << " comeu as peça(s) do jogador das peças " << NOME_JOGADOR_B << endl;
+        cout << "   Jogador das peças " <<  NOME_JOGADOR_W << " comeu as peça(s) do jogador das peças " << NOME_JOGADOR_B << endl;
         SINALIZA
     }else{
         SINALIZA
-        cout << "   Jogador da peças " <<  NOME_JOGADOR_B << " comeu as peças do jogador das peças " << NOME_JOGADOR_W << endl;
+        cout << "   Jogador das peças " <<  NOME_JOGADOR_B << " comeu as peças do jogador das peças " << NOME_JOGADOR_W << endl;
         SINALIZA
     }
 }
@@ -18,11 +18,11 @@ void Mensagem::msgCaptura(const char& jogador){
 void Mensagem::msgCapturarNv(const char& jogador){
     if(jogador == PECAS_BRANCAS){
         SINALIZA
-        cout << "          Jogador da peças " <<  NOME_JOGADOR_W << " tentou jogar sem capturar as peças " << NOME_JOGADOR_B << endl;
+        cout << "          Jogador das peças " <<  NOME_JOGADOR_W << " tentou jogar sem capturar as peças " << NOME_JOGADOR_B << endl;
         SINALIZA
     }else{
         SINALIZA
-        cout << "          Jogador da peças " <<  NOME_JOGADOR_B << " tentou jogar sem capturar as peças " << NOME_JOGADOR_W << endl;
+        cout << "          Jogador das peças " <<  NOME_JOGADOR_B << " tentou jogar sem capturar as peças " << NOME_JOGADOR_W << endl;
         SINALIZA
     }
 }
@@ -77,7 +77,7 @@ void Mensagem::msgJogadaInv(const char& jogador){
 
 void Mensagem::msgJogadaInv(){
         SINALIZA
-        cout << "         Jogada inválida, faça um moviumento valido para continuar" << endl;
+        cout << "         Jogada inválida, faça um movimento valido para continuar" << endl;
         SINALIZA
 }
 
@@ -96,31 +96,52 @@ void Mensagem::msgInicio(){
     SINALIZA
 }
 
-// void Mensagem::msgFinalPartida(int tipo,Jogador jo){
+void Mensagem::msgFinalPartida(int tipo,Jogador jo){
 
-//     switch (tipo)
-//     {
-//     case EMPATE:
-//         SINALIZA
-//         cout << "                   A partida deu empate o placar está assim:\n";
-//         cout << "                                     Você:\n";
-//         cout << "                Vitórias: " << jo.vitorias << " Derrotas: " << jo.derrotas << endl;
-//         cout << "                                     Adversário:\n";
-//         cout << "                Vitórias: " << jo.adv_vitorias << " Derrotas: " << jo.adv_derrotas << endl;
-//         cout << "                                    Empates: " << jo.empate << endl;
-//         SINALIZA
-//         cout << "                        digite [S] para jogar novamente \n";
-//         cout << "                                     ou\n";
-//         cout << "              [N] para sair do jogo, em seguida pressione [ENTER]\n";
-//         SINALIZA
-//         break;
-//     case VITORIA:
+    switch (tipo)
+    {
+    case EMPATE:
+        SINALIZA
+        cout << "                   A partida deu empate o placar está assim:\n";
+        cout << "                                     Você:\n";
+        cout << "                Vitórias: " << jo.vitorias << " Derrotas: " << jo.derrotas << endl;
+        cout << "                                     Adversário:\n";
+        cout << "                Vitórias: " << jo.adv_vitorias << " Derrotas: " << jo.adv_derrotas << endl;
+        cout << "                                    Empates: " << jo.empate << endl;
+        SINALIZA
+        cout << "                        digite [S] para jogar novamente \n";
+        cout << "                                     ou\n";
+        cout << "              [N] para sair do jogo, em seguida pressione [ENTER]\n";
+        SINALIZA
+        break;
+    case VITORIA_W:
+        cout << "                  O Jogador das peças Brancas ganhou a Partida !!!\n";
+        cout << "                             o placar agora está assim\n";
+        cout << "                                      Você:\n";
+        cout << "                Vitórias: " << jo.vitorias << " Derrotas: " << jo.derrotas << endl;
+        cout << "                                     Adversário:\n";
+        cout << "                Vitórias: " << jo.adv_vitorias << " Derrotas: " << jo.adv_derrotas << endl;
+        cout << "                                    Empates: " << jo.empate << endl;
+        SINALIZA
+        cout << "                        digite [S] para jogar novamente \n";
+        cout << "                                     ou\n";
+        cout << "              [N] para sair do jogo, em seguida pressione [ENTER]\n";
+    break;
+    case VITORIA_B:
+        cout << "                  O Jogador das peças Pretas ganhou a Partida !!!\n";
+        cout << "                             o placar agora está assim\n";
+        cout << "                                      Você:\n";
+        cout << "                Vitórias: " << jo.vitorias << " Derrotas: " << jo.derrotas << endl;
+        cout << "                                     Adversário:\n";
+        cout << "                Vitórias: " << jo.adv_vitorias << " Derrotas: " << jo.adv_derrotas << endl;
+        cout << "                                    Empates: " << jo.empate << endl;
+        SINALIZA
+        cout << "                        digite [S] para jogar novamente \n";
+        cout << "                                     ou\n";
+        cout << "              [N] para sair do jogo, em seguida pressione [ENTER]\n";
+        break;
+    default:
+        break;
+    }
 
-
-//     break;
-    
-//     default:
-//         break;
-//     }
-
-// }
+}
