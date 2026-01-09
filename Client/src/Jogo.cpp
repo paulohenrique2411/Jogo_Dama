@@ -6,6 +6,8 @@ Jogo::Jogo(Conexao* c): c(c){
     jo.derrotas = {};
     jo.empate = {};
     jo.vitorias = {};
+    jo.adv_derrotas = {};
+    jo.adv_vitorias = {};
 
     inicioJogo();
 }
@@ -149,6 +151,11 @@ bool Jogo::finalPartida(int tipo, Tabuleiro tab){
         cin >>  retorno;
         
         c->send_msg(retorno);
+
+        if(toupper(retorno[0]) != 'S' ){
+            return false;
+        }   
+        c->receive_msg(retorno);
         break;
     case VITORIA:
         if(tab.getQntde_brancas() == 0 && jo.m_pecas == PECAS_PRETAS){ // Preto ganha
@@ -158,6 +165,11 @@ bool Jogo::finalPartida(int tipo, Tabuleiro tab){
             cin >>  retorno;
         
             c->send_msg(retorno);
+
+            if(toupper(retorno[0]) != 'S' ){
+            return false;
+            }   
+            c->receive_msg(retorno);
         }else if(tab.getQntde_pretas() == 0 && jo.m_pecas == PECAS_BRANCAS ){ // Branco ganha
             jo.vitorias ++;
             jo.adv_derrotas ++;
@@ -165,6 +177,11 @@ bool Jogo::finalPartida(int tipo, Tabuleiro tab){
             cin >>  retorno;
         
             c->send_msg(retorno);
+            
+            if(toupper(retorno[0]) != 'S' ){
+            return false;
+            }   
+            c->receive_msg(retorno);
         }else if(tab.getQntde_brancas() == 0 && jo.m_pecas == PECAS_BRANCAS){
             jo.derrotas ++;
             jo.adv_vitorias ++;
@@ -172,6 +189,11 @@ bool Jogo::finalPartida(int tipo, Tabuleiro tab){
             cin >>  retorno;
         
             c->send_msg(retorno);
+
+            if(toupper(retorno[0]) != 'S' ){
+            return false;
+            }   
+            c->receive_msg(retorno);
         }else{
             jo.derrotas ++;
             jo.adv_vitorias ++;
@@ -179,6 +201,11 @@ bool Jogo::finalPartida(int tipo, Tabuleiro tab){
             cin >>  retorno;
         
             c->send_msg(retorno);
+
+            if(toupper(retorno[0]) != 'S' ){
+            return false;
+            }   
+            c->receive_msg(retorno);
         }
         break;
     

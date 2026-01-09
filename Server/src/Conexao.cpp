@@ -169,3 +169,16 @@ bool Conexao::addConexao(const int socket_jogador){
 
     return true;
 }
+
+
+int Conexao::obterRetorno(string mensagem){
+    
+    for (size_t i = 0; i < mensagem.size(); i++)
+    {
+        if(i == 9 && mensagem[i] == ';'){
+            return mensagem[i + 1] - '0';
+        }
+    }
+
+    return 0;
+}

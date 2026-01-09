@@ -16,16 +16,16 @@ int main(){
         while (true)
         {
             if(!c.receive_msg(PECAS_BRANCAS,mensagem)) break;
-            cout << "[DEBUG] " << mensagem[mensagem.size() - 1] - '0' << endl;
+            cout << "[DEBUG] " << c.obterRetorno(mensagem) << endl;
             if(!c.send_msg(PECAS_PRETAS, mensagem)) break;
-            if(mensagem[mensagem.size() - 1] - '0' == 1 ) continue;
+            if(c.obterRetorno(mensagem) == 1 ) continue;
 
             volta:
 
             if(!c.receive_msg(PECAS_PRETAS, mensagem)) break;
-            cout << "[DEBUG] " << mensagem[mensagem.size() - 1] - '0' << endl;
+            cout << "[DEBUG] " << c.obterRetorno(mensagem) << endl;
             if(!c.send_msg(PECAS_BRANCAS, mensagem)) break;
-            if(mensagem[mensagem.size() - 1] - '0' == 1 ) goto volta;
+            if(c.obterRetorno(mensagem) == 1 ) goto volta;
         }
         
     }else{

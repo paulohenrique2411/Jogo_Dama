@@ -34,6 +34,7 @@ private:
 
     bool addConexao(const int socket_joagador);
 
+
     void iniciaServ();
 
     template <typename T>
@@ -45,6 +46,9 @@ public:
 
     bool send_msg(string jogador, string mensagem);
     bool receive_msg(string jogador, string& mensagem);
+
+    int obterRetorno(string mensagem);
+
 
     bool conexaoJogadores();
 

@@ -131,9 +131,9 @@ void Mensagem::msgFinalPartida(int tipo,Jogador jo){
         cout << "                  O Jogador das peças Pretas ganhou a Partida !!!\n";
         cout << "                             o placar agora está assim\n";
         cout << "                                      Você:\n";
-        cout << "                Vitórias: " << jo.vitorias << " Derrotas: " << jo.derrotas << endl;
+        cout << "                Vitórias: " << jo.vitorias << "            Derrotas: " << jo.derrotas << endl;
         cout << "                                     Adversário:\n";
-        cout << "                Vitórias: " << jo.adv_vitorias << " Derrotas: " << jo.adv_derrotas << endl;
+        cout << "                Vitórias: " << jo.adv_vitorias << "        Derrotas: " << jo.adv_derrotas << endl;
         cout << "                                    Empates: " << jo.empate << endl;
         SINALIZA
         cout << "                        digite [S] para jogar novamente \n";
