@@ -235,8 +235,6 @@ bool Jogo::finalPartida(int tipo, Tabuleiro tab){
 
 int Jogo::validaRetorno(Jogada j, Tabuleiro& tab,bool& vez){
 
-    c->send_jogada(j);
-
     if(j.getFinalPartida() == EMPATE){
             if(finalPartida(EMPATE, tab)){
                 tab.resetaPartida();
