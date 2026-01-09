@@ -146,10 +146,10 @@ void Movimentacao::selecionarPosicao(){
                         msgJogadorVez(j->getJogador());
                         tab->mostraTabuleiro(j->getJogador());
                         tab->ultimaJogada(*j);
-                        j->setCaptura(false);
                         pos_selecionada = false;
+                        c->send_jogada(*j);
+                        j->setCaptura(false);
                     }
-                    c->send_jogada(*j);
                  }else if(j->getCaptura()){
                     tab->limpaTela();
                     msgCapturarNv();
