@@ -14,7 +14,7 @@
 #define   PECAS_BRANCAS 'W'
 #define   PECAS_PRETAS  'B'
 
-#define IP "192.168.220.96"
+#define IP "192.168.220.91"
 #define PORTA 8080
 #define MAXCON 2
 

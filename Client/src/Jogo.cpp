@@ -73,8 +73,8 @@ while (true)
         mov.selecionarPosicao();
         minhavez = false;
     }else{
-        if(!c->recv_jogada(*j) || !c->receive_msg(mensagem)) return;
-        
+        if(!c->recv_jogada(*j) ) return;
+        // || !c->receive_msg(mensagem)
         // if(stoi(mensagem) == 101) finalPartida();
 
         tab->verificarDama();
