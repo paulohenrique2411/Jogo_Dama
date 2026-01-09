@@ -51,7 +51,10 @@ class Tabuleiro : public Mensagem
         void verificarDama();
 
         bool validaLimite(int i, int j);
+        bool validaLimiteBusca(int ini, int inj, int desi, int desj, int busci, int buscj);
+
         int validaDirecao(int pos_i, int pos_j);
+
         bool validaCaptura(Jogada& jo);
         bool validaCapturaAll(Jogada& jo);
         
@@ -63,6 +66,11 @@ class Tabuleiro : public Mensagem
         Matriz copiaTabuleiro();
 
         void alterateste(int i, int j, string peca);
+
+        bool verificaVitoria();
+
+        int getQntde_brancas();
+        int getQntde_pretas();
 
     private:
 

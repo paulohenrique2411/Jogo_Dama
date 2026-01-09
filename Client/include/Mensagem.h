@@ -2,7 +2,7 @@
 #include <iostream>
 #include <string>
 #include "Jogada.h"
-
+#include "Jogo.h"
 using namespace std;
 
 #define SINALIZADOR     "================================================================================"
@@ -28,6 +28,8 @@ public:
 
     void msgJogadaInv(const char& jogador);
     void msgJogadaInv();
+
+    void msgFinalPartida(int tipo,Jogador jo);
 
     void msgInicio();
 };

@@ -3,6 +3,10 @@
 
 Jogo::Jogo(Conexao* c): c(c){
 
+    jo.derrotas = {};
+    jo.empate = {};
+    jo.vitorias = {};
+
     inicioJogo();
 }
 
@@ -13,6 +17,8 @@ void Jogo::inicioJogo(){
     string resposta;
 
     if(!c->receive_msg(jogador)) return;
+
+    jo.m_pecas = jogador[0];
 
     system("clear");
 
@@ -47,6 +53,7 @@ void Jogo::fluxoJogo(const char& jogador){
 Jogada*             j = new Jogada;
 Tabuleiro*          tab = new Tabuleiro;
 bool                minhavez;
+string              mensagem;
 
 minhavez = (jogador == PECAS_BRANCAS)? true : false;
 
@@ -66,8 +73,10 @@ while (true)
         mov.selecionarPosicao();
         minhavez = false;
     }else{
-        if(!c->recv_jogada(*j)) return;
+        if(!c->recv_jogada(*j) || !c->receive_msg(mensagem)) return;
         
+        if(stoi(mensagem) == 101) finalPartida()
+
         tab->verificarDama();
 
         if(tab->validaCapturaAll(*j)) j->setCaptura(true);
@@ -113,6 +122,43 @@ while (true)
 
 delete j;
 delete tab;
+
+
+}
+
+
+
+void Jogo::finalPartida(int tipo, Tabuleiro tab){
+
+    switch (tipo)
+    {
+    case EMPATE:
+        jo.empate ++;
+        msgFinalPartida(EMPATE, jo);
+        break;
+    case VITORIA:
+        if(tab.getQntde_brancas() == 0 && jo.m_pecas == PECAS_PRETAS){
+            jo.vitorias ++;
+            jo.adv_derrotas ++;
+            msgFinalPartida(VITORIA_B, jo);
+        }else if(tab.getQntde_pretas() == 0 && jo.m_pecas == PECAS_BRANCAS ){
+            jo.vitorias ++;
+            jo.adv_derrotas ++;
+            msgFinalPartida(VITORIA_W, jo);
+        }else if(tab.getQntde_brancas() == 0 && jo.m_pecas == PECAS_BRANCAS){
+            jo.derrotas ++;
+            jo.adv_vitorias ++;
+            msgFinalPartida(VITORIA_B, jo);
+        }else{
+            jo.derrotas ++;
+            jo.adv_vitorias ++;
+            msgFinalPartida(VITORIA_W, jo);
+        }
+        break;
+    
+    default:
+        break;
+    }
 
 
 }

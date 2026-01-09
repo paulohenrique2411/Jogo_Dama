@@ -195,8 +195,10 @@ bool Tabuleiro::validaJogada_des(Jogada& j)
 {
 
     int     direcoes[4][2] = {{-1,-1},{-1,1},{1,-1},{1,1}};
-    int     distancia_i    = -(j.getPosi_inicio() - j.getI());
-    int     distancia_j    = -(j.getPosj_inicio() - j.getJ());
+    int     posi_inicio    = j.getPosi_inicio();
+    int     posj_inicio    = j.getPosj_inicio();
+    int     distancia_i    = -(posi_inicio - j.getI());
+    int     distancia_j    = -(posj_inicio - j.getJ());
 
     if(abs(distancia_i)  != abs(distancia_j)){
         j.setCaptura(false);
@@ -207,11 +209,13 @@ bool Tabuleiro::validaJogada_des(Jogada& j)
     int     direcao        = {};
     int     direcao_i      = {};
     int     direcao_j      = {};
+    int     busca_i        = {};
+    int     busca_j        = {};
     vector<pair<int,int>>  pos_para_captura;
 
     direcao = validaDirecao(distancia_i, distancia_j);
 
-    if(m_tabuleiro[j.getPosi_inicio()][j.getPosj_inicio()] == POS_BRANCAS){
+    if(m_tabuleiro[posi_inicio][posj_inicio] == POS_BRANCAS){
 
         if(distancia >= -1 && distancia <= 1 && m_tabuleiro[j.getI()][j.getJ()] == POS_VAZIO && !j.getCaptura() && validaMovTras(j, direcao)){
             j.setCaptura(false);
@@ -221,10 +225,10 @@ bool Tabuleiro::validaJogada_des(Jogada& j)
             direcao_i = direcoes[direcao][0];
             direcao_j = direcoes[direcao][1];
 
-            if ((m_tabuleiro[j.getPosi_inicio() + direcao_i][j.getPosj_inicio() + direcao_j] == POS_PRETAS ||
-                m_tabuleiro[j.getPosi_inicio() + direcao_i][j.getPosj_inicio() + direcao_j] == DAMAS_PRETAS) && validaMovTras(j, direcao))
+            if ((m_tabuleiro[posi_inicio + direcao_i][posj_inicio + direcao_j] == POS_PRETAS ||
+                m_tabuleiro[posi_inicio + direcao_i][posj_inicio + direcao_j] == DAMAS_PRETAS) && validaMovTras(j, direcao))
             {
-                m_tabuleiro[j.getPosi_inicio() + direcao_i][j.getPosj_inicio() + direcao_j] = POS_VAZIO;
+                m_tabuleiro[posi_inicio + direcao_i][posj_inicio + direcao_j] = POS_VAZIO;
                 qntde_pecas_pretas--;
                 j.setCaptura(true);
                 return true;
@@ -233,7 +237,7 @@ bool Tabuleiro::validaJogada_des(Jogada& j)
         }
 
     }
-    else if(m_tabuleiro[j.getPosi_inicio()][j.getPosj_inicio()] == DAMAS_BRANCAS){
+    else if(m_tabuleiro[posi_inicio][posj_inicio] == DAMAS_BRANCAS){
 
         if(distancia >= -1 && distancia <= 1 && m_tabuleiro[j.getI()][j.getJ()] == POS_VAZIO && !j.getCaptura() && validaMovTras(j, direcao)){
             j.setCaptura(false);
@@ -246,15 +250,16 @@ bool Tabuleiro::validaJogada_des(Jogada& j)
             for (int i = 1; i < TAM_TABULEIRO; i++)
             {
         
-                if ((m_tabuleiro[j.getPosi_inicio() + (i * direcao_i)][j.getPosj_inicio() + (i * direcao_j)] == POS_PRETAS ||
-                m_tabuleiro[j.getPosi_inicio() + (i * direcao_i)][j.getPosj_inicio() + ( i * direcao_j)] == DAMAS_PRETAS) &&
-                (j.getPosi_inicio() + (i * direcao_i)) < (j.getI() * direcao_i) &&  (j.getPosj_inicio() + ( i * direcao_j)) < (j.getJ() * direcao_j))
+                busca_i = posi_inicio + (i * direcao_i);
+                busca_j = posj_inicio + (i * direcao_j);
+        
+                if ((m_tabuleiro[busca_i][busca_j] == POS_PRETAS || m_tabuleiro[busca_i][busca_j] == DAMAS_PRETAS) &&
+                validaLimiteBusca(posi_inicio, posj_inicio, j.getI(), j.getJ(), busca_i, busca_j))
                 {
-                    pos_para_captura.push_back({j.getPosi_inicio() + (i * direcao_i), j.getPosj_inicio() + (i * direcao_j)});
+                    pos_para_captura.push_back({busca_i, busca_j});
                     j.setCaptura(true);
-                }else if((m_tabuleiro[j.getPosi_inicio() + (i * direcao_i)][j.getPosj_inicio() + (i * direcao_j)] == POS_BRANCAS ||
-                    m_tabuleiro[j.getPosi_inicio() + (i * direcao_i)][j.getPosj_inicio() + ( i * direcao_j)] == DAMAS_BRANCAS) &&
-                    (j.getPosi_inicio() + (i * direcao_i)) < (j.getI() * direcao_i) &&  (j.getPosj_inicio() + ( i * direcao_j)) < (j.getJ() * direcao_j)){
+                }else if((m_tabuleiro[busca_i][busca_j] == POS_BRANCAS || m_tabuleiro[busca_i][busca_j] == DAMAS_BRANCAS) &&
+                    validaLimiteBusca(posi_inicio, posj_inicio, j.getI(), j.getJ(), busca_i, busca_j)){
                     return false;
                 }
 
@@ -271,7 +276,7 @@ bool Tabuleiro::validaJogada_des(Jogada& j)
             }
         }
 
-    }else if(m_tabuleiro[j.getPosi_inicio()][j.getPosj_inicio()] == POS_PRETAS){
+    }else if(m_tabuleiro[posi_inicio][posj_inicio] == POS_PRETAS){
 
         if(distancia >= -1 && distancia <= 1 && m_tabuleiro[j.getI()][j.getJ()] == POS_VAZIO && !j.getCaptura() && validaMovTras(j, direcao)){
             j.setCaptura(false);
@@ -281,10 +286,10 @@ bool Tabuleiro::validaJogada_des(Jogada& j)
             direcao_i = direcoes[direcao][0];
             direcao_j = direcoes[direcao][1];
 
-            if ((m_tabuleiro[j.getPosi_inicio() + direcao_i][j.getPosj_inicio() + direcao_j] == POS_BRANCAS ||
-                m_tabuleiro[j.getPosi_inicio() + direcao_i][j.getPosj_inicio() + direcao_j] == DAMAS_BRANCAS) && validaMovTras(j, direcao))
+            if ((m_tabuleiro[posi_inicio + direcao_i][posj_inicio + direcao_j] == POS_BRANCAS ||
+                m_tabuleiro[posi_inicio + direcao_i][posj_inicio + direcao_j] == DAMAS_BRANCAS) && validaMovTras(j, direcao))
             {
-                m_tabuleiro[j.getPosi_inicio() + direcao_i][j.getPosj_inicio() + direcao_j] = POS_VAZIO;
+                m_tabuleiro[posi_inicio + direcao_i][posj_inicio + direcao_j] = POS_VAZIO;
                 qntde_pecas_brancas--;
                 j.setCaptura(true);
                 return true;
@@ -292,7 +297,7 @@ bool Tabuleiro::validaJogada_des(Jogada& j)
             
         }
 
-    }else if(m_tabuleiro[j.getPosi_inicio()][j.getPosj_inicio()] == DAMAS_PRETAS){
+    }else if(m_tabuleiro[posi_inicio][posj_inicio] == DAMAS_PRETAS){
 
         if(distancia >= -1 && distancia <= 1 && m_tabuleiro[j.getI()][j.getJ()] == POS_VAZIO && !j.getCaptura() && validaMovTras(j, direcao)){
             j.setCaptura(false);
@@ -304,16 +309,16 @@ bool Tabuleiro::validaJogada_des(Jogada& j)
 
             for (int i = 1; i < TAM_TABULEIRO; i++)
             {
+                busca_i = posi_inicio + (i * direcao_i);
+                busca_j = posj_inicio + (i * direcao_j);
         
-                if ((m_tabuleiro[j.getPosi_inicio() + (i * direcao_i)][j.getPosj_inicio() + (i * direcao_j)] == POS_BRANCAS ||
-                m_tabuleiro[j.getPosi_inicio() + (i * direcao_i)][j.getPosj_inicio() + ( i * direcao_j)] == DAMAS_BRANCAS) &&
-                (j.getPosi_inicio() + (i * direcao_i)) < (j.getI() * direcao_i) &&  (j.getPosj_inicio() + ( i * direcao_j)) < (j.getJ() * direcao_j))
+                if ((m_tabuleiro[busca_i][busca_j] == POS_BRANCAS || m_tabuleiro[busca_i][busca_j] == DAMAS_BRANCAS) &&
+                validaLimiteBusca(posi_inicio, posj_inicio, j.getI(), j.getJ(), busca_i, busca_j))
                 {
-                    pos_para_captura.push_back({j.getPosi_inicio() + (i * direcao_i), j.getPosj_inicio() + (i * direcao_j)});
+                    pos_para_captura.push_back({busca_i, busca_j});
                     j.setCaptura(true);
-                }else if((m_tabuleiro[j.getPosi_inicio() + (i * direcao_i)][j.getPosj_inicio() + (i * direcao_j)] == POS_PRETAS ||
-                    m_tabuleiro[j.getPosi_inicio() + (i * direcao_i)][j.getPosj_inicio() + ( i * direcao_j)] == DAMAS_PRETAS) &&
-                (j.getPosi_inicio() + (i * direcao_i)) < (j.getI() * direcao_i) &&  (j.getPosj_inicio() + ( i * direcao_j)) < (j.getJ() * direcao_j)){
+                }else if((m_tabuleiro[busca_i][busca_j] == POS_PRETAS || m_tabuleiro[busca_i][busca_j] == DAMAS_PRETAS) &&
+                    validaLimiteBusca(posi_inicio, posj_inicio, j.getI(), j.getJ(), busca_i, busca_j)){
                     return false;
                 }
 
@@ -386,6 +391,30 @@ bool Tabuleiro::validaLimite(int i, int j){
     }
 
     return false;
+}
+
+bool Tabuleiro::validaLimiteBusca(int ini, int inj, int desi, int desj, int busci, int buscj){
+
+if (ini < desi && inj < desj)
+{
+    if(busci < desi && buscj < desj && busci > ini && buscj > inj) return true;
+    
+}else if(ini < desi && inj > desj){
+
+    if(busci < desi && buscj > desj && busci > ini && buscj < inj) return true;
+
+}else if(ini > desi &&  inj < desj){
+
+    if(busci > desi && buscj < desj && busci < ini && buscj > inj) return true;
+
+}else if(ini > desi && inj > desj){
+
+    if(busci > desi && buscj > desj && busci < ini && buscj < inj) return true;
+
+}
+
+
+return false;
 }
 
 bool Tabuleiro::validaCaptura(Jogada& jo){
@@ -651,4 +680,12 @@ void Tabuleiro::selecionaPos(Jogada j){
 void Tabuleiro::alterateste(int i, int j, string peca){
 
     m_tabuleiro[i][j] = peca;
+}
+
+
+int Tabuleiro::getQntde_brancas(){
+    return qntde_pecas_brancas;
+}
+int Tabuleiro::getQntde_pretas(){
+    return qntde_pecas_pretas;
 }

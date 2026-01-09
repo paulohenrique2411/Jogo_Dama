@@ -139,7 +139,7 @@ void Movimentacao::selecionarPosicao(){
                         tab->mostraTabuleiro(j->getJogador());
                         tab->ultimaJogada(*j);
                         c->send_jogada(*j);
-                        pos_selecionada = true;
+                        pos_selecionada = false;
                         continue;
                     }else{
                         tab->limpaTela();
@@ -168,6 +168,8 @@ void Movimentacao::selecionarPosicao(){
 
                  return;
 
+            }else{
+                
             }
 
         }
