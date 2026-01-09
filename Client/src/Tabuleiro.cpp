@@ -421,24 +421,27 @@ bool Tabuleiro::validaCaptura(Jogada& jo){
 
     int     direcoes[4][2] = {{-1,-1},{-1,1},{1,-1},{1,1}};
     int     dir_i, dir_j;
+    int     posi_destino = jo.getPosi_destino();
+    int     posj_destino = jo.getPosj_destino();
 
     if(jo.getJogador() == PECAS_BRANCAS){
 
-        if(m_tabuleiro[jo.getPosi_destino()][jo.getPosj_destino()] == POS_BRANCAS){
+        if(m_tabuleiro[posi_destino][posj_destino] == POS_BRANCAS){
             for (int i = 0; i < 4; i++)
             {
                 dir_i = direcoes[i][0];
                 dir_j = direcoes[i][1];
 
-                if(validaLimite(dir_i * LIMITE_SIMPLES + jo.getPosi_destino() , dir_j * LIMITE_SIMPLES + jo.getPosj_destino())){
+                if(validaLimite(dir_i * LIMITE_SIMPLES + posi_destino , dir_j * LIMITE_SIMPLES + posj_destino)){
 
-                    if(m_tabuleiro[(dir_i + jo.getPosi_destino())][(dir_j + jo.getPosj_destino())] == POS_PRETAS && 
-                        m_tabuleiro[(dir_i * LIMITE_SIMPLES + jo.getPosi_destino())][(dir_j * LIMITE_SIMPLES + jo.getPosj_destino())] == POS_VAZIO ){
+                    if((m_tabuleiro[(dir_i + posi_destino)][(dir_j + posj_destino)] == POS_PRETAS ||
+                        m_tabuleiro[(dir_i * 1 + posi_destino)][(dir_j * 1 + posj_destino)] == DAMAS_PRETAS) && 
+                        m_tabuleiro[(dir_i * LIMITE_SIMPLES + posi_destino)][(dir_j * LIMITE_SIMPLES + posj_destino)] == POS_VAZIO ){
                             return true;
                     }
                 }   
             }
-        }else if(m_tabuleiro[jo.getPosi_destino()][jo.getPosj_destino()] == DAMAS_BRANCAS){
+        }else if(m_tabuleiro[posi_destino][posj_destino] == DAMAS_BRANCAS){
 
             for (int i = 0; i < 4; i++)
             {
@@ -447,10 +450,11 @@ bool Tabuleiro::validaCaptura(Jogada& jo){
 
                 for (int limite = 1; limite < TAM_TABULEIRO; limite++)
                 {
-                    if(validaLimite((dir_i * limite) + dir_i + jo.getPosi_destino() , (dir_j * limite) + dir_j + jo.getPosj_destino())){
+                    if(validaLimite((dir_i * limite) + dir_i + posi_destino , (dir_j * limite) + dir_j + posj_destino)){
 
-                        if(m_tabuleiro[((dir_i * limite) + jo.getPosi_destino())][((dir_j * limite) + jo.getPosj_destino())] == POS_PRETAS && 
-                            m_tabuleiro[((dir_i * limite) + dir_i + jo.getPosi_destino())][((dir_j * limite) + dir_j + jo.getPosj_destino())] == POS_VAZIO ){
+                        if((m_tabuleiro[((dir_i * limite) + posi_destino)][((dir_j * limite) + posj_destino)] == POS_PRETAS ||
+                            m_tabuleiro[(dir_i * 1 + posi_destino)][(dir_j * 1 + posj_destino)] == DAMAS_PRETAS) && 
+                            m_tabuleiro[((dir_i * limite) + dir_i + posi_destino)][((dir_j * limite) + dir_j + posj_destino)] == POS_VAZIO ){
                                 return true;
                         }
                     }
@@ -462,21 +466,22 @@ bool Tabuleiro::validaCaptura(Jogada& jo){
     
     }else if(jo.getJogador() == PECAS_PRETAS){
 
-        if(m_tabuleiro[jo.getPosi_destino()][jo.getPosj_destino()] == POS_PRETAS){
+        if(m_tabuleiro[posi_destino][posj_destino] == POS_PRETAS){
             for (int i = 0; i < 4; i++)
             {
                 dir_i = direcoes[i][0];
                 dir_j = direcoes[i][1];
 
-                    if( validaLimite(dir_i * LIMITE_SIMPLES + jo.getPosi_destino() , dir_j * LIMITE_SIMPLES + jo.getPosj_destino()) ){
+                    if( validaLimite(dir_i * LIMITE_SIMPLES + posi_destino , dir_j * LIMITE_SIMPLES + posj_destino) ){
 
-                            if(m_tabuleiro[(dir_i * 1 + jo.getPosi_destino())][(dir_j * 1 + jo.getPosj_destino())] == POS_BRANCAS && 
-                                m_tabuleiro[(dir_i * LIMITE_SIMPLES + jo.getPosi_destino())][(dir_j * LIMITE_SIMPLES + jo.getPosj_destino())] == POS_VAZIO ){
+                            if((m_tabuleiro[(dir_i * 1 + posi_destino)][(dir_j * 1 + posj_destino)] == POS_BRANCAS ||
+                                m_tabuleiro[(dir_i * 1 + posi_destino)][(dir_j * 1 + posj_destino)] == DAMAS_BRANCAS) && 
+                                m_tabuleiro[(dir_i * LIMITE_SIMPLES + posi_destino)][(dir_j * LIMITE_SIMPLES + posj_destino)] == POS_VAZIO ){
                                     return true;
                             }
                         }   
             }
-        }else if(m_tabuleiro[jo.getPosi_destino()][jo.getPosj_destino()] == DAMAS_PRETAS){
+        }else if(m_tabuleiro[posi_destino][posj_destino] == DAMAS_PRETAS){
 
             for (int i = 0; i < 4; i++)
             {
@@ -485,10 +490,11 @@ bool Tabuleiro::validaCaptura(Jogada& jo){
 
                 for (int limite = 1; limite < TAM_TABULEIRO; limite++)
                 {
-                    if(validaLimite((dir_i * limite) + dir_i + jo.getPosi_destino() , (dir_j * limite) + dir_j + jo.getPosj_destino())){
+                    if(validaLimite((dir_i * limite) + dir_i + posi_destino , (dir_j * limite) + dir_j + posj_destino)){
 
-                        if(m_tabuleiro[((dir_i * limite) + jo.getPosi_destino())][((dir_j * limite) + jo.getPosj_destino())] == POS_BRANCAS && 
-                            m_tabuleiro[((dir_i * limite) + dir_i + jo.getPosi_destino())][((dir_j * limite) + dir_j + jo.getPosj_destino())] == POS_VAZIO ){
+                        if((m_tabuleiro[((dir_i * limite) + posi_destino)][((dir_j * limite) + posj_destino)] == POS_BRANCAS ||
+                            m_tabuleiro[(dir_i * 1 + posi_destino)][(dir_j * 1 + posj_destino)] == DAMAS_BRANCAS) && 
+                            m_tabuleiro[((dir_i * limite) + dir_i + posi_destino)][((dir_j * limite) + dir_j + posj_destino)] == POS_VAZIO ){
                                 return true;
                         }
                     }
@@ -524,9 +530,9 @@ bool Tabuleiro::validaCapturaAll(Jogada& jo){
                 dir_i = direcoes[di][0];
                 dir_j = direcoes[di][1];
 
-                if(validaLimite(dir_i * LIMITE_SIMPLES + i , dir_j * LIMITE_SIMPLES + j)){
+                if(validaLimite( i + dir_i * LIMITE_SIMPLES , j + dir_j * LIMITE_SIMPLES)){
 
-                    if(m_tabuleiro[(dir_i + i)][(dir_j + j)] == POS_PRETAS && 
+                    if((m_tabuleiro[(dir_i + i)][(dir_j + j)] == POS_PRETAS  || m_tabuleiro[(dir_i + i)][(dir_j + j)] == DAMAS_PRETAS) && 
                         m_tabuleiro[(dir_i * LIMITE_SIMPLES + i)][(dir_j * LIMITE_SIMPLES + j)] == POS_VAZIO ){
                             return true;
                     }
@@ -543,7 +549,7 @@ bool Tabuleiro::validaCapturaAll(Jogada& jo){
                 {
                     if(validaLimite((dir_i * limite) + dir_i + i , (dir_j * limite) + dir_j + j)){
 
-                        if(m_tabuleiro[((dir_i * limite) + i)][((dir_j * limite) + j)] == POS_PRETAS && 
+                        if((m_tabuleiro[((dir_i * limite) + i)][((dir_j * limite) + j)] == POS_PRETAS || m_tabuleiro[((dir_i * limite) + i)][((dir_j * limite) + j)] == DAMAS_PRETAS) && 
                             m_tabuleiro[((dir_i * limite) + dir_i + i)][((dir_j * limite) + dir_j + j)] == POS_VAZIO ){
                                 return true;
                         }
@@ -577,7 +583,7 @@ bool Tabuleiro::validaCapturaAll(Jogada& jo){
 
                 if( validaLimite(dir_i * LIMITE_SIMPLES + i , dir_j * LIMITE_SIMPLES + j) ){
 
-                        if(m_tabuleiro[(dir_i * 1 + i)][(dir_j * 1 + j)] == POS_BRANCAS && 
+                        if((m_tabuleiro[(dir_i + i)][(dir_j + j)] == POS_BRANCAS || m_tabuleiro[(dir_i + i)][(dir_j + j)] == DAMAS_BRANCAS) && 
                             m_tabuleiro[(dir_i * LIMITE_SIMPLES + i)][(dir_j * LIMITE_SIMPLES + j)] == POS_VAZIO ){
                                 return true;
                         }
@@ -594,7 +600,7 @@ bool Tabuleiro::validaCapturaAll(Jogada& jo){
                 {
                     if(validaLimite((dir_i * limite) + dir_i + i , (dir_j * limite) + dir_j + j)){
 
-                        if(m_tabuleiro[((dir_i * limite) + i)][((dir_j * limite) + j)] == POS_BRANCAS && 
+                        if((m_tabuleiro[((dir_i * limite) + i)][((dir_j * limite) + j)] == POS_BRANCAS || m_tabuleiro[(dir_i * limite + i)][(dir_j * limite + j)] == DAMAS_BRANCAS) && 
                             m_tabuleiro[((dir_i * limite) + dir_i + i)][((dir_j * limite) + dir_j + j)] == POS_VAZIO ){
                                 return true;
                         }
