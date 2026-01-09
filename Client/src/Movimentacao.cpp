@@ -106,21 +106,26 @@ void Movimentacao::selecionarPosicao(){
                         }else{
                             j->addJ();
                         }
-
+                        
                         tab->limpaTela();
                         msgJogadorVez();
                         tab->selecionaPos(*j);
                         SINALIZA
-                    break;
+                        break;
                     }
                 }
                 
             }else if (tecla == ENTER)
             {
-                 desativaModoRaw();
-
-                 tab->verificarDama();
-
+                desativaModoRaw();
+                
+                tab->verificarDama();
+                
+                if(tab->verificaVitoria()){
+                    j->setFinalPartida(VITORIA);
+                    c->send_jogada(*j);
+                }
+                
                 if(tab->validaCapturaAll(*j)) j->setCaptura(true);
 
                  if(!pos_selecionada && tab->validaJogada_ini(*j)){
@@ -166,10 +171,6 @@ void Movimentacao::selecionarPosicao(){
                     continue;
                 }
 
-                if(tab->verificaVitoria()){
-                    j->setFinalPartida(VITORIA);
-                    c->send_jogada(*j);
-                }
 
                  return;
 
