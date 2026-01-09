@@ -145,3 +145,9 @@ void Mensagem::msgFinalPartida(int tipo,Jogador jo){
     }
 
 }
+
+void Mensagem::msgAgradecimento(){
+    SINALIZA
+    cout<< "                    Obrigado por Jogar, volte sempre!!! ;)\n";
+    SINALIZA
+}

@@ -72,6 +72,8 @@ class Tabuleiro
         int getQntde_brancas();
         int getQntde_pretas();
 
+        void resetaPartida();
+
     private:
 
         Matriz m_tabuleiro;

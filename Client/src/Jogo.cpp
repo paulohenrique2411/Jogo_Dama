@@ -54,6 +54,7 @@ Jogada*             j = new Jogada;
 Tabuleiro*          tab = new Tabuleiro;
 bool                minhavez;
 string              mensagem;
+int                 ret = {};
 
 minhavez = (jogador == PECAS_BRANCAS)? true : false;
 
@@ -75,12 +76,12 @@ while (true)
     }else{
         if(!c->recv_jogada(*j)) return;
 
-        if(j->getFinalPartida() == EMPATE){
-            c->send_jogada(*j);
-            finalPartida(EMPATE, *tab);
-        }else if(j->getFinalPartida() == VITORIA){
-            c->send_jogada(*j);
-            finalPartida(VITORIA, *tab);
+        ret = validaRetorno(*j, *tab, minhavez);
+
+        if(ret == CONTINUA){
+            continue;
+        }else if(ret == PARA){
+            return;
         }
 
         tab->verificarDama();
@@ -134,31 +135,50 @@ delete tab;
 
 
 
-void Jogo::finalPartida(int tipo, Tabuleiro tab){
+bool Jogo::finalPartida(int tipo, Tabuleiro tab){
+
+    string retorno;
+
+    tab.limpaTela();
 
     switch (tipo)
     {
     case EMPATE:
         jo.empate ++;
         msgFinalPartida(EMPATE, jo);
+        cin >>  retorno;
+        
+        c->send_msg(retorno);
         break;
     case VITORIA:
         if(tab.getQntde_brancas() == 0 && jo.m_pecas == PECAS_PRETAS){ // Preto ganha
             jo.vitorias ++;
             jo.adv_derrotas ++;
             msgFinalPartida(VITORIA_B, jo);
+            cin >>  retorno;
+        
+            c->send_msg(retorno);
         }else if(tab.getQntde_pretas() == 0 && jo.m_pecas == PECAS_BRANCAS ){ // Branco ganha
             jo.vitorias ++;
             jo.adv_derrotas ++;
             msgFinalPartida(VITORIA_W, jo);
+            cin >>  retorno;
+        
+            c->send_msg(retorno);
         }else if(tab.getQntde_brancas() == 0 && jo.m_pecas == PECAS_BRANCAS){
             jo.derrotas ++;
             jo.adv_vitorias ++;
             msgFinalPartida(VITORIA_B, jo);
+            cin >>  retorno;
+        
+            c->send_msg(retorno);
         }else{
             jo.derrotas ++;
             jo.adv_vitorias ++;
             msgFinalPartida(VITORIA_W, jo);
+            cin >>  retorno;
+        
+            c->send_msg(retorno);
         }
         break;
     
@@ -166,5 +186,36 @@ void Jogo::finalPartida(int tipo, Tabuleiro tab){
         break;
     }
 
+    if(toupper(retorno[0]) == 'S'){
+            return true;
+        }
+        return false;
 
+
+}
+
+
+
+int Jogo::validaRetorno(Jogada j, Tabuleiro& tab,bool& vez){
+    if(j.getFinalPartida() == EMPATE){
+            c->send_jogada(j);
+            if(finalPartida(EMPATE, tab)){
+                tab.resetaPartida();
+                vez = (jo.m_pecas == PECAS_BRANCAS)? true : false;
+                return CONTINUA;
+            }
+            msgAgradecimento();
+            return PARA;
+        }else if(j.getFinalPartida() == VITORIA){
+            c->send_jogada(j);
+            if(finalPartida(VITORIA, tab)){
+                tab.resetaPartida();
+                vez = (jo.m_pecas == PECAS_BRANCAS)? true : false;
+                return CONTINUA;
+            }
+            msgAgradecimento();
+            return PARA;
+        }
+
+    return PARA;
 }

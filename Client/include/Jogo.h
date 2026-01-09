@@ -8,6 +8,9 @@
 #define SIM        'S'
 #define NAO        'N'
 
+#define CONTINUA    1
+#define PARA        2
+
 class Jogo : public Mensagem
 {
 private:
@@ -16,10 +19,12 @@ private:
 
     void fluxoJogo(const char& jogador);
 
+    int validaRetorno(Jogada j, Tabuleiro& tab,bool& vez);
+
 public:
     Jogo(Conexao* c);
 
     void inicioJogo();
-    void finalPartida(int tipo, Tabuleiro tab);
+    bool finalPartida(int tipo, Tabuleiro tab);
 };
 

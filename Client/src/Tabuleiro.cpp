@@ -3,7 +3,7 @@
 Tabuleiro::Tabuleiro(){
     qntde_pecas_brancas = QNTDE_PECAS;
     qntde_pecas_pretas = QNTDE_PECAS;
-    
+
     criaTabuleiro();
 }
 
@@ -712,4 +712,11 @@ bool Tabuleiro::verificaVitoria(){
         return true;
     }
     return false;
+}
+
+void Tabuleiro::resetaPartida(){
+    qntde_pecas_brancas = QNTDE_PECAS;
+    qntde_pecas_pretas = QNTDE_PECAS;
+
+    criaTabuleiro();
 }

@@ -47,6 +47,7 @@ public:
     void msgFinalPartida(int tipo,Jogador jo);
 
     void msgInicio();
+    void msgAgradecimento();
 };
 
 
