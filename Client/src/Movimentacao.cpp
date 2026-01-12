@@ -27,12 +27,12 @@ void Movimentacao::ativaModoRaw(){
 
 void Movimentacao::selecionarPosicao(){
 
+    ativaModoRaw();
+
     char     tecla = {0};
     bool     pos_selecionada = false;
 
     tab->limpaTela();
-
-    ativaModoRaw();
 
 
     if(j->getJogador() == PECAS_PRETAS){
