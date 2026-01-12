@@ -340,7 +340,7 @@ bool Tabuleiro::validaJogada_des(Jogada& j)
                 for (auto [i,j] : pos_para_captura)
                 {
                     m_tabuleiro[i][j] = POS_VAZIO;
-                    qntde_pecas_pretas--;
+                    qntde_pecas_brancas--;
                 }
             
                 

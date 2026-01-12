@@ -5,7 +5,6 @@ struct termios Movimentacao::orig_termios;
 Movimentacao::Movimentacao(Tabuleiro* tab, Jogada* j, Conexao* c): tab(tab), j(j), c(c)
 {
 
-    ativaModoRaw();
 }
 Movimentacao::~Movimentacao(){
     desativaModoRaw();

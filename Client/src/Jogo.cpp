@@ -64,9 +64,6 @@ j->setJogador(jogador);
 
 Movimentacao mov(tab, j, c);
 
-tab->alterateste(1,3, string(Tabuleiro::POS_VAZIO));
-tab->alterateste(5,7, string(Tabuleiro::DAMAS_PRETAS));
-
 
 tab->limpaTela();
 msgJogadorVez(j->getJogador());
