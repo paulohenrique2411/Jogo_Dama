@@ -127,6 +127,7 @@ void Movimentacao::selecionarPosicao(){
                     j->setInicio(j->getI());
                     j->setJnicio(j->getJ());
                     pos_selecionada = true;
+                    ativaModoRaw();
                     continue;
                  }else if(pos_selecionada && tab->validaJogada_des(*j)){
                     j->setIdestino(j->getI());
