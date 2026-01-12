@@ -267,6 +267,10 @@ bool Tabuleiro::validaJogada_des(Jogada& j)
 
             }
 
+            if(j.getCaptura() && pos_para_captura.size() == 0){
+                return false;
+            }
+
             if(pos_para_captura.size() > 0){
                 for (auto [i,j] : pos_para_captura)
                 {
@@ -326,6 +330,10 @@ bool Tabuleiro::validaJogada_des(Jogada& j)
                     return false;
                 }
 
+            }
+
+            if(j.getCaptura() && pos_para_captura.size() == 0){
+                return false;
             }
 
             if(pos_para_captura.size() > 0){
