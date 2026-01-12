@@ -63,11 +63,11 @@ void Tabuleiro::mostraTabuleiro(const char& jogador, Matriz tabuleiro){
 
                 if(tabuleiro[i][j] == POS_BRANCAS || tabuleiro[i][j] == DAMAS_BRANCAS)
                 {
-                    cout << COR_PRETO << COR_BRANCA << tabuleiro[i][j];
+                    cout << COR_BRANCA << tabuleiro[i][j];
 
                 }else if(tabuleiro[i][j] == POS_PRETAS || tabuleiro[i][j] == DAMAS_PRETAS)
                 {
-                    cout << COR_CIANO << tabuleiro[i][j];
+                    cout << COR_PRETO << tabuleiro[i][j];
                 
                 }else{
                     cout << RESETA_COR << tabuleiro[i][j];
@@ -91,11 +91,11 @@ void Tabuleiro::mostraTabuleiro(const char& jogador, Matriz tabuleiro){
             {
                 if(tabuleiro[i][j] == POS_BRANCAS || tabuleiro[i][j] == DAMAS_BRANCAS)
                 {
-                    cout << COR_PRETO << COR_BRANCA << tabuleiro[i][j];
+                    cout << COR_BRANCA << tabuleiro[i][j];
 
                 }else if(tabuleiro[i][j] == POS_PRETAS || tabuleiro[i][j] == DAMAS_PRETAS)
                 {
-                    cout << COR_CIANO << tabuleiro[i][j];
+                    cout << COR_PRETO << tabuleiro[i][j];
                 
                 }else{
                     cout << RESETA_COR << tabuleiro[i][j];
