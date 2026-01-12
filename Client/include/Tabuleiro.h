@@ -18,8 +18,8 @@ using namespace std;
 #define     LIMITE_SIMPLES  2
 
 
-#define BACK_AZUL cout << "\033[44;37m";
-#define RESET_BACK cout << "\033[0m";
+#define BACK_AZUL cout << "\033[44;37m" << endl;
+#define RESET_BACK cout << "\033[0m" << endl;
 
 using Matriz = array<array<string, TAM_TABULEIRO>,TAM_TABULEIRO>;
 

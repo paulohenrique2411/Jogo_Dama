@@ -114,7 +114,7 @@ void Tabuleiro::mostraTabuleiro(const char& jogador){
 
     char letras[TAM_TABULEIRO] = {'A','B','C','D','E','F','G','H'};
 
-    
+    BACK_AZUL
 
     if(jogador == PECAS_PRETAS){
 
@@ -142,7 +142,7 @@ void Tabuleiro::mostraTabuleiro(const char& jogador){
                 }
                 
             }
-            cout << RESETA_COR << endl;
+            BACK_AZUL
         }
     }else{
 
@@ -169,9 +169,11 @@ void Tabuleiro::mostraTabuleiro(const char& jogador){
                     cout << RESETA_COR << m_tabuleiro[i][j];
                 }
             }
-            cout << RESETA_COR << endl;
+            BACK_AZUL
        }
     }
+
+    RESET_BACK
 
 }
 
