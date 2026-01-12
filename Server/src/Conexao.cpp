@@ -68,63 +68,63 @@ int Conexao::novaConexao(){
 }
 
 
-bool Conexao::send_msg(string jogador, string mensagem){
+bool Conexao::send_msg(int socket, string mensagem){
     
-    if(m_jogadores.find(jogador) == m_jogadores.end()) return false;
-
-    int socket = m_jogadores[jogador];
 
     int ret = send(socket,mensagem.c_str(), mensagem.length(),0);
 
     if(ret < 0){
         cout << "[ERROR] Falha ao enviar mensagem para o socket " << socket << endl;
-        fecharConexao(jogador);
+        fecharConexao(socket);
         return false;
     }
     
-    cout << "Mensagem enviada para o socket " << m_jogadores[jogador] << " :" << mensagem << endl;
+    cout << "Mensagem enviada para o socket " << socket << " :" << mensagem << endl;
     
 
     return true;
 }
 
-bool Conexao::receive_msg(string jogador, string& mensagem){
-
-    if(m_jogadores.find(jogador) == m_jogadores.end()) return false;
+bool Conexao::receive_msg(int socket, string& mensagem){
 
     char buffer[256] = {};
 
-    int bytes = recv(m_jogadores[jogador], buffer, sizeof(buffer) - 1, 0);
+    int bytes = recv(socket, buffer, sizeof(buffer) - 1, 0);
 
     if(bytes <= 0){
-        cout << "[ERROR] falha ao receber a mensagem do jogador " << jogador << " do socket " << m_jogadores[jogador] << endl;
-        fecharConexao(jogador);
+        cout << "[ERROR] falha ao receber a mensagem do jogador do socket " << socket << endl;
+        fecharConexao(socket);
         return false;
     }
 
     mensagem = string(buffer);
 
-    cout << "Mensagem recebida do socket " << m_jogadores[jogador] << " :" << mensagem << endl;
+    cout << "Mensagem recebida do socket " << socket << " :" << mensagem << endl;
 
     return true;
 }
 
 
 
-void Conexao::fecharConexao(string jogador){
+void Conexao::fecharConexao(int socket){
 
-    if(m_jogadores.count(jogador)){
-        close(m_jogadores[jogador]);
-        m_jogadores.erase(jogador);
-    }else{
-        perror("[INFO] O jogador com esse caracter não está disponivel.");
+    for (size_t i = 0; i < m_jogadores.size(); i++)
+    {
+        if (m_jogadores[i] == socket)
+        {
+            m_jogadores.erase(m_jogadores.begin() + i);
+            close(socket);
+            cout << "Jogador do socket " << socket << " foi desconectado\n";
+        }
+        
     }
+    
 }
 
 void Conexao::fecharConexoes(){
 
     if(m_jogadores.size() > 0){
-        for (auto [key, socket] : m_jogadores)
+        for (auto socket : m_jogadores)
         {
             close(socket);
         }        
@@ -139,12 +139,16 @@ bool Conexao::conexaoJogadores(){
    {
         int socket_jogador = novaConexao();
 
-        
         if(!addConexao(socket_jogador)) return false;
+
+        if(m_jogadores.size() == 1){
+            send_msg(socket_jogador,s(PECAS_BRANCAS));
+        }else{
+            send_msg(socket_jogador,s(PECAS_PRETAS));
+        }
         
    }
-   send_msg(s(PECAS_BRANCAS),s(PECAS_BRANCAS));
-   send_msg(s(PECAS_PRETAS), s(PECAS_PRETAS));
+   
    return true;
 }
 
@@ -154,11 +158,10 @@ bool Conexao::addConexao(const int socket_jogador){
     
         if (m_jogadores.size() == 0 )
         {
-            cout << socket_jogador << endl;
-            m_jogadores.insert({s(PECAS_BRANCAS), socket_jogador});
+            m_jogadores.push_back(socket_jogador);
             cout << "[INFO] Conexão do jogador das peças " << PECAS_BRANCAS << " realizada com sucesso.\n";
         }else{
-            m_jogadores.insert({s(PECAS_PRETAS), socket_jogador});
+            m_jogadores.push_back(socket_jogador);
             cout << "[INFO] Conexão do jogador das peças " << PECAS_PRETAS << " realizada com sucesso.\n";
         }
 
@@ -181,4 +184,70 @@ int Conexao::obterRetorno(string mensagem){
     }
 
     return 0;
+}
+
+
+void Conexao::loopJogo(){
+
+    if(conexaoJogadores()){
+
+    fd_set fd;
+    FD_ZERO(&fd);
+    FD_SET(m_socket_escuta, &fd);
+    FD_SET(m_jogadores[0], &fd);
+    FD_SET(m_jogadores[1], &fd);
+    int fd_max = m_jogadores[1];
+    bool continua = true;
+
+
+    while (continua)
+    {
+        string mensagem;
+
+        fd_set fd_temp = fd;
+
+        int atividade = select(fd_max + 1, &fd_temp, NULL, NULL, NULL);
+
+        if(atividade < 0){
+            cout << "Erro no select" << endl;
+            break;
+        }
+
+        for (int i = m_jogadores.size() - 1; i >= 0; i--)
+        {
+            int socket = m_jogadores[i];
+            cout << "Verificando atividade no socket " << socket << endl; 
+
+            if(FD_ISSET(socket, &fd_temp)){
+                cout << "verificando mensagem recebida " << endl;
+
+                receive_msg(socket, mensagem);
+
+                if(mensagem.empty()){
+                    FD_CLR(m_jogadores[i], &fd);
+                    fecharConexao(i);
+                    continua = false;
+                }
+
+                enviaMsg(socket, mensagem);
+            }
+            
+        }
+
+        cout << "Verificação de atividade realizada, reiniciando loop\n" << endl;
+        
+    }
+    
+    }else{
+        perror("[ERROR] Não foi possivel estabalecer conexão com todos os jogadores\n");
+        return;
+    }
+}
+
+void Conexao::enviaMsg(int socket, string mensagem){
+    for(auto valor : m_jogadores){
+        if(socket != valor){
+            send_msg(valor, mensagem);
+        }
+    }
 }

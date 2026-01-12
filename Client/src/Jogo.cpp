@@ -73,6 +73,7 @@ SINALIZA
 while (true)
 {
     if(minhavez){
+        j->setJogador(jogador);
         mov.selecionarPosicao();
         minhavez = false;
     }else{
@@ -124,7 +125,6 @@ while (true)
             SINALIZA
             continue;
         }
-        j->setJogador(jogador);
         minhavez = true;
     }
 

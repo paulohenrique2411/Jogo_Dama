@@ -13,6 +13,8 @@
 
 #define    PECAS_BRANCAS       "W"
 #define    PECAS_PRETAS        "B"
+#define    BRANCAS              0
+#define    PRETAS               1
 
 #define PORTA 8080
 #define MAXCON 2
@@ -23,17 +25,18 @@ class Conexao
 {
 private:
     int m_socket_escuta;
-    map<string,int> m_jogadores;
+    vector<int> m_jogadores;
 
     int novaConexao();
 
-    void fecharConexao(string jogador);
+    void fecharConexao(int jogador);
     void fecharConexoes();
 
     
 
     bool addConexao(const int socket_joagador);
 
+    void enviaMsg(int socket, string mensagem);
 
     void iniciaServ();
 
@@ -44,11 +47,12 @@ public:
     Conexao(/* args */);
     ~Conexao();
 
-    bool send_msg(string jogador, string mensagem);
-    bool receive_msg(string jogador, string& mensagem);
+    bool send_msg(int socket, string mensagem);
+    bool receive_msg(int socket, string& mensagem);
 
     int obterRetorno(string mensagem);
 
+    void loopJogo();
 
     bool conexaoJogadores();
 
