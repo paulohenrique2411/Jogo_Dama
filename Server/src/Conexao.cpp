@@ -75,7 +75,7 @@ bool Conexao::send_msg(int socket, string mensagem){
 
     if(ret < 0){
         cout << "[ERROR] Falha ao enviar mensagem para o socket " << socket << endl;
-        fecharConexao(socket);
+        fecharConexoes();
         return false;
     }
     
@@ -93,7 +93,7 @@ bool Conexao::receive_msg(int socket, string& mensagem){
 
     if(bytes <= 0){
         cout << "[ERROR] falha ao receber a mensagem do jogador do socket " << socket << endl;
-        fecharConexao(socket);
+        fecharConexoes();
         return false;
     }
 
@@ -197,10 +197,9 @@ void Conexao::loopJogo(){
     FD_SET(m_jogadores[0], &fd);
     FD_SET(m_jogadores[1], &fd);
     int fd_max = m_jogadores[1];
-    bool continua = true;
 
 
-    while (continua)
+    while (true)
     {
         string mensagem;
 
@@ -221,15 +220,20 @@ void Conexao::loopJogo(){
             if(FD_ISSET(socket, &fd_temp)){
                 cout << "verificando mensagem recebida " << endl;
 
-                receive_msg(socket, mensagem);
-
-                if(mensagem.empty()){
-                    FD_CLR(m_jogadores[i], &fd);
-                    fecharConexao(i);
-                    continua = false;
+                if(!receive_msg(socket, mensagem)){
+                    reconexao(fd);
+                    continue;
                 }
 
-                enviaMsg(socket, mensagem);
+                if(mensagem.empty()){
+                    reconexao(fd);
+                    continue;
+                }
+
+                if(!enviaMsg(socket, mensagem)){
+                    reconexao(fd);
+                    continue;
+                }
             }
             
         }
@@ -244,10 +248,27 @@ void Conexao::loopJogo(){
     }
 }
 
-void Conexao::enviaMsg(int socket, string mensagem){
+bool Conexao::enviaMsg(int socket, string mensagem){
     for(auto valor : m_jogadores){
-        if(socket != valor){
-            send_msg(valor, mensagem);
+        if(socket != valor && send_msg(valor, mensagem)){
+            return true;
         }
     }
+    return false;
+}
+
+
+void Conexao::reconexao(fd_set& fd){
+
+    FD_CLR(m_jogadores[0], &fd);
+    FD_CLR(m_jogadores[1], &fd);
+
+    
+    fecharConexoes();
+
+    conexaoJogadores();
+
+    FD_SET(m_jogadores[0], &fd);
+    FD_SET(m_jogadores[1], &fd);
+
 }

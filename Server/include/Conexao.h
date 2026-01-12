@@ -36,7 +36,9 @@ private:
 
     bool addConexao(const int socket_joagador);
 
-    void enviaMsg(int socket, string mensagem);
+    bool enviaMsg(int socket, string mensagem);
+
+    void reconexao(fd_set& fd);
 
     void iniciaServ();
 
