@@ -121,10 +121,6 @@ void Movimentacao::selecionarPosicao(){
                 
                 tab->verificarDama();
                 
-                if(tab->verificaVitoria()){
-                    j->setFinalPartida(VITORIA);
-                    c->send_jogada(*j);
-                }
 
                 if(tab->validaCapturaAll(*j)) j->setCaptura(true);
 
@@ -137,6 +133,11 @@ void Movimentacao::selecionarPosicao(){
                     j->setIdestino(j->getI());
                     j->setJdestino(j->getJ());             
                     tab->alteraTabuleiro(*j);  
+
+                    if(tab->verificaVitoria()){
+                    j->setFinalPartida(VITORIA);
+                    c->send_jogada(*j);
+                    }
 
                     if(j->getCaptura() && tab->validaCaptura(*j)){
                         tab->limpaTela();

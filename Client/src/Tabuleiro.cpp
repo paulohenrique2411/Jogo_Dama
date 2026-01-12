@@ -551,10 +551,10 @@ bool Tabuleiro::validaCapturaAll(Jogada& jo){
             }
         }else if(m_tabuleiro[i][j] == DAMAS_BRANCAS){
 
-            for (int i = 0; i < 4; i++)
+            for (int di = 0; di < 4; di++)
             {
-                dir_i = direcoes[i][0];
-                dir_j = direcoes[i][1];
+                dir_i = direcoes[di][0];
+                dir_j = direcoes[di][1];
 
                 for (int limite = 1; limite < TAM_TABULEIRO; limite++)
                 {
