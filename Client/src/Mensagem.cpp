@@ -103,10 +103,10 @@ void Mensagem::msgFinalPartida(int tipo,Jogador jo){
     case EMPATE:
         SINALIZA
         cout << "                   A partida deu empate o placar está assim:\n";
-        cout << "                                     Você:\n";
-        cout << "                Vitórias: " << jo.vitorias << " Derrotas: " << jo.derrotas << endl;
-        cout << "                                     Adversário:\n";
-        cout << "                Vitórias: " << jo.adv_vitorias << " Derrotas: " << jo.adv_derrotas << endl;
+        cout << "                                     " << COR_VERDE << "Você:" << RESETA << endl;
+        cout << "                        Vitórias: " << jo.vitorias << " Derrotas: " << jo.derrotas << endl;
+        cout << "                                     " << COR_VERMELHO << "Adversário:" << RESETA << endl;
+        cout << "                        Vitórias: " << jo.adv_vitorias << " Derrotas: " << jo.adv_derrotas << endl;
         cout << "                                    Empates: " << jo.empate << endl;
         SINALIZA
         cout << "                        digite [S] para jogar novamente \n";
@@ -117,10 +117,10 @@ void Mensagem::msgFinalPartida(int tipo,Jogador jo){
     case VITORIA_W:
         cout << "                  O Jogador das peças Brancas ganhou a Partida !!!\n";
         cout << "                             o placar agora está assim\n";
-        cout << "                                      Você:\n";
-        cout << "                Vitórias: " << jo.vitorias << " Derrotas: " << jo.derrotas << endl;
-        cout << "                                     Adversário:\n";
-        cout << "                Vitórias: " << jo.adv_vitorias << " Derrotas: " << jo.adv_derrotas << endl;
+        cout << "                                     " << COR_VERDE << "Você:" << RESETA << endl;
+        cout << "                         Vitórias: " << jo.vitorias << " Derrotas: " << jo.derrotas << endl;
+        cout << "                                     " << COR_VERMELHO << "Adversário:" << RESETA << endl;
+        cout << "                         Vitórias: " << jo.adv_vitorias << " Derrotas: " << jo.adv_derrotas << endl;
         cout << "                                    Empates: " << jo.empate << endl;
         SINALIZA
         cout << "                        digite [S] para jogar novamente \n";
@@ -130,10 +130,10 @@ void Mensagem::msgFinalPartida(int tipo,Jogador jo){
     case VITORIA_B:
         cout << "                  O Jogador das peças Pretas ganhou a Partida !!!\n";
         cout << "                             o placar agora está assim\n";
-        cout << "                                      Você:\n";
-        cout << "                Vitórias: " << jo.vitorias << "            Derrotas: " << jo.derrotas << endl;
-        cout << "                                     Adversário:\n";
-        cout << "                Vitórias: " << jo.adv_vitorias << "        Derrotas: " << jo.adv_derrotas << endl;
+        cout << "                                     " << COR_VERDE << "Você:" << RESETA << endl;
+        cout << "                        Vitórias: " << jo.vitorias << "            Derrotas: " << jo.derrotas << endl;
+        cout << "                                     " << COR_VERMELHO << "Adversário:" << RESETA << endl;
+        cout << "                        Vitórias: " << jo.adv_vitorias << "        Derrotas: " << jo.adv_derrotas << endl;
         cout << "                                    Empates: " << jo.empate << endl;
         SINALIZA
         cout << "                        digite [S] para jogar novamente \n";

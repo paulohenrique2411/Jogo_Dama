@@ -17,10 +17,12 @@ using namespace std;
 #define     QNTDE_PECAS     12
 #define     LIMITE_SIMPLES  2
 
-
-#define BACK_AZUL    cout << "\033[44;37m" << endl;
-#define BACK_AZUL_SL cout << "\033[44;37m";
-#define RESET_BACK   cout << "\033[0m" << endl;
+#define BACK_BRANCO    cout << "\033[47;30m"
+#define BACK_PRETO     cout << "\033[40;37m"
+#define RESET_BACK_SL  cout << "\033[48;5;236m" << "\033[37m"
+#define RESET_BACK     cout << "\033[0m" << endl;
+#define BOLD           "\e[1m"
+#define BOLD_OFF       "\e[m"
 
 using Matriz = array<array<string, TAM_TABULEIRO>,TAM_TABULEIRO>;
 

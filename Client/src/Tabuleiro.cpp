@@ -46,8 +46,6 @@ void Tabuleiro::mostraTabuleiro(const char& jogador, Matriz tabuleiro){
 
     char letras[TAM_TABULEIRO] = {'A','B','C','D','E','F','G','H'};
 
-    BACK_AZUL
-
     if(jogador == PECAS_PRETAS){
 
         cout << "              ";
@@ -59,22 +57,23 @@ void Tabuleiro::mostraTabuleiro(const char& jogador, Matriz tabuleiro){
     
         for(int i = 0; i  < TAM_TABULEIRO; i++){
             cout << "           " << i << " "; 
+
             for(int j = 0; j < TAM_TABULEIRO; j++){
 
                 if(tabuleiro[i][j] == POS_BRANCAS || tabuleiro[i][j] == DAMAS_BRANCAS)
                 {
-                    cout << COR_BRANCA << tabuleiro[i][j];
+                    BACK_BRANCO << tabuleiro[i][j];
 
                 }else if(tabuleiro[i][j] == POS_PRETAS || tabuleiro[i][j] == DAMAS_PRETAS)
                 {
-                    cout << COR_PRETO << tabuleiro[i][j];
+                    BACK_PRETO << BOLD << tabuleiro[i][j] << BOLD_OFF;
                 
                 }else{
-                    BACK_AZUL_SL
+                    RESET_BACK_SL << tabuleiro[i][j];
                 }
                 
             }
-            BACK_AZUL
+            RESET_BACK
         }
     }else{
 
@@ -87,25 +86,24 @@ void Tabuleiro::mostraTabuleiro(const char& jogador, Matriz tabuleiro){
 
         for(int i = TAM_TABULEIRO - 1; i >= 0 ; i--){
             cout << "            " << i << " "; 
+
             for (int j = TAM_TABULEIRO - 1; j >= 0; j--)
             {
                 if(tabuleiro[i][j] == POS_BRANCAS || tabuleiro[i][j] == DAMAS_BRANCAS)
                 {
-                    cout << COR_BRANCA << tabuleiro[i][j];
+                    BACK_BRANCO << tabuleiro[i][j];
 
                 }else if(tabuleiro[i][j] == POS_PRETAS || tabuleiro[i][j] == DAMAS_PRETAS)
                 {
-                    cout << COR_PRETO << tabuleiro[i][j];
+                    BACK_PRETO << BOLD << tabuleiro[i][j] << BOLD_OFF;
                 
                 }else{
-                    BACK_AZUL_SL
+                    RESET_BACK_SL << tabuleiro[i][j];
                 }
             }
-            BACK_AZUL
+            RESET_BACK
        }
     }
-
-    RESET_BACK
 }
 
 
@@ -114,7 +112,6 @@ void Tabuleiro::mostraTabuleiro(const char& jogador){
 
     char letras[TAM_TABULEIRO] = {'A','B','C','D','E','F','G','H'};
 
-    BACK_AZUL
 
     if(jogador == PECAS_PRETAS){
 
@@ -127,6 +124,7 @@ void Tabuleiro::mostraTabuleiro(const char& jogador){
     
         for(int i = 0; i  < TAM_TABULEIRO; i++){
             cout << "            " << i << " "; 
+
             for(int j = 0; j < TAM_TABULEIRO; j++){
 
                 if(m_tabuleiro[i][j] == POS_BRANCAS || m_tabuleiro[i][j] == DAMAS_BRANCAS)
@@ -135,14 +133,14 @@ void Tabuleiro::mostraTabuleiro(const char& jogador){
 
                 }else if(m_tabuleiro[i][j] == POS_PRETAS || m_tabuleiro[i][j] == DAMAS_PRETAS)
                 {
-                    cout << COR_CIANO << m_tabuleiro[i][j];
+                    BACK_PRETO << BOLD << m_tabuleiro[i][j] << BOLD_OFF;
                 
                 }else{
-                    BACK_AZUL_SL
+                    RESET_BACK_SL << m_tabuleiro[i][j];
                 }
                 
             }
-            BACK_AZUL
+            RESET_BACK
         }
     }else{
 
@@ -155,6 +153,7 @@ void Tabuleiro::mostraTabuleiro(const char& jogador){
 
         for(int i = TAM_TABULEIRO - 1; i >= 0 ; i--){
             cout << "            " << i << " "; 
+
             for (int j = TAM_TABULEIRO - 1; j >= 0; j--)
             {
                 if(m_tabuleiro[i][j] == POS_BRANCAS || m_tabuleiro[i][j] == DAMAS_BRANCAS)
@@ -163,17 +162,15 @@ void Tabuleiro::mostraTabuleiro(const char& jogador){
 
                 }else if(m_tabuleiro[i][j] == POS_PRETAS || m_tabuleiro[i][j] == DAMAS_PRETAS)
                 {
-                    cout << COR_CIANO << m_tabuleiro[i][j];
+                    BACK_PRETO << m_tabuleiro[i][j];
                 
                 }else{
-                    BACK_AZUL_SL
+                    RESET_BACK_SL << BOLD << m_tabuleiro[i][j] << BOLD_OFF;
                 }
             }
-            BACK_AZUL
+            RESET_BACK
        }
     }
-
-    RESET_BACK
 
 }
 

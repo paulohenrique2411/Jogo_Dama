@@ -36,10 +36,10 @@ void Movimentacao::selecionarPosicao(){
 
     if(j->getJogador() == PECAS_PRETAS){
         j->setI(TAM_TABULEIRO-1);
-        j->setJ(TAM_TABULEIRO-1);
+        j->setJ(TAM_TABULEIRO-4);
     }else{
         j->setI(0);
-        j->setJ(0);
+        j->setJ(3);
     }
 
     msgJogadorVez();
@@ -172,14 +172,16 @@ void Movimentacao::selecionarPosicao(){
                 }
 
 
-                 return;
+                 break;
 
             }else if (tecla == EMPATE){
+
                 desativaModoRaw();
 
                 j->setFinalPartida(EMPATE);
                 c->send_jogada(*j);
-                return;
+                
+                break;
             }
 
         }

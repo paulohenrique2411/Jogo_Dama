@@ -133,6 +133,10 @@ while (true)
 
         if(ret == REINICIA){
             j->setFinalPartida(0);
+            tab->limpaTela();
+            msgJogadorVez(j->getJogador());
+            tab->mostraTabuleiro(j->getJogador());
+            SINALIZA
             continue;
         }else if(ret == PARA){
             return;

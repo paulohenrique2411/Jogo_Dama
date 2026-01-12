@@ -6,6 +6,9 @@
 using namespace std;
 
 #define SINALIZADOR     "================================================================================"
+#define COR_VERMELHO    "\033[41m"
+#define COR_VERDE       "\033[42m"
+#define RESETA          "\033[0m"
 
 #define VITORIA     1
 #define VITORIA_W   2
