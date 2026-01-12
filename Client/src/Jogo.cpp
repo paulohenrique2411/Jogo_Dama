@@ -30,7 +30,7 @@ void Jogo::inicioJogo(){
     c->send_msg(resposta);
 
     if(toupper(resposta[0]) == NAO){
-        cout << "Obrigado por jogar :) \n";
+        msgAgradecimento();
         return;
     }
 
