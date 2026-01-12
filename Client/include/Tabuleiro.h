@@ -14,7 +14,7 @@ using namespace std;
 #define     DIREITA_CIMA    1
 #define     ESQUERDA_BAIXO  2
 #define     DIREITA_BAIXO   3
-#define     QNTDE_PECAS     12
+#define     QNTDE_PECAS     11
 #define     LIMITE_SIMPLES  2
 
 using Matriz = array<array<string, TAM_TABULEIRO>,TAM_TABULEIRO>;
