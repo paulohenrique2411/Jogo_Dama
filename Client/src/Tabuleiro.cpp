@@ -564,6 +564,8 @@ bool Tabuleiro::validaCapturaAll(Jogada& jo){
                             m_tabuleiro[((dir_i * limite) + dir_i + i)][((dir_j * limite) + dir_j + j)] == POS_VAZIO ){
                                 return true;
                         }
+                    }else{
+                        break;
                     }
                 }
                    
@@ -615,6 +617,8 @@ bool Tabuleiro::validaCapturaAll(Jogada& jo){
                             m_tabuleiro[((dir_i * limite) + dir_i + i)][((dir_j * limite) + dir_j + j)] == POS_VAZIO ){
                                 return true;
                         }
+                    }else{
+                        break;
                     }
                 }
                    
