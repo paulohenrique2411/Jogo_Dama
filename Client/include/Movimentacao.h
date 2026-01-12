@@ -32,6 +32,3 @@ public:
     void selecionarPosicao();
 };
 
-
-#define BACK_AZUL cout << "\033[44;37m";
-#define RESET_BACK cout << "\033[0m";

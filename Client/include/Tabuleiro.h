@@ -17,6 +17,10 @@ using namespace std;
 #define     QNTDE_PECAS     12
 #define     LIMITE_SIMPLES  2
 
+
+#define BACK_AZUL cout << "\033[44;37m";
+#define RESET_BACK cout << "\033[0m";
+
 using Matriz = array<array<string, TAM_TABULEIRO>,TAM_TABULEIRO>;
 
 class Tabuleiro

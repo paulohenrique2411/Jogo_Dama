@@ -24,7 +24,6 @@ void Jogo::inicioJogo(){
 
     system("clear");
 
-    BACK_AZUL
 
     msgInicio();
 
@@ -47,8 +46,6 @@ void Jogo::inicioJogo(){
         
 
     fluxoJogo(jogador[0]);
-
-    RESET_BACK
 
     return;
 }
