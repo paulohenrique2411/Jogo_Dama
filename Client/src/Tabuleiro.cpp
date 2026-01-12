@@ -70,7 +70,7 @@ void Tabuleiro::mostraTabuleiro(const char& jogador, Matriz tabuleiro){
                     cout << COR_PRETO << tabuleiro[i][j];
                 
                 }else{
-                    BACK_AZUL
+                    BACK_AZUL_SL
                 }
                 
             }
@@ -98,7 +98,7 @@ void Tabuleiro::mostraTabuleiro(const char& jogador, Matriz tabuleiro){
                     cout << COR_PRETO << tabuleiro[i][j];
                 
                 }else{
-                    BACK_AZUL
+                    BACK_AZUL_SL
                 }
             }
             BACK_AZUL
@@ -138,7 +138,7 @@ void Tabuleiro::mostraTabuleiro(const char& jogador){
                     cout << COR_CIANO << m_tabuleiro[i][j];
                 
                 }else{
-                    cout << RESETA_COR << m_tabuleiro[i][j];
+                    BACK_AZUL_SL
                 }
                 
             }
@@ -166,7 +166,7 @@ void Tabuleiro::mostraTabuleiro(const char& jogador){
                     cout << COR_CIANO << m_tabuleiro[i][j];
                 
                 }else{
-                    cout << RESETA_COR << m_tabuleiro[i][j];
+                    BACK_AZUL_SL
                 }
             }
             BACK_AZUL
