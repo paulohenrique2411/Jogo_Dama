@@ -19,7 +19,7 @@ using namespace std;
 
 #define BACK_BRANCO    cout << "\033[47;30m"
 #define BACK_PRETO     cout << "\033[40;37m"
-#define RESET_BACK_SL  cout << "\033[48;5;236m" << "\033[37m"
+#define RESET_BACK_SL  cout << "\033[48;5;245m" << "\033[37m"
 #define RESET_BACK     cout << "\033[0m" << endl;
 #define BOLD           "\e[1m"
 #define BOLD_OFF       "\e[m"
