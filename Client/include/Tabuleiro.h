@@ -24,7 +24,7 @@ using namespace std;
 #define BACK_PRETO     cout << "\033[40;37m" // COR DAS PEÇAS PRETAS
 #define COR_FUNDO  cout << "\033[48;5;236m\033[37m" // COR DO FUNDO GERAL
 
-#define FUNDO_CINZA     cout << "\033[48;5;102m\033[37m" //COR DO TABULEIRO
+#define FUNDO_CINZA     cout << "\033[48;5;236m\033[37m" //COR DO TABULEIRO
 
 #define BOLD           "\e[1m"
 #define BOLD_OFF       "\e[m"
