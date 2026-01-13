@@ -44,16 +44,9 @@ void Tabuleiro::criaTabuleiro(){
 
 void Tabuleiro::mostraTabuleiro(const char& jogador, Matriz tabuleiro){
 
-    char letras[TAM_TABULEIRO] = {'A','B','C','D','E','F','G','H'};
-
     if(jogador == PECAS_PRETAS){
 
-        cout << "              ";
-        for (int i = 0; i < TAM_TABULEIRO; i++)
-        {
-            cout << "  " << letras[i] << "  ";
-        }
-        cout << endl;
+        imprimirLetras();
     
         for(int i = 0; i  < TAM_TABULEIRO; i++){
             cout << "           " << i << " "; 
@@ -69,20 +62,20 @@ void Tabuleiro::mostraTabuleiro(const char& jogador, Matriz tabuleiro){
                     BACK_PRETO << BOLD << tabuleiro[i][j] << BOLD_OFF;
                 
                 }else{
-                    RESET_BACK_SL << tabuleiro[i][j];
+                    FUNDO_CINZA << tabuleiro[i][j];
                 }
                 
             }
-            RESET_BACK
+
+            COR_FUNDO;
+
+            cout << " " << i << "  \n"; 
         }
+
+        imprimirLetras();
     }else{
 
-        cout << "          ";
-        for (int i = TAM_TABULEIRO; i > -1 ; i--)
-        {
-            cout << "  " << letras[i] << "  ";
-        }
-        cout << endl;
+        imprimirLetras(INVERTIDO);
 
         for(int i = TAM_TABULEIRO - 1; i >= 0 ; i--){
             cout << "            " << i << " "; 
@@ -98,11 +91,16 @@ void Tabuleiro::mostraTabuleiro(const char& jogador, Matriz tabuleiro){
                     BACK_PRETO << BOLD << tabuleiro[i][j] << BOLD_OFF;
                 
                 }else{
-                    RESET_BACK_SL << tabuleiro[i][j];
+                    FUNDO_CINZA << tabuleiro[i][j];
                 }
             }
-            RESET_BACK
+
+            COR_FUNDO;
+
+            cout << " " << i << "  \n"; 
        }
+
+       imprimirLetras(INVERTIDO);
     }
 }
 
@@ -110,17 +108,9 @@ void Tabuleiro::mostraTabuleiro(const char& jogador, Matriz tabuleiro){
 
 void Tabuleiro::mostraTabuleiro(const char& jogador){
 
-    char letras[TAM_TABULEIRO] = {'A','B','C','D','E','F','G','H'};
-
-
     if(jogador == PECAS_PRETAS){
 
-        cout << "              ";
-        for (int i = 0; i < TAM_TABULEIRO; i++)
-        {
-            cout << "  " << letras[i] << "  ";
-        }
-        cout << endl;
+        imprimirLetras();
     
         for(int i = 0; i  < TAM_TABULEIRO; i++){
             cout << "            " << i << " "; 
@@ -136,20 +126,20 @@ void Tabuleiro::mostraTabuleiro(const char& jogador){
                     BACK_PRETO << BOLD << m_tabuleiro[i][j] << BOLD_OFF;
                 
                 }else{
-                    RESET_BACK_SL << m_tabuleiro[i][j];
+                    FUNDO_CINZA << m_tabuleiro[i][j];
                 }
                 
             }
-            RESET_BACK
+
+            COR_FUNDO;
+
+            cout << " " << i << "  \n";  
         }
+
+        imprimirLetras();
     }else{
 
-        cout << "          ";
-        for (int i = TAM_TABULEIRO; i > -1 ; i--)
-        {
-            cout << "  " << letras[i] << "  ";
-        }
-        cout << endl;
+        imprimirLetras(INVERTIDO);
 
         for(int i = TAM_TABULEIRO - 1; i >= 0 ; i--){
             cout << "            " << i << " "; 
@@ -165,14 +155,43 @@ void Tabuleiro::mostraTabuleiro(const char& jogador){
                     BACK_PRETO << m_tabuleiro[i][j];
                 
                 }else{
-                    RESET_BACK_SL << BOLD << m_tabuleiro[i][j] << BOLD_OFF;
+                    FUNDO_CINZA << BOLD << m_tabuleiro[i][j] << BOLD_OFF;
                 }
             }
-            RESET_BACK
+
+            COR_FUNDO;
+
+            cout << " " << i << "  \n"; 
        }
+
+       imprimirLetras(INVERTIDO);
     }
 
 }
+
+void Tabuleiro::imprimirLetras(int modo){
+
+    char letras[TAM_TABULEIRO] = {'A','B','C','D','E','F','G','H'};
+
+    if(INVERTIDO == modo){
+        cout << "          ";
+        for (int i = TAM_TABULEIRO; i > -1 ; i--)
+        {
+            cout << "  " << letras[i] << "  ";
+        }
+        cout << endl;
+
+    }else{
+        cout << "              ";
+        for (int i = 0; i < TAM_TABULEIRO; i++)
+        {
+            cout << "  " << letras[i] << "  ";
+        }
+        cout << endl;
+    }
+
+}
+
 
 void Tabuleiro::limpaTela(){
     system("clear");

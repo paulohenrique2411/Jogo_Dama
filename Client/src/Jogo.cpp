@@ -15,6 +15,7 @@ Jogo::Jogo(Conexao* c): c(c){
 
 void Jogo::inicioJogo(){
 
+    COR_FUNDO;
     string jogador;
     string resposta;
 
@@ -84,6 +85,10 @@ while (true)
 
         if(ret == REINICIA){
             j->setFinalPartida(0);
+            tab->limpaTela();
+            (minhavez)? msgJogadorVez() : msgJogadorVez(j->getJogador());
+            tab->mostraTabuleiro(j->getJogador());
+            SINALIZA
             continue;
         }else if(ret == PARA){
             return;
@@ -129,12 +134,16 @@ while (true)
         minhavez = true;
     }
 
+    COR_FUNDO;
+
     ret = validaRetorno(*j, *tab, minhavez);
+
+    COR_FUNDO;
 
         if(ret == REINICIA){
             j->setFinalPartida(0);
             tab->limpaTela();
-            msgJogadorVez(j->getJogador());
+            (minhavez)? msgJogadorVez() : msgJogadorVez(j->getJogador());
             tab->mostraTabuleiro(j->getJogador());
             SINALIZA
             continue;
@@ -156,7 +165,7 @@ bool Jogo::finalPartida(int tipo, Tabuleiro tab){
 
     string retorno;
 
-    tab.limpaTela();
+    system("clear");
 
     switch (tipo)
     {

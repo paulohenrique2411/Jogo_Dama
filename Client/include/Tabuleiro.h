@@ -10,6 +10,9 @@
 
 using namespace std;
 
+#define     NORMAL          0
+#define     INVERTIDO       1
+
 #define     ESQUERDA_CIMA   0
 #define     DIREITA_CIMA    1
 #define     ESQUERDA_BAIXO  2
@@ -17,10 +20,12 @@ using namespace std;
 #define     QNTDE_PECAS     12
 #define     LIMITE_SIMPLES  2
 
-#define BACK_BRANCO    cout << "\033[47;30m"
-#define BACK_PRETO     cout << "\033[40;37m"
-#define RESET_BACK_SL  cout << "\033[48;5;245m" << "\033[37m"
-#define RESET_BACK     cout << "\033[0m" << endl;
+#define BACK_BRANCO    cout << "\033[47;30m" // COR DAS PEÇAS BRANCAS
+#define BACK_PRETO     cout << "\033[40;37m" // COR DAS PEÇAS PRETAS
+#define COR_FUNDO  cout << "\033[48;5;236m\033[37m" // COR DO FUNDO GERAL
+
+#define FUNDO_CINZA     cout << "\033[48;5;102m\033[37m" //COR DO TABULEIRO
+
 #define BOLD           "\e[1m"
 #define BOLD_OFF       "\e[m"
 
@@ -81,7 +86,11 @@ class Tabuleiro
 
         void resetaPartida();
 
+
+
     private:
+
+        void imprimirLetras(int modo = NORMAL);
 
         Matriz m_tabuleiro;
         int qntde_pecas_pretas;
