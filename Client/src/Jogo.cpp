@@ -67,17 +67,7 @@ j->setJogador(jo.m_pecas);
 
 Movimentacao mov(tab, j, c);
 
-tab->alterateste(2, 0, Tabuleiro::DAMAS_BRANCAS);
-tab->alterateste(5, 3, Tabuleiro::POS_VAZIO);
-tab->alterateste(4, 2, Tabuleiro::POS_PRETAS);
-tab->alterateste(7, 5, Tabuleiro::POS_VAZIO);
-
-
-
-tab->limpaTela();
-msgJogadorVez(j->getJogador());
-tab->mostraTabuleiro(j->getJogador());
-SINALIZA
+tab->mostraJogada(JOGADOR, minhavez);
 
 while (true)
 {
@@ -95,10 +85,10 @@ while (true)
             tab->limpaTela();
             if(minhavez){
                 msgJogadorVez();
-                tab->mostraTabuleiro(jo.m_pecas);
+                tab->mostraTabuleiro();
             }else{
                 msgJogadorVez(j->getJogador());
-                tab->mostraTabuleiro(jo.m_pecas);
+                tab->mostraTabuleiro();
             }
             SINALIZA
             continue;
@@ -114,59 +104,48 @@ while (true)
 
         tab->alteraTabuleiro();
 
-        if(j->getCaptura() && tab->validaCapturaAll()){
-                tab->limpaTela();
-                msgCaptura(j->getJogador());
-                tab->mostraTabuleiro(jo.m_pecas);
-                tab->ultimaJogada();
-                SINALIZA
+        if(j->getCaptura() && tab->validaCapturaJogada()){
+                tab->mostraJogada(M_CAPTURA, minhavez);
                 minhavez = false;
                 continue;
             }else{
                 j->setCaptura(false);
                 tab->limpaTela();
                 msgJogadorVez();
-                tab->mostraTabuleiro(jo.m_pecas);
+                tab->mostraTabuleiro();
                 tab->ultimaJogada();
             }
             
         }else if(j->getCaptura()){
-            tab->limpaTela();
-            msgCapturarNv(j->getJogador());
-            tab->mostraTabuleiro(jo.m_pecas);
-            SINALIZA
+            tab->mostraJogada(M_CAPTURA_NV, minhavez);
             continue;
         }else{
-            tab->limpaTela();
-            msgJogadaInv(j->getJogador());
-            tab->mostraTabuleiro(jo.m_pecas);
-            SINALIZA
+            tab->mostraJogada(M_NOVAMENTE, minhavez);
             continue;
         }
         minhavez = true;
     }
 
     COR_FUNDO;
+    
 
-    ret = validaRetorno(j, tab, minhavez);
-
-    COR_FUNDO;
-
-        if(ret == REINICIA){
+        if(validaRetorno(j, tab, minhavez) == REINICIA){
             j->setFinalPartida(0);
             tab->limpaTela();
             if(minhavez){
                 msgJogadorVez();
-                tab->mostraTabuleiro(jo.m_pecas);
+                tab->mostraTabuleiro();
             }else{
                 msgJogadorVez(j->getJogador());
-                tab->mostraTabuleiro(jo.m_pecas);
+                tab->mostraTabuleiro();
             }
             SINALIZA
             continue;
         }else if(ret == PARA){
             return;
         }
+
+        COR_FUNDO;
 }
 
 

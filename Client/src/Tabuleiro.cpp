@@ -100,9 +100,9 @@ void Tabuleiro::imprimirPecas(int i, int j, const Matriz& tabuleiro) const{
 
 
 
-void Tabuleiro::mostraTabuleiro(const char& jogador) const{
+void Tabuleiro::mostraTabuleiro() const{
 
-    int tipo = (jogador == PECAS_BRANCAS)? INVERTIDO: NORMAL;
+    int tipo = (jo->getJogador() == PECAS_BRANCAS)? INVERTIDO: NORMAL;
 
    int inicio = (tipo)? 0 : TAM_TABULEIRO - 1;
    int fim    = (tipo)? TAM_TABULEIRO: -1;
@@ -129,22 +129,20 @@ void Tabuleiro::mostraTabuleiro(const char& jogador) const{
 void Tabuleiro::imprimirLetras(bool modo) const {
 
     char letras[TAM_TABULEIRO] = {'A','B','C','D','E','F','G','H'};
+    int inicio;
+    int fim;
+    int passo;
 
-    if(modo){
-        cout << "              ";
-        for (int i = 0; i < TAM_TABULEIRO; i++)
-        {
-            cout << "  " << letras[i] << "  ";
-        }
-        cout << endl;
-    }else{
-        cout << "         ";
-        for (int i = TAM_TABULEIRO; i > -1 ; i--)
-        {
-            cout << "  " << letras[i] << "  ";
-        }
-        cout << endl;
+    inicio = (modo)? 0: TAM_TABULEIRO;
+    fim    = (modo)? TAM_TABULEIRO: 0;
+    passo  = (modo)? 1: -1;
+
+    cout << "              ";
+    for (int i = inicio; i != fim; i+= passo)
+    {
+        cout << "  " << letras[i] << "  ";
     }
+    cout << endl;
 
 }
 
@@ -248,7 +246,7 @@ bool Tabuleiro::validaMovSimples(){
 bool Tabuleiro::validaMovDama(){
 
     int  direcoes[4][2] = {{-1,-1},{-1,1},{1,-1},{1,1}};
-    bool inimigoCapturado = false;;
+    bool inimigoCapturado = false;
     int  i_origem  = jo->getPosi_inicio();
     int  j_origem  = jo->getPosj_inicio();
     int  i_destino = jo->getI();
@@ -265,17 +263,17 @@ bool Tabuleiro::validaMovDama(){
 
     int  direcao_enum = validaDirecao(delta_i, delta_j);
 
-    int  di = direcoes[0][direcao_enum];
-    int  dj = direcoes[1][direcao_enum];
+    int  di = direcoes[direcao_enum][0];
+    int  dj = direcoes[direcao_enum][1];
 
     vector<pair<int,int>> pos_para_captura;
 
-    for(int k = 0; k < TAM_TABULEIRO; k++){
+    for(int k = 1; k < TAM_TABULEIRO; k++){
 
         int linha  = i_origem + (k * di);
         int coluna = j_origem + (k * dj);
 
-        if (validaLimite(linha, coluna)) break;
+        if (!validaLimiteBusca(linha, coluna)) break;
         
         if (ehOponente(linha, coluna) && ehVazio(linha + di, coluna + dj))
         {
@@ -301,70 +299,8 @@ bool Tabuleiro::validaMovDama(){
     
     }
 
-
-    
-    
-
-    char   jogador         = jo->getJogador();
-    string oponente_normal = (jogador == PECAS_BRANCAS)? POS_PRETAS: POS_BRANCAS;
-    string oponente_dama   = (jogador == PECAS_BRANCAS)? DAMAS_PRETAS: DAMAS_BRANCAS;
-    string peca_normal     = (jogador == PECAS_BRANCAS)? POS_BRANCAS: POS_PRETAS;
-    string peca_dama       = (jogador == PECAS_BRANCAS)? DAMAS_BRANCAS: DAMAS_PRETAS;
-
-
-    int     direcoes[4][2] = {{-1,-1},{-1,1},{1,-1},{1,1}};
-    int     direcao, direcao_i, direcao_j, busca_i, busca_j;
-    int     posi_inicio    = jo->getPosi_inicio();
-    int     posj_inicio    = jo->getPosj_inicio();
-    int     distancia_i    = -(posi_inicio - jo->getI());
-    int     distancia_j    = -(posj_inicio - jo->getJ());
-
-    if(abs(distancia_i)  != abs(distancia_j)){
-        jo->setCaptura(false);
-        return false;
-    }
-
-    vector<pair<int,int>>  pos_para_captura;
-
-    direcao = validaDirecao(distancia_i, distancia_j);
-
-    direcao_i = direcoes[direcao][0];
-    direcao_j = direcoes[direcao][1];
-
-    
-
-    for (int i = 1; i < TAM_TABULEIRO; i++)
-    {
-
-        busca_i = posi_inicio + (i * direcao_i);
-        busca_j = posj_inicio + (i * direcao_j);
-
-        if ((m_tabuleiro[busca_i][busca_j] == oponente_normal || m_tabuleiro[busca_i][busca_j] == oponente_dama) && 
-            m_tabuleiro[(busca_i + direcao_i)][(busca_j + direcao_j)] == POS_VAZIO && validaLimiteBusca(busca_i, busca_j))
-        {
-            pos_para_captura.push_back({busca_i, busca_j});
-            jo->setCaptura(true);
-        }else if((m_tabuleiro[busca_i][busca_j] == peca_normal || m_tabuleiro[busca_i][busca_j] == peca_dama) &&
-            validaLimiteBusca(busca_i, busca_j)){
-            return false;
-        }
-
-    }
-
-    if(jo->getCaptura() && pos_para_captura.size() == 0){
-        return false;
-    }
-
-    if(pos_para_captura.size() > 0){
-        for (auto [i,j] : pos_para_captura)
-        {
-            m_tabuleiro[i][j] = POS_VAZIO;
-            (jogador == PECAS_BRANCAS)? qntde_pecas_pretas--: qntde_pecas_brancas--;
-        }
-    
-    }
-
     return true;
+
 }
 
 int Tabuleiro::validaDirecao(int pos_i, int pos_j) const{
@@ -423,32 +359,59 @@ bool Tabuleiro::validaLimite(int i, int j) const {
 
 bool Tabuleiro::validaLimiteBusca(int busci, int buscj) const{ // Valida se a busca está sendo realizada dentro do limite do movimento
 
-    int     posi_inicio    = jo->getPosi_inicio();
-    int     posj_inicio    = jo->getPosj_inicio();
-    int     posi_destino   = jo->getI();
-    int     posj_destino   = jo->getJ();
+    int     i_ini    = jo->getPosi_inicio();
+    int     j_ini    = jo->getPosj_inicio();
+    int     i_des   = jo->getI();
+    int     j_des   = jo->getJ();
 
 
-    if (posi_inicio < posi_destino && posj_inicio < posj_destino)
+    if (i_ini < i_des && j_ini < j_des)
     {
-        if(busci < posi_destino && buscj < posj_destino && busci > posi_inicio && buscj > posj_inicio) return true;
+        if(busci < i_des 
+            && buscj < j_des 
+            && busci > i_ini 
+            && buscj > j_ini) return true;
         
-    }else if(posi_inicio < posi_destino && posj_inicio > posj_destino){
+    }else if(i_ini < i_des && j_ini > j_des){
 
-        if(busci < posi_destino && buscj > posj_destino && busci > posi_inicio && buscj < posj_inicio) return true;
+        if(busci < i_des 
+            && buscj > j_des 
+            && busci > i_ini 
+            && buscj < j_ini) return true;
 
-    }else if(posi_inicio > posi_destino &&  posj_inicio < posj_destino){
 
-        if(busci > posi_destino && buscj < posj_destino && busci < posi_inicio && buscj > posj_inicio) return true;
+    }else if(i_ini > i_des &&  j_ini < j_des){
 
-    }else if(posi_inicio > posi_destino && posj_inicio > posj_destino){
+        if(busci > i_des 
+            && buscj < j_des 
+            && busci < i_ini 
+            && buscj > j_ini) return true;
 
-        if(busci > posi_destino && buscj > posj_destino && busci < posi_inicio && buscj < posj_inicio) return true;
+    }else if(i_ini > i_des && j_ini > j_des){
+
+        if(busci > i_des 
+            && buscj > j_des 
+            && busci < i_ini 
+            && buscj < j_ini) return true;
 
     }
 
 
 return false;
+}
+
+bool Tabuleiro::validaCapturaJogada() const{
+
+    int i = jo->getI();
+    int j = jo->getJ();
+
+    if(m_tabuleiro[i][j] == POS_BRANCAS || m_tabuleiro[i][j] == POS_PRETAS){
+        return validaCapturaSimples(i,j);
+    }else if(m_tabuleiro[i][j] == DAMAS_BRANCAS || m_tabuleiro[i][j] == DAMAS_PRETAS){
+        return validaCapturaDama(i,j);
+    }
+
+    return false;
 }
 
 bool Tabuleiro::validaCapturaAll() const{
@@ -462,12 +425,11 @@ bool Tabuleiro::validaCapturaAll() const{
         {
             for (int j = 0; j < TAM_TABULEIRO; j++)
             {
-        
-
-                if(m_tabuleiro[i][j] == jogador_atual && validaCapturaSimples(i, j)){
-                    return true;
-                }else if(jo->getDama() && validaCapturaDama(i , j)){
-                    return true;
+    
+                if(m_tabuleiro[i][j] == jogador_atual){
+                    return validaCapturaSimples(i, j);
+                }else if(jo->getDama()){
+                    return validaCapturaDama(i , j);
                 }
 
             }
@@ -481,22 +443,17 @@ bool Tabuleiro::validaCapturaAll() const{
 bool Tabuleiro::validaCapturaSimples(int i,int j) const{
 
     int         direcoes[4][2] = {{-1,-1},{-1,1},{1,-1},{1,1}};
-    int         dir_i, dir_j;
-    string      oponente_simples, oponente_dama;
 
-    (jo->getJogador() == PECAS_BRANCAS)? oponente_simples = POS_PRETAS   : oponente_simples = POS_BRANCAS;
-    (jo->getJogador() == PECAS_BRANCAS)? oponente_dama    = DAMAS_PRETAS : oponente_dama    = DAMAS_BRANCAS;
-
-
-    for (int di = 0; di < 4; di++)
+    for (auto di : direcoes)
     {
-        dir_i = direcoes[di][0];
-        dir_j = direcoes[di][1];
+        if(!validaDirecao(di[0], di[1])) continue;
 
-        if(validaLimite( i + dir_i * LIMITE_SIMPLES , j + dir_j * LIMITE_SIMPLES) && validaDirecao(dir_i, dir_j)){
+        int dir_i = di[0];
+        int dir_j = di[1];
 
-            if((m_tabuleiro[(dir_i + i)][(dir_j + j)] == oponente_simples  || m_tabuleiro[(dir_i + i)][(dir_j + j)] == oponente_dama) && 
-                m_tabuleiro[(dir_i * LIMITE_SIMPLES + i)][(dir_j * LIMITE_SIMPLES + j)] == POS_VAZIO ){
+        if(validaLimite( i + dir_i * LIMITE_SIMPLES , j + dir_j * LIMITE_SIMPLES)){
+
+            if( ehOponente(dir_i + i , dir_j + j) && ehVazio(dir_i * LIMITE_SIMPLES + i, dir_j * LIMITE_SIMPLES + j)){
                     return true;
             }
         }else{
@@ -624,3 +581,29 @@ void Tabuleiro::resetaPartida(){
 }
 
 
+void Tabuleiro::mostraSelecao(){
+    limpaTela();
+    msgJogadorVez();
+    selecionaPos();
+    SINALIZA
+}
+
+void Tabuleiro::mostraJogada(int opcao, bool vez){
+    limpaTela();
+    
+    switch (opcao)
+    {
+    case M_CAPTURA:    msgCaptura(jo->getJogador());                           break;
+    
+    case JOGADOR:  (vez)?  msgJogadorVez(): msgJogadorVez(jo->getJogador());   break;
+    
+    case M_CAPTURA_NV: msgCapturarNv(jo->getJogador());                        break;
+    
+    case M_NOVAMENTE:  msgJogadaInv(jo->getJogador());                          break;
+    default:
+        break;
+    }
+
+    mostraTabuleiro();
+    ultimaJogada();
+}

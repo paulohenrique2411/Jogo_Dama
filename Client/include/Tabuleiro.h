@@ -21,6 +21,11 @@ using namespace std;
 #define     QNTDE_PECAS     12
 #define     LIMITE_SIMPLES  2
 
+#define     M_CAPTURA    0
+#define     M_CAPTURA_NV 1
+#define     M_NOVAMENTE  2
+#define     JOGADOR      3
+
 #define BACK_BRANCO    cout << "\033[47;30m" // COR DAS PEÇAS BRANCAS
 #define BACK_PRETO     cout << "\033[40;37m" // COR DAS PEÇAS PRETAS
 #define COR_FUNDO      cout << "\033[48;5;236m\033[37m" // COR DO FUNDO GERAL
@@ -32,7 +37,7 @@ using namespace std;
 
 using Matriz = array<array<string, TAM_TABULEIRO>,TAM_TABULEIRO>;
 
-class Tabuleiro
+class Tabuleiro : public Mensagem
 {
     public:
 
@@ -53,7 +58,7 @@ class Tabuleiro
 
         void criaTabuleiro();
         void mostraTabuleiro(const char& Jogador, Matriz tabuleiro) const;
-        void mostraTabuleiro(const char& Jogador) const;
+        void mostraTabuleiro() const;
 
         void limpaTela();
         
@@ -68,6 +73,7 @@ class Tabuleiro
 
         int validaDirecao(int pos_i, int pos_j) const;
 
+        bool validaCapturaJogada() const;
         bool validaCapturaAll() const;
         bool validaCapturaSimples(int i, int j) const;
         bool validaCapturaDama(int i, int j) const;
@@ -92,6 +98,9 @@ class Tabuleiro
 
         void resetaPartida();
 
+        void mostraSelecao();
+
+        void mostraJogada(int opcao, bool vez = true);
 
 
     private:
