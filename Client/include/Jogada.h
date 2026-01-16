@@ -17,6 +17,7 @@ class Jogada
         int     posj_destino;
         bool    captura;
         int     finalpartida;
+        bool    dama;
 
     public:
         Jogada(/* args */);
@@ -34,6 +35,9 @@ class Jogada
 
         bool getCaptura();
         void setCaptura(bool captura);
+
+        void setDama(bool valor);
+        bool getDama();
 
         void setInicio(int posicao_i);
         void setJnicio(int posicao_j);

@@ -7,11 +7,12 @@
 #include "Jogada.h"
 #include "Mensagem.h"
 #include <cstdlib>
+#include <memory>
 
 using namespace std;
 
-#define     NORMAL          0
-#define     INVERTIDO       1
+#define     NORMAL          true
+#define     INVERTIDO       false
 
 #define     ESQUERDA_CIMA   0
 #define     DIREITA_CIMA    1
@@ -22,7 +23,7 @@ using namespace std;
 
 #define BACK_BRANCO    cout << "\033[47;30m" // COR DAS PEÇAS BRANCAS
 #define BACK_PRETO     cout << "\033[40;37m" // COR DAS PEÇAS PRETAS
-#define COR_FUNDO  cout << "\033[48;5;236m\033[37m" // COR DO FUNDO GERAL
+#define COR_FUNDO      cout << "\033[48;5;236m\033[37m" // COR DO FUNDO GERAL
 
 #define FUNDO_CINZA     cout << "\033[48;5;236m\033[37m" //COR DO TABULEIRO
 
@@ -37,45 +38,50 @@ class Tabuleiro
 
         static constexpr char           SELECIONADO     = 'X';
         static constexpr char           VAZIO           = 'V';
-        static constexpr string_view    POS_VAZIO       = "|___|";
-        static constexpr string_view    POS_BRANCAS     = "|_W_|";
-        static constexpr string_view    DAMAS_BRANCAS   = "|DW_|";
-        static constexpr string_view    POS_PRETAS      = "|_B_|";
-        static constexpr string_view    DAMAS_PRETAS    = "|DB_|";
-        static constexpr string_view    POS_SELECAO     = "|_X_|";
-        static constexpr string_view    COR_BRANCA      = "\033[47m";
-        static constexpr string_view    COR_PRETO       = "\033[30m";
-        static constexpr string_view    COR_CIANO       = "\033[46m";
-        static constexpr string_view    RESETA_COR      = "\033[0m";
+        static const string    POS_VAZIO;
+        static const string    POS_BRANCAS;
+        static const string    DAMAS_BRANCAS;
+        static const string    POS_PRETAS;
+        static const string    DAMAS_PRETAS;
+        static const string    POS_SELECAO;
+        static const string    COR_BRANCA;
+        static const string    COR_PRETO;
+        static const string    COR_CIANO;
+        static const string    RESETA_COR;
 
-        Tabuleiro();
+        Tabuleiro(shared_ptr <Jogada> jo);
 
         void criaTabuleiro();
-        void mostraTabuleiro(const char& Jogador, Matriz tabuleiro);
-        void mostraTabuleiro(const char& Jogador);
+        void mostraTabuleiro(const char& Jogador, Matriz tabuleiro) const;
+        void mostraTabuleiro(const char& Jogador) const;
 
         void limpaTela();
         
-        bool validaJogada_ini(Jogada j) const;
-        bool validaJogada_des(Jogada& j);
-        bool validaMovTras(Jogada j, int direcao);
+        bool validaJogada_ini();
+        bool validaJogada_des();
+        bool validaMovTras(int direcao);
         
         void verificarDama();
 
-        bool validaLimite(int i, int j);
-        bool validaLimiteBusca(int ini, int inj, int desi, int desj, int busci, int buscj);
+        bool validaLimite(int i, int j) const;
+        bool validaLimiteBusca(int busci, int buscj) const;
 
-        int validaDirecao(int pos_i, int pos_j);
+        int validaDirecao(int pos_i, int pos_j) const;
 
-        bool validaCaptura(Jogada& jo);
-        bool validaCapturaAll(Jogada& jo);
+        bool validaCapturaAll() const;
+        bool validaCapturaSimples(int i, int j) const;
+        bool validaCapturaDama(int i, int j) const;
+
+        bool validaMovSimples();
+        bool validaMovDama();
+
         
-        void alteraTabuleiro(Jogada j);
-        void ultimaJogada(Jogada j);
+        void alteraTabuleiro();
+        void ultimaJogada() const;
 
-        void selecionaPos(Jogada j);
+        void selecionaPos() const;
 
-        Matriz copiaTabuleiro();
+        Matriz copiaTabuleiro() const;
 
         void alterateste(int i, int j, string peca);
 
@@ -90,11 +96,18 @@ class Tabuleiro
 
     private:
 
-        void imprimirLetras(int modo = NORMAL);
+        bool ehOponente(int i, int j) const;
+
+        bool ehVazio(int i, int j) const;
+
+        void imprimirLetras(bool modo) const;
+
+        void imprimirPecas(int i, int j, const Matriz& tabuleiro) const;
 
         Matriz m_tabuleiro;
         int qntde_pecas_pretas;
         int qntde_pecas_brancas;
+        shared_ptr <Jogada> jo;
 
 
         

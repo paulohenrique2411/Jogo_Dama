@@ -29,12 +29,7 @@ private:
 
     int novaConexao();
 
-    void fecharConexao(int jogador);
     void fecharConexoes();
-
-    
-
-    bool addConexao(const int socket_joagador);
 
     bool enviaMsg(int socket, string mensagem);
 
@@ -42,8 +37,7 @@ private:
 
     void iniciaServ();
 
-    template <typename T>
-    string s(T texto);
+    void conexaoJogadores();
 
 public:
     Conexao(/* args */);
@@ -52,11 +46,7 @@ public:
     bool send_msg(int socket, string mensagem);
     bool receive_msg(int socket, string& mensagem);
 
-    int obterRetorno(string mensagem);
-
     void loopJogo();
-
-    bool conexaoJogadores();
 
 };
 

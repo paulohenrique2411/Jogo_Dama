@@ -5,6 +5,7 @@
 #include "Tabuleiro.h"
 #include "Mensagem.h"
 #include "Conexao_cli.h"
+#include <memory>
 
 using namespace std;
 
@@ -18,12 +19,12 @@ class Movimentacao : public Mensagem
 {
 private:
     static struct termios orig_termios;
-    Tabuleiro*   tab;
-    Jogada*      j;
-    Conexao*     c;
+    shared_ptr <Tabuleiro>   tab;
+    shared_ptr <Jogada>      j;
+    shared_ptr <Conexao>     c;
 
 public:
-    Movimentacao(Tabuleiro* tab, Jogada* j, Conexao* c);
+    Movimentacao(shared_ptr <Tabuleiro> tab, shared_ptr <Jogada> j, shared_ptr <Conexao> c);
     ~Movimentacao();
 
     void ativaModoRaw();

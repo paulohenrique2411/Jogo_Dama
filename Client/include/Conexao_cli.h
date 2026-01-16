@@ -9,12 +9,12 @@
 #include <string.h>
 #include <map>
 #include "Jogada.h"
-
+#include <memory>
 
 #define   PECAS_BRANCAS 'W'
 #define   PECAS_PRETAS  'B'
 
-#define IP "192.168.220.90"
+#define IP "192.168.220.99"
 #define PORTA 8080
 #define MAXCON 2
 
@@ -35,7 +35,7 @@ public:
     bool receive_msg( string& mensagem);
     
     bool send_jogada(Jogada j);
-    bool recv_jogada(Jogada& j);
+    bool recv_jogada(shared_ptr <Jogada> j);
 };
 
 

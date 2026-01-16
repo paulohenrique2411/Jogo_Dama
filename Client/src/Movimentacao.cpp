@@ -2,7 +2,7 @@
 
 struct termios Movimentacao::orig_termios;
 
-Movimentacao::Movimentacao(Tabuleiro* tab, Jogada* j, Conexao* c): tab(tab), j(j), c(c)
+Movimentacao::Movimentacao(shared_ptr <Tabuleiro> tab, shared_ptr <Jogada> j,shared_ptr <Conexao> c): tab(tab), j(j), c(c)
 {
 
 }
@@ -44,7 +44,7 @@ void Movimentacao::selecionarPosicao(){
 
     msgJogadorVez();
     tab->mostraTabuleiro(j->getJogador());
-    tab->ultimaJogada(*j);
+    tab->ultimaJogada();
     while (true)
     {
         ativaModoRaw();
@@ -72,7 +72,7 @@ void Movimentacao::selecionarPosicao(){
                         
                         tab->limpaTela();
                         msgJogadorVez();
-                        tab->selecionaPos(*j);
+                        tab->selecionaPos();
                         SINALIZA
                     break;
                     case SETA_BAIXO:
@@ -84,7 +84,7 @@ void Movimentacao::selecionarPosicao(){
         
                         tab->limpaTela();
                         msgJogadorVez();
-                        tab->selecionaPos(*j);
+                        tab->selecionaPos();
                         SINALIZA
                     break;
                     case SETA_DIREITA:
@@ -96,7 +96,7 @@ void Movimentacao::selecionarPosicao(){
                         
                         tab->limpaTela();
                         msgJogadorVez();
-                        tab->selecionaPos(*j);
+                        tab->selecionaPos();
                         SINALIZA
                     break;
                     case SETA_ESQUERDA:
@@ -108,7 +108,7 @@ void Movimentacao::selecionarPosicao(){
                         
                         tab->limpaTela();
                         msgJogadorVez();
-                        tab->selecionaPos(*j);
+                        tab->selecionaPos();
                         SINALIZA
                         break;
                     }
@@ -121,28 +121,28 @@ void Movimentacao::selecionarPosicao(){
                 tab->verificarDama();
                 
 
-                if(tab->validaCapturaAll(*j)) j->setCaptura(true);
+                if(tab->validaCapturaAll()) j->setCaptura(true);
 
-                 if(!pos_selecionada && tab->validaJogada_ini(*j)){
+                 if(!pos_selecionada && tab->validaJogada_ini()){
                     j->setInicio(j->getI());
                     j->setJnicio(j->getJ());
                     pos_selecionada = true;
                     continue;
-                 }else if(pos_selecionada && tab->validaJogada_des(*j)){
+                 }else if(pos_selecionada && tab->validaJogada_des()){
                     j->setIdestino(j->getI());
                     j->setJdestino(j->getJ());             
-                    tab->alteraTabuleiro(*j);  
+                    tab->alteraTabuleiro();  
 
                     if(tab->verificaVitoria()){
                     j->setFinalPartida(VITORIA);
                     c->send_jogada(*j);
                     }
 
-                    if(j->getCaptura() && tab->validaCaptura(*j)){
+                    if(j->getCaptura() && tab->validaCapturaAll()){
                         tab->limpaTela();
                         msgCaptura(j->getJogador());
                         tab->mostraTabuleiro(j->getJogador());
-                        tab->ultimaJogada(*j);
+                        tab->ultimaJogada();
                         c->send_jogada(*j);
                         pos_selecionada = false;
                         continue;
@@ -150,7 +150,7 @@ void Movimentacao::selecionarPosicao(){
                         tab->limpaTela();
                         msgJogadorVez(j->getJogador());
                         tab->mostraTabuleiro(j->getJogador());
-                        tab->ultimaJogada(*j);
+                        tab->ultimaJogada();
                         pos_selecionada = false;
                         j->setCaptura(false);
                         c->send_jogada(*j);

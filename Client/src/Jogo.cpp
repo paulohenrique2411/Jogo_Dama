@@ -1,7 +1,7 @@
 #include "Jogo.h"
 
 
-Jogo::Jogo(Conexao* c): c(c){
+Jogo::Jogo(shared_ptr <Conexao> c): c(c){
 
     jo.derrotas = {};
     jo.empate = {};
@@ -16,8 +16,9 @@ Jogo::Jogo(Conexao* c): c(c){
 void Jogo::inicioJogo(){
 
     COR_FUNDO;
-    string jogador;
-    string resposta;
+
+    string      jogador;
+    string      resposta;
 
     if(!c->receive_msg(jogador)) return;
 
@@ -46,25 +47,31 @@ void Jogo::inicioJogo(){
 
         
 
-    fluxoJogo(jogador[0]);
+    fluxoJogo();
 
     return;
 }
 
 
-void Jogo::fluxoJogo(const char& jogador){
+void Jogo::fluxoJogo(){
 
-Jogada*             j = new Jogada;
-Tabuleiro*          tab = new Tabuleiro;
+shared_ptr <Jogada>     j(new Jogada);
+shared_ptr <Tabuleiro>  tab(new Tabuleiro(j));
 bool                minhavez;
 string              mensagem;
 int                 ret = {};
 
-minhavez = (jogador == PECAS_BRANCAS)? true : false;
+minhavez = (jo.m_pecas == PECAS_BRANCAS)? true : false;
 
-j->setJogador(jogador);
+j->setJogador(jo.m_pecas);
 
 Movimentacao mov(tab, j, c);
+
+tab->alterateste(2, 0, Tabuleiro::DAMAS_BRANCAS);
+tab->alterateste(5, 3, Tabuleiro::POS_VAZIO);
+tab->alterateste(4, 2, Tabuleiro::POS_PRETAS);
+tab->alterateste(7, 5, Tabuleiro::POS_VAZIO);
+
 
 
 tab->limpaTela();
@@ -75,23 +82,23 @@ SINALIZA
 while (true)
 {
     if(minhavez){
-        j->setJogador(jogador);
+        j->setJogador(jo.m_pecas);
         mov.selecionarPosicao();
         minhavez = false;
     }else{
-        if(!c->recv_jogada(*j)) return;
+        if(!c->recv_jogada(j)) return;
 
-        ret = validaRetorno(*j, *tab, minhavez);
+        ret = validaRetorno(j, tab, minhavez);
 
         if(ret == REINICIA){
             j->setFinalPartida(0);
             tab->limpaTela();
             if(minhavez){
                 msgJogadorVez();
-                tab->mostraTabuleiro(jogador);
+                tab->mostraTabuleiro(jo.m_pecas);
             }else{
                 msgJogadorVez(j->getJogador());
-                tab->mostraTabuleiro(jogador);
+                tab->mostraTabuleiro(jo.m_pecas);
             }
             SINALIZA
             continue;
@@ -101,17 +108,17 @@ while (true)
 
         tab->verificarDama();
 
-        if(tab->validaCapturaAll(*j)) j->setCaptura(true);
+        if(tab->validaCapturaAll()) j->setCaptura(true);
 
-        if(tab->validaJogada_des(*j)){
+        if(tab->validaJogada_des()){
 
-        tab->alteraTabuleiro(*j);
+        tab->alteraTabuleiro();
 
-        if(j->getCaptura() && tab->validaCaptura(*j)){
+        if(j->getCaptura() && tab->validaCapturaAll()){
                 tab->limpaTela();
                 msgCaptura(j->getJogador());
-                tab->mostraTabuleiro(jogador);
-                tab->ultimaJogada(*j);
+                tab->mostraTabuleiro(jo.m_pecas);
+                tab->ultimaJogada();
                 SINALIZA
                 minhavez = false;
                 continue;
@@ -119,20 +126,20 @@ while (true)
                 j->setCaptura(false);
                 tab->limpaTela();
                 msgJogadorVez();
-                tab->mostraTabuleiro(jogador);
-                tab->ultimaJogada(*j);
+                tab->mostraTabuleiro(jo.m_pecas);
+                tab->ultimaJogada();
             }
             
         }else if(j->getCaptura()){
             tab->limpaTela();
             msgCapturarNv(j->getJogador());
-            tab->mostraTabuleiro(jogador);
+            tab->mostraTabuleiro(jo.m_pecas);
             SINALIZA
             continue;
         }else{
             tab->limpaTela();
             msgJogadaInv(j->getJogador());
-            tab->mostraTabuleiro(jogador);
+            tab->mostraTabuleiro(jo.m_pecas);
             SINALIZA
             continue;
         }
@@ -141,7 +148,7 @@ while (true)
 
     COR_FUNDO;
 
-    ret = validaRetorno(*j, *tab, minhavez);
+    ret = validaRetorno(j, tab, minhavez);
 
     COR_FUNDO;
 
@@ -150,10 +157,10 @@ while (true)
             tab->limpaTela();
             if(minhavez){
                 msgJogadorVez();
-                tab->mostraTabuleiro(jogador);
+                tab->mostraTabuleiro(jo.m_pecas);
             }else{
                 msgJogadorVez(j->getJogador());
-                tab->mostraTabuleiro(jogador);
+                tab->mostraTabuleiro(jo.m_pecas);
             }
             SINALIZA
             continue;
@@ -163,15 +170,13 @@ while (true)
 }
 
 
-delete j;
-delete tab;
 
 
 }
 
 
 
-bool Jogo::finalPartida(int tipo, Tabuleiro tab){
+bool Jogo::finalPartida(int tipo, shared_ptr <Tabuleiro> tab){
 
     string retorno;
 
@@ -192,7 +197,7 @@ bool Jogo::finalPartida(int tipo, Tabuleiro tab){
         c->receive_msg(retorno);
         break;
     case VITORIA:
-        if(tab.getQntde_brancas() == 0 && jo.m_pecas == PECAS_PRETAS){ // Preto ganha
+        if(tab->getQntde_brancas() == 0 && jo.m_pecas == PECAS_PRETAS){ // Preto ganha
             jo.vitorias ++;
             jo.adv_derrotas ++;
             msgFinalPartida(VITORIA_B, jo);
@@ -204,7 +209,7 @@ bool Jogo::finalPartida(int tipo, Tabuleiro tab){
             return false;
             }   
             c->receive_msg(retorno);
-        }else if(tab.getQntde_pretas() == 0 && jo.m_pecas == PECAS_BRANCAS ){ // Branco ganha
+        }else if(tab->getQntde_pretas() == 0 && jo.m_pecas == PECAS_BRANCAS ){ // Branco ganha
             jo.vitorias ++;
             jo.adv_derrotas ++;
             msgFinalPartida(VITORIA_W, jo);
@@ -216,7 +221,7 @@ bool Jogo::finalPartida(int tipo, Tabuleiro tab){
             return false;
             }   
             c->receive_msg(retorno);
-        }else if(tab.getQntde_brancas() == 0 && jo.m_pecas == PECAS_BRANCAS){
+        }else if(tab->getQntde_brancas() == 0 && jo.m_pecas == PECAS_BRANCAS){
             jo.derrotas ++;
             jo.adv_vitorias ++;
             msgFinalPartida(VITORIA_B, jo);
@@ -257,19 +262,19 @@ bool Jogo::finalPartida(int tipo, Tabuleiro tab){
 
 
 
-int Jogo::validaRetorno(Jogada j, Tabuleiro& tab,bool& vez){
+int Jogo::validaRetorno(shared_ptr <Jogada> j, shared_ptr <Tabuleiro> tab,bool& vez){
 
-    if(j.getFinalPartida() == EMPATE){
+    if(j->getFinalPartida() == EMPATE){
             if(finalPartida(EMPATE, tab)){
-                tab.resetaPartida();
+                tab->resetaPartida();
                 vez = (jo.m_pecas == PECAS_BRANCAS)? true : false;
                 return REINICIA;
             }
             msgAgradecimento();
             return PARA;
-        }else if(j.getFinalPartida() == VITORIA){
+        }else if(j->getFinalPartida() == VITORIA){
             if(finalPartida(VITORIA, tab)){
-                tab.resetaPartida();
+                tab->resetaPartida();
                 vez = (jo.m_pecas == PECAS_BRANCAS)? true : false;
                 return REINICIA;
             }

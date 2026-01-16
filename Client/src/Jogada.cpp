@@ -84,14 +84,8 @@ void Jogada::setJdestino(int posicao_j){
 
 
 void Jogada::alteraJogador(){
-    if(jogador == PECAS_BRANCAS){
-        
-        jogador = PECAS_PRETAS;
 
-    }else
-    {
-        jogador = PECAS_BRANCAS;
-    }
+    (jogador == PECAS_BRANCAS)? jogador = PECAS_PRETAS :  jogador = PECAS_BRANCAS;
     
 }
 
@@ -125,4 +119,12 @@ void Jogada::setFinalPartida(int tipo){
 
 int Jogada::getFinalPartida(){
     return finalpartida;
+}
+
+void Jogada::setDama(bool valor){
+    dama = valor;
+}
+
+bool Jogada::getDama(){
+    return dama;
 }

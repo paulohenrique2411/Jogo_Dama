@@ -5,7 +5,7 @@
 
 using namespace std;
 
-#define SINALIZADOR     "================================================================================"
+#define SINALIZA cout << "================================================================================" << endl;
 #define COR_VERMELHO    "\033[41m"
 #define COR_VERDE       "\033[42m"
 #define RESETA          "\033[48;5;236m\033[37m"
@@ -54,4 +54,4 @@ public:
 };
 
 
-#define SINALIZA cout << SINALIZADOR << endl;
+

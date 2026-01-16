@@ -74,14 +74,14 @@ bool Conexao::send_jogada(Jogada j ){
     mensagem += j.getJogador();
     mensagem += ";" + to_string(j.getPosi_inicio()) + ";" + to_string(j.getPosj_inicio());
     mensagem += ";" + to_string(j.getPosi_destino()) + ";" + to_string(j.getPosj_destino());
-    mensagem += ";" + to_string(j.getCaptura()) + ";" + to_string(j.getFinalPartida());
+    mensagem += ";" + to_string(j.getFinalPartida()) + ";" + to_string(j.getDama());
 
     if(send_msg(mensagem)) return true;
 
     return false;
 }
 
-bool Conexao::recv_jogada(Jogada& j){
+bool Conexao::recv_jogada(shared_ptr <Jogada> j){
 
     string          mensagem;
     vector<string>  dados;
@@ -101,15 +101,15 @@ bool Conexao::recv_jogada(Jogada& j){
     dados.push_back(aux);
 
     if(dados.size() > 6){
-        j.setJogador(dados[0][0]);
-        j.setInicio(dados[1][0] - '0');
-        j.setJnicio(dados[2][0] - '0');
-        j.setIdestino(dados[3][0] - '0');
-        j.setI(dados[3][0] - '0'); 
-        j.setJdestino(dados[4][0] - '0');
-        j.setJ(dados[4][0] - '0');
-        // j.setCaptura(dados[5][0] - '0'); PULA NAO TEM NECESSIDADE (SEMENTE PARA O SERVER)
-        j.setFinalPartida(stoi(dados[6]));
+        j->setJogador(dados[0][0]);
+        j->setInicio(dados[1][0] - '0');
+        j->setJnicio(dados[2][0] - '0');
+        j->setIdestino(dados[3][0] - '0');
+        j->setI(dados[3][0] - '0'); 
+        j->setJdestino(dados[4][0] - '0');
+        j->setJ(dados[4][0] - '0');
+        j->setFinalPartida(stoi(dados[5]));
+        j->setDama(dados[6][0] - '0');
     }else{
         perror("[INFO] Dados da jogada não está completo\n");
         return false;
