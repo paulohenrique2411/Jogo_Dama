@@ -56,32 +56,18 @@ class Tabuleiro : public Mensagem
 
         Tabuleiro(shared_ptr <Jogada> jo);
 
-        void criaTabuleiro();
         void mostraTabuleiro(const char& Jogador, Matriz tabuleiro) const;
         void mostraTabuleiro() const;
-
-        void limpaTela();
         
         bool validaJogada_ini();
         bool validaJogada_des();
-        bool validaMovTras(int direcao);
         
         void verificarDama();
 
-        bool validaLimite(int i, int j) const;
-        bool validaLimiteBusca(int busci, int buscj) const;
-
-        int validaDirecao(int pos_i, int pos_j) const;
 
         bool validaCapturaJogada() const;
         bool validaCapturaAll() const;
-        bool validaCapturaSimples(int i, int j) const;
-        bool validaCapturaDama(int i, int j) const;
 
-        bool validaMovSimples();
-        bool validaMovDama();
-
-        
         void alteraTabuleiro();
         void ultimaJogada() const;
 
@@ -104,6 +90,23 @@ class Tabuleiro : public Mensagem
 
 
     private:
+
+        bool validaMovSimples();
+        bool validaMovDama();
+
+        bool validaCapturaSimples(int i, int j) const;
+        bool validaCapturaDama(int i, int j) const;
+
+        int validaDirecao(int pos_i, int pos_j) const;
+
+        bool validaMovTras(int direcao);
+
+        bool validaLimite(int i, int j) const;
+        bool validaLimiteBusca(int busci, int buscj) const;
+
+        void limpaTela();
+
+        void criaTabuleiro();
 
         bool ehOponente(int i, int j) const;
 

@@ -115,6 +115,7 @@ bool Conexao::recv_jogada(shared_ptr <Jogada> j){
         return false;
     }
     
+    j->setUltimaJogada();
 
     return true;
 }

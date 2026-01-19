@@ -128,3 +128,17 @@ void Jogada::setDama(bool valor){
 bool Jogada::getDama(){
     return dama;
 }
+
+void Jogada::setUltimaJogada(){
+
+    char letras[TAM_TABULEIRO] = {'A','B','C','D','E','F','G','H'};
+
+    ultima_jogada = letras[posj_inicio];
+    ultima_jogada += to_string(posi_inicio) + " -> "; 
+    ultima_jogada += letras[posj_destino];
+    ultima_jogada += to_string(posi_destino);
+}
+
+string Jogada::getUltimaJogada(){
+    return ultima_jogada;
+}

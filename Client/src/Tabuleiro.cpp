@@ -134,10 +134,10 @@ void Tabuleiro::imprimirLetras(bool modo) const {
     int passo;
 
     inicio = (modo)? 0: TAM_TABULEIRO;
-    fim    = (modo)? TAM_TABULEIRO: 0;
+    fim    = (modo)? TAM_TABULEIRO: -1;
     passo  = (modo)? 1: -1;
 
-    cout << "              ";
+    (modo)? cout << "             ": cout << "         ";
     for (int i = inicio; i != fim; i+= passo)
     {
         cout << "  " << letras[i] << "  ";
@@ -246,7 +246,6 @@ bool Tabuleiro::validaMovSimples(){
 bool Tabuleiro::validaMovDama(){
 
     int  direcoes[4][2] = {{-1,-1},{-1,1},{1,-1},{1,1}};
-    bool inimigoCapturado = false;
     int  i_origem  = jo->getPosi_inicio();
     int  j_origem  = jo->getPosj_inicio();
     int  i_destino = jo->getI();
@@ -258,8 +257,6 @@ bool Tabuleiro::validaMovDama(){
     if(abs(delta_i) != abs(delta_j)) return false;
 
     if(!ehVazio(i_destino, j_destino)) return false;
-
-    int  distancia = abs(delta_i);
 
     int  direcao_enum = validaDirecao(delta_i, delta_j);
 
@@ -277,7 +274,6 @@ bool Tabuleiro::validaMovDama(){
         
         if (ehOponente(linha, coluna) && ehVazio(linha + di, coluna + dj))
         {
-            inimigoCapturado = true;
             pos_para_captura.push_back({linha, coluna});
             
         }else if(!ehOponente(linha, coluna) && !ehVazio(linha, coluna)){
@@ -415,9 +411,7 @@ bool Tabuleiro::validaCapturaJogada() const{
 }
 
 bool Tabuleiro::validaCapturaAll() const{
-
-    int     direcoes[4][2] = {{-1,-1},{-1,1},{1,-1},{1,1}};
-    int     dir_i, dir_j;
+    
     string  jogador_atual;
     (jo->getJogador() == PECAS_BRANCAS)? jogador_atual = POS_BRANCAS: jogador_atual = POS_PRETAS;
 
@@ -523,10 +517,8 @@ void Tabuleiro::alteraTabuleiro(){
 
 void Tabuleiro::ultimaJogada() const{
 
-    char letras[TAM_TABULEIRO] = {'A','B','C','D','E','F','G','H'};
-
     SINALIZA
-    cout << "                ultima jogada:  " << letras[jo->getPosj_inicio()] << jo->getPosi_inicio() << " -> " << letras[jo->getPosj_destino()] << jo->getPosi_destino() << endl;
+    cout << "                ultima jogada:  " << jo->getUltimaJogada() << endl;
     SINALIZA
 
 }

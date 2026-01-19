@@ -1,9 +1,12 @@
 #pragma once
 #include <iostream>
+#include <string>
 
 #define   TAM_TABULEIRO  8
 #define   PECAS_BRANCAS 'W'
 #define   PECAS_PRETAS  'B'
+
+using namespace std;
 
 class Jogada
 {
@@ -18,6 +21,7 @@ class Jogada
         bool    captura;
         int     finalpartida;
         bool    dama;
+        string  ultima_jogada;
 
     public:
         Jogada(/* args */);
@@ -55,5 +59,6 @@ class Jogada
         int  getPosi_destino() const;
         int  getPosj_destino() const;
 
-
+        void setUltimaJogada();
+        string getUltimaJogada();
 };

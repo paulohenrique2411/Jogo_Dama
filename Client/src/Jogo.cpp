@@ -82,15 +82,7 @@ while (true)
 
         if(ret == REINICIA){
             j->setFinalPartida(0);
-            tab->limpaTela();
-            if(minhavez){
-                msgJogadorVez();
-                tab->mostraTabuleiro();
-            }else{
-                msgJogadorVez(j->getJogador());
-                tab->mostraTabuleiro();
-            }
-            SINALIZA
+            tab->mostraJogada(JOGADOR, minhavez);
             continue;
         }else if(ret == PARA){
             return;
@@ -110,10 +102,7 @@ while (true)
                 continue;
             }else{
                 j->setCaptura(false);
-                tab->limpaTela();
-                msgJogadorVez();
-                tab->mostraTabuleiro();
-                tab->ultimaJogada();
+                tab->mostraJogada(JOGADOR, minhavez);
             }
             
         }else if(j->getCaptura()){
@@ -131,21 +120,13 @@ while (true)
 
         if(validaRetorno(j, tab, minhavez) == REINICIA){
             j->setFinalPartida(0);
-            tab->limpaTela();
-            if(minhavez){
-                msgJogadorVez();
-                tab->mostraTabuleiro();
-            }else{
-                msgJogadorVez(j->getJogador());
-                tab->mostraTabuleiro();
-            }
-            SINALIZA
+            tab->mostraJogada(JOGADOR, minhavez);
             continue;
         }else if(ret == PARA){
             return;
         }
 
-        COR_FUNDO;
+    COR_FUNDO;
 }
 
 
