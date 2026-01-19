@@ -99,7 +99,7 @@ class Tabuleiro : public Mensagem
 
         int validaDirecao(int pos_i, int pos_j) const;
 
-        bool validaMovTras(int direcao);
+        bool validaMovTras(int direcao) const;
 
         bool validaLimite(int i, int j) const;
         bool validaLimiteBusca(int busci, int buscj) const;

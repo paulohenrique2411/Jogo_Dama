@@ -319,7 +319,7 @@ int Tabuleiro::validaDirecao(int pos_i, int pos_j) const{
 
 }
 
-bool Tabuleiro::validaMovTras(int direcao){
+bool Tabuleiro::validaMovTras(int direcao) const{
 
     if(jo->getJogador() == PECAS_BRANCAS && (direcao == ESQUERDA_CIMA || direcao == DIREITA_CIMA) && jo->getSeqCap()){
         return true;
@@ -422,10 +422,10 @@ bool Tabuleiro::validaCapturaAll() const{
             for (int j = 0; j < TAM_TABULEIRO; j++)
             {
     
-                if(m_tabuleiro[i][j] == jogador_atual){
-                    return validaCapturaSimples(i, j);
-                }else if(jo->getDama()){
-                    return validaCapturaDama(i , j);
+                if(m_tabuleiro[i][j] == jogador_atual && validaCapturaSimples(i, j)){
+                    return true;
+                }else if(jo->getDama() && validaCapturaDama(i , j)){
+                    return true;
                 }
 
             }
@@ -442,7 +442,9 @@ bool Tabuleiro::validaCapturaSimples(int i,int j) const{
 
     for (auto di : direcoes)
     {
-        if(!validaDirecao(di[0], di[1])) continue;
+        int direcao = validaDirecao(di[0], di[1]);
+        
+        if(!validaMovTras(direcao)) continue;
 
         int dir_i = di[0];
         int dir_j = di[1];
