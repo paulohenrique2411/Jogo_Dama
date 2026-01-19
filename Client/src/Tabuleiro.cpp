@@ -224,6 +224,8 @@ bool Tabuleiro::validaMovSimples(){
         return validaMovTras(direcao_enum);
     }else if(distancia == 2){
 
+        if(!validaMovTras(direcao_enum)) return false;
+
         int i_meio = i_origem + (delta_i / 2);
         int j_meio = j_origem + (delta_j / 2);
 
@@ -235,7 +237,7 @@ bool Tabuleiro::validaMovSimples(){
 
             jo->setCaptura(true);
 
-            return validaMovTras(direcao_enum);
+            return true;
         }
 
     }
