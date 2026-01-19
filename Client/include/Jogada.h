@@ -19,6 +19,7 @@ class Jogada
         int     posi_destino;
         int     posj_destino;
         bool    captura;
+        bool    seqCap;
         int     finalpartida;
         bool    dama;
         string  ultima_jogada;
@@ -39,6 +40,9 @@ class Jogada
 
         bool getCaptura();
         void setCaptura(bool captura);
+
+        bool getSeqCap();
+        void setSeqCap(bool sequencia);
 
         void setDama(bool valor);
         bool getDama();

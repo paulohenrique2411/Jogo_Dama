@@ -34,6 +34,7 @@ void Movimentacao::selecionarPosicao(){
 
     modo = (j->getJogador() == PECAS_PRETAS)? NORMAL : INVERTIDO;
 
+    j->setCaptura(false);
 
     if(modo){
         j->setI(TAM_TABULEIRO-1);
@@ -124,6 +125,7 @@ void Movimentacao::selecionarPosicao(){
 
                     if(j->getCaptura() && tab->validaCapturaJogada()){
                         tab->mostraJogada(M_CAPTURA);
+                        j->setSeqCap(true);
                         c->send_jogada(*j);
                         continue;
                     }else{

@@ -142,3 +142,12 @@ void Jogada::setUltimaJogada(){
 string Jogada::getUltimaJogada(){
     return ultima_jogada;
 }
+
+
+bool Jogada::getSeqCap(){
+    return seqCap;
+}
+
+void Jogada::setSeqCap(bool sequencia){
+    seqCap = sequencia;
+}

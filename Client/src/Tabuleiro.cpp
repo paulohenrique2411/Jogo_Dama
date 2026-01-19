@@ -319,9 +319,9 @@ int Tabuleiro::validaDirecao(int pos_i, int pos_j) const{
 
 bool Tabuleiro::validaMovTras(int direcao){
 
-    if(jo->getJogador() == PECAS_BRANCAS && (direcao == ESQUERDA_CIMA || direcao == DIREITA_CIMA) && jo->getCaptura()){
+    if(jo->getJogador() == PECAS_BRANCAS && (direcao == ESQUERDA_CIMA || direcao == DIREITA_CIMA) && jo->getSeqCap()){
         return true;
-    }else if( jo->getJogador() == PECAS_PRETAS && (direcao == ESQUERDA_BAIXO || direcao == DIREITA_BAIXO) && jo->getCaptura()){
+    }else if( jo->getJogador() == PECAS_PRETAS && (direcao == ESQUERDA_BAIXO || direcao == DIREITA_BAIXO) && jo->getSeqCap()){
         return true;
     }else if(jo->getJogador() == PECAS_BRANCAS && (direcao == ESQUERDA_BAIXO || direcao == DIREITA_BAIXO)){
         return true;
@@ -450,8 +450,6 @@ bool Tabuleiro::validaCapturaSimples(int i,int j) const{
             if( ehOponente(dir_i + i , dir_j + j) && ehVazio(dir_i * LIMITE_SIMPLES + i, dir_j * LIMITE_SIMPLES + j)){
                     return true;
             }
-        }else{
-            break;
         }
     }
     

@@ -98,9 +98,11 @@ while (true)
 
         if(j->getCaptura() && tab->validaCapturaJogada()){
                 tab->mostraJogada(M_CAPTURA, minhavez);
+                j->setSeqCap(true);
                 minhavez = false;
                 continue;
             }else{
+                j->setSeqCap(false);
                 j->setCaptura(false);
                 tab->mostraJogada(JOGADOR, minhavez);
             }
