@@ -22,7 +22,6 @@ private:
     shared_ptr <Tabuleiro>   tab;
     shared_ptr <Jogada>      j;
     shared_ptr <Conexao>     c;
-
 public:
     Movimentacao(shared_ptr <Tabuleiro> tab, shared_ptr <Jogada> j, shared_ptr <Conexao> c);
     ~Movimentacao();

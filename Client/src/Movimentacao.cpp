@@ -4,7 +4,6 @@ struct termios Movimentacao::orig_termios;
 
 Movimentacao::Movimentacao(shared_ptr <Tabuleiro> tab, shared_ptr <Jogada> j,shared_ptr <Conexao> c): tab(tab), j(j), c(c)
 {
-
 }
 Movimentacao::~Movimentacao(){
     desativaModoRaw();
@@ -101,10 +100,7 @@ void Movimentacao::selecionarPosicao(){
             }else if (tecla == ENTER)
             {
                 desativaModoRaw();
-                
-                tab->verificarDama();
-                
-
+            
                 if(tab->validaCapturaAll()) j->setCaptura(true);
 
                  if(!pos_selecionada && tab->validaJogada_ini()){
@@ -115,7 +111,8 @@ void Movimentacao::selecionarPosicao(){
                  }else if(pos_selecionada && tab->validaJogada_des()){
                     j->setIdestino(j->getI());
                     j->setJdestino(j->getJ());             
-                    tab->alteraTabuleiro();  
+                    tab->alteraTabuleiro();    
+
                     pos_selecionada = false;
 
                     if(tab->verificaVitoria()){
@@ -123,23 +120,31 @@ void Movimentacao::selecionarPosicao(){
                     c->send_jogada(*j);
                     }
 
+                    if(j->getCaptura()) j->setSeqCap(true);
+
                     if(j->getCaptura() && tab->validaCapturaJogada()){
                         tab->mostraJogada(M_CAPTURA);
-                        j->setSeqCap(true);
+                        j->setUltimaJogada();
                         c->send_jogada(*j);
+                        j->setInicio(j->getI());
+                        j->setJnicio(j->getJ());
+                        pos_selecionada = true;
                         continue;
                     }else{
                         tab->mostraJogada(JOGADOR, false);
+                        j->setUltimaJogada();
                         j->setCaptura(false);
                         c->send_jogada(*j);
                     }
                  }else if(j->getCaptura()){
                     tab->mostraJogada(M_CAPTURA_NV);
                     pos_selecionada = false;
+                    c->send_jogada(*j);
                     continue;
                  }else{
                     tab->mostraJogada(M_NOVAMENTE);
                     pos_selecionada = false;
+                    c->send_jogada(*j);
                     continue;
                 }
 

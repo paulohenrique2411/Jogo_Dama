@@ -15,7 +15,7 @@ const string    Tabuleiro::RESETA_COR      = "\033[0m";
 Tabuleiro::Tabuleiro(shared_ptr <Jogada> jo): jo(jo){
     qntde_pecas_brancas = QNTDE_PECAS;
     qntde_pecas_pretas = QNTDE_PECAS;
-
+    player_principal = jo->getJogador();
     criaTabuleiro();
 }
 
@@ -102,7 +102,7 @@ void Tabuleiro::imprimirPecas(int i, int j, const Matriz& tabuleiro) const{
 
 void Tabuleiro::mostraTabuleiro() const{
 
-    int tipo = (jo->getJogador() == PECAS_BRANCAS)? INVERTIDO: NORMAL;
+    int tipo = (player_principal== PECAS_BRANCAS)? INVERTIDO: NORMAL;
 
    int inicio = (tipo)? 0 : TAM_TABULEIRO - 1;
    int fim    = (tipo)? TAM_TABULEIRO: -1;
@@ -297,6 +297,8 @@ bool Tabuleiro::validaMovDama(){
     
     }
 
+    jo->setCaptura(true);
+
     return true;
 
 }
@@ -414,8 +416,9 @@ bool Tabuleiro::validaCapturaJogada() const{
 
 bool Tabuleiro::validaCapturaAll() const{
     
-    string  jogador_atual;
+    string  jogador_atual, dama_atual;
     (jo->getJogador() == PECAS_BRANCAS)? jogador_atual = POS_BRANCAS: jogador_atual = POS_PRETAS;
+    (jo->getJogador() == PECAS_BRANCAS)? dama_atual = DAMAS_BRANCAS: dama_atual = DAMAS_PRETAS;
 
     for (int i = 0; i < TAM_TABULEIRO; i++)
         {
@@ -424,7 +427,7 @@ bool Tabuleiro::validaCapturaAll() const{
     
                 if(m_tabuleiro[i][j] == jogador_atual && validaCapturaSimples(i, j)){
                     return true;
-                }else if(jo->getDama() && validaCapturaDama(i , j)){
+                }else if(m_tabuleiro[i][j] ==  dama_atual && validaCapturaDama(i , j)){
                     return true;
                 }
 
@@ -451,7 +454,7 @@ bool Tabuleiro::validaCapturaSimples(int i,int j) const{
 
         if(validaLimite( i + dir_i * LIMITE_SIMPLES , j + dir_j * LIMITE_SIMPLES)){
 
-            if( ehOponente(dir_i + i , dir_j + j) && ehVazio(dir_i * LIMITE_SIMPLES + i, dir_j * LIMITE_SIMPLES + j)){
+            if( ehOponente(dir_i + i , dir_j + j) && ehVazio((dir_i * LIMITE_SIMPLES) + i, (dir_j * LIMITE_SIMPLES) + j)){
                     return true;
             }
         }
@@ -471,12 +474,12 @@ bool Tabuleiro::validaCapturaDama(int i , int j) const{
 
         bool inimigoEncontrado = false;
 
-        for (int k = 0; k < TAM_TABULEIRO; k++)
+        for (int k = 1; k < TAM_TABULEIRO; k++)
         {
             int linha = i + (di * k);
             int coluna = j + (dj * k);
 
-            if (validaLimite(linha, coluna)) break;
+            if (!validaLimite(linha, coluna)) break;
 
             if(!inimigoEncontrado){
                 if (ehOponente(linha, coluna))
@@ -514,6 +517,8 @@ void Tabuleiro::alteraTabuleiro(){
         m_tabuleiro[jo->getPosi_inicio()][jo->getPosj_inicio()] = POS_VAZIO;
         m_tabuleiro[jo->getPosi_destino()][jo->getPosj_destino()] = peca_dama;
     }
+
+    verificarDama();
     
 }
 
@@ -587,13 +592,13 @@ void Tabuleiro::mostraJogada(int opcao, bool vez){
     
     switch (opcao)
     {
-    case M_CAPTURA:    msgCaptura(jo->getJogador());                           break;
+    case M_CAPTURA: (vez)? msgCapturaNovamente() : msgCaptura(jo->getJogador());                           break;
     
     case JOGADOR:  (vez)?  msgJogadorVez(): msgJogadorVez(jo->getJogador());   break;
     
-    case M_CAPTURA_NV: msgCapturarNv(jo->getJogador());                        break;
+    case M_CAPTURA_NV: (vez)? msgCapturarNv() : msgCapturarNv(jo->getJogador());                        break;
     
-    case M_NOVAMENTE:  msgJogadaInv(jo->getJogador());                          break;
+    case M_NOVAMENTE:  (vez)? msgJogadaInv() : msgJogadaInv(jo->getJogador());                          break;
     default:
         break;
     }

@@ -38,6 +38,7 @@ public:
 
     void msgCapturarNv(const char& jogador);
     void msgCapturarNv();
+    void msgCapturaNovamente();
 
     void msgJogadorVez(const char& jogador);
     void msgJogadorVez();

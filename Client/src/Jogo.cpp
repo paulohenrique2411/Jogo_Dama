@@ -56,6 +56,8 @@ void Jogo::inicioJogo(){
 void Jogo::fluxoJogo(){
 
 shared_ptr <Jogada>     j(new Jogada);
+j->setJogador(jo.m_pecas);
+
 shared_ptr <Tabuleiro>  tab(new Tabuleiro(j));
 bool                minhavez;
 string              mensagem;
@@ -63,7 +65,8 @@ int                 ret = {};
 
 minhavez = (jo.m_pecas == PECAS_BRANCAS)? true : false;
 
-j->setJogador(jo.m_pecas);
+tab->alterateste(2,0,Tabuleiro::DAMAS_BRANCAS);
+tab->alterateste(6,4,Tabuleiro::POS_VAZIO);
 
 Movimentacao mov(tab, j, c);
 
@@ -88,18 +91,17 @@ while (true)
             return;
         }
 
-        tab->verificarDama();
-
         if(tab->validaCapturaAll()) j->setCaptura(true);
 
         if(tab->validaJogada_des()){
 
         tab->alteraTabuleiro();
 
+        if(j->getCaptura()) j->setSeqCap(true);
+
         if(j->getCaptura() && tab->validaCapturaJogada()){
-                tab->mostraJogada(M_CAPTURA, minhavez);
-                j->setSeqCap(true);
                 minhavez = false;
+                tab->mostraJogada(M_CAPTURA, minhavez);
                 continue;
             }else{
                 j->setSeqCap(false);

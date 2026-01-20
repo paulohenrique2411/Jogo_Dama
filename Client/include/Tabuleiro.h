@@ -119,6 +119,7 @@ class Tabuleiro : public Mensagem
         Matriz m_tabuleiro;
         int qntde_pecas_pretas;
         int qntde_pecas_brancas;
+        char player_principal;
         shared_ptr <Jogada> jo;
 
 
