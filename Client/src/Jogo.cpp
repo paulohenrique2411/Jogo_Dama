@@ -65,9 +65,6 @@ int                 ret = {};
 
 minhavez = (jo.m_pecas == PECAS_BRANCAS)? true : false;
 
-tab->alterateste(2,0,Tabuleiro::DAMAS_BRANCAS);
-tab->alterateste(6,4,Tabuleiro::POS_VAZIO);
-
 Movimentacao mov(tab, j, c);
 
 tab->mostraJogada(JOGADOR, minhavez);
