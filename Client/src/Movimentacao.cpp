@@ -15,7 +15,6 @@ void Movimentacao::desativaModoRaw(){
 
 void Movimentacao::ativaModoRaw(){
     tcgetattr(STDIN_FILENO, &orig_termios);
-    atexit(desativaModoRaw);
 
     struct termios raw = orig_termios;
     
@@ -160,6 +159,7 @@ void Movimentacao::selecionarPosicao(){
                 
                 break;
             }
+            desativaModoRaw();
 
         }
         
