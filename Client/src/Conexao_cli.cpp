@@ -37,34 +37,93 @@ void Conexao::iniciaConexao(){
 
 
 
-bool Conexao::send_msg( string mensagem){
+bool Conexao::send_msg( const string &message)
+{
+    uint16_t len = message.size();
+    uint16_t len_net = htons(len);
 
-    int ret = send(m_socket_servidor,mensagem.c_str(), mensagem.length(),0);
+    ssize_t sent = send(m_socket_servidor, &len_net, sizeof(len_net), MSG_NOSIGNAL);
 
-    if(ret < 0){
-        cout << "[ERROR] Falha ao enviar mensagem para o Servidor" << endl;
-        close(m_socket_servidor);
+    if(sent == -1){
+        cout << "[ERROR] Erro no send do tamanho (errno: " << strerror(errno) << endl;
         return false;
     }
-    
+
+    if(sent != sizeof(len_net)){
+        cout << "[ERROR] Erro: send do tamanho enviou" << sent <<" de " << sizeof(len_net) << "bytes\n";
+        return false;
+    }
+
+    sent = send(m_socket_servidor, message.c_str(), len, MSG_NOSIGNAL);
+
+    if(sent == -1){
+        cout << "[ERROR] Erro no send da mensagem (errno:" << strerror(errno) << endl;
+        return false;
+    }
+
+    if (sent != (ssize_t)len)
+    {
+        cout << "[ERROR] Erro: send da mensagem enviou " << sent << " de " << len << "bytes\n";
+        return false;
+    }
+
+    int optval = 1;
+    socklen_t optlen = sizeof(optval);
+    if (setsockopt(m_socket_servidor, IPPROTO_TCP, TCP_NODELAY, &optval, optlen) == -1) {
+        cout << "[Warning] Não foi possível setar TCP_NODELAY \n";
+    }
+
     return true;
 }
 
-bool Conexao::receive_msg( string& mensagem){
 
+bool Conexao::receive_msg(string &out_message)
+{
+    uint16_t len_net;
+    if (!read_n_bytes(&len_net, sizeof(len_net)))
+    {
+        return false;
+    }
+    uint16_t len = ntohs(len_net);
+    if (len == 0 || len > 1024)
+        return false;
 
-    char buffer[256] = {};
+    char buffer[1025] = {0};
 
-    int bytes = recv(m_socket_servidor, buffer, sizeof(buffer) - 1, 0);
-
-    if(bytes <= 0){
-        cout << "[ERROR] falha ao receber a mensagem do Servidor..." << endl;
-        close(m_socket_servidor);
+        if (!read_n_bytes(buffer, len))
+    {
         return false;
     }
 
-    mensagem = string(buffer);
+    out_message = string(buffer, len);
 
+    return true;
+}
+
+bool Conexao::read_n_bytes( void *buffer, size_t n)
+{
+    size_t total = 0;
+    ssize_t bytes;
+    while (total < n)
+    {
+        bytes = recv(m_socket_servidor, (char *)buffer + total, n - total, MSG_DONTWAIT);
+        if (bytes == 0)
+        {
+            return false;
+        }
+        else if(bytes < 0)
+        {
+            if(errno == EAGAIN || errno == EWOULDBLOCK)
+            {
+                continue;
+            }
+            else if(errno == EINTR)
+            {
+                return false;
+            }
+        }
+        total += bytes;
+    }
     return true;
 }
 

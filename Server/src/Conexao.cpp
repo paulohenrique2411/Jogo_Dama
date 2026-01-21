@@ -50,37 +50,100 @@ int Conexao::novaConexao(){
 }
 
 
-bool Conexao::send_msg(int socket, string mensagem){    
+bool Conexao::send_msg(int sockfd, const string &message)
+{
+    uint16_t len = message.size();
+    uint16_t len_net = htons(len);
 
-    if(send(socket,mensagem.c_str(), mensagem.length(),0) < 0){
-        cout << "[ERROR] Falha ao enviar mensagem para o socket " << socket << endl;
-        fecharConexoes();
-        return false;
-    }
-    
-    cout << "Mensagem enviada para o socket " << socket << " :" << mensagem << endl;
-    
-    return true;
-}
+    ssize_t sent = send(sockfd, &len_net, sizeof(len_net), MSG_NOSIGNAL);
 
-bool Conexao::receive_msg(int socket, string& mensagem){
-
-    char buffer[256] = {};
-
-    int bytes = recv(socket, buffer, sizeof(buffer) - 1, 0);
-
-    if(bytes <= 0){
-        cout << "[ERROR] falha ao receber a mensagem do jogador do socket " << socket << endl;
-        fecharConexoes();
+    if(sent == -1){
+        cout << "[ERROR] Erro no send do tamanho (errno: " << strerror(errno) << endl;
         return false;
     }
 
-    mensagem = string(buffer);
+    if(sent != sizeof(len_net)){
+        cout << "[ERROR] Erro: send do tamanho enviou" << sent <<" de " << sizeof(len_net) << "bytes\n";
+        return false;
+    }
 
-    cout << "Mensagem recebida do socket " << socket << " :" << mensagem << endl;
+    sent = send(sockfd, message.c_str(), len, MSG_NOSIGNAL);
+
+    cout << "[INFO] Mensagem enviada do socket: " << sockfd << " - " << message << endl;
+
+    if(sent == -1){
+        cout << "[ERROR] Erro no send da mensagem (errno:" << strerror(errno) << endl;
+        return false;
+    }
+
+    if (sent != (ssize_t)len)
+    {
+        cout << "[ERROR] Erro: send da mensagem enviou " << sent << " de " << len << "bytes\n";
+        return false;
+    }
+
+    int optval = 1;
+    socklen_t optlen = sizeof(optval);
+    if (setsockopt(sockfd, IPPROTO_TCP, TCP_NODELAY, &optval, optlen) == -1) {
+        cout << "[Warning] Não foi possível setar TCP_NODELAY \n";
+    }
 
     return true;
 }
+
+
+bool Conexao::receive_msg(int sockfd, string &out_message)
+{
+    uint16_t len_net;
+    if (!read_n_bytes(sockfd, &len_net, sizeof(len_net)))
+    {
+        return false;
+    }
+    uint16_t len = ntohs(len_net);
+    if (len == 0 || len > 1024)
+        return false;
+
+    char buffer[1025] = {0};
+
+        if (!read_n_bytes(sockfd, buffer, len))
+    {
+        return false;
+    }
+
+    out_message = string(buffer, len);
+
+    cout << "[INFO] Mensagem recebida do socket: " << sockfd << " - " << out_message << endl;
+
+    return true;
+}
+
+bool Conexao::read_n_bytes(int sockfd, void *buffer, size_t n)
+{
+    size_t total = 0;
+    ssize_t bytes;
+    while (total < n)
+    {
+        bytes = recv(sockfd, (char *)buffer + total, n - total, MSG_DONTWAIT);
+        if (bytes == 0)
+        {
+            return false;
+        }
+        else if(bytes < 0)
+        {
+            if(errno == EAGAIN || errno == EWOULDBLOCK)
+            {
+                continue;
+            }
+            else if(errno == EINTR)
+            {
+                return false;
+            }
+        }
+        total += bytes;
+    }
+    return true;
+}
+
 
 void Conexao::fecharConexoes(){
 
@@ -130,8 +193,6 @@ void Conexao::loopJogo(){
 
     while (true)
     {
-        string mensagem;
-
         fd_set fd_temp = fd;
 
         int atividade = select(fd_max + 1, &fd_temp, NULL, NULL, NULL);
@@ -148,6 +209,7 @@ void Conexao::loopJogo(){
 
             if(FD_ISSET(socket, &fd_temp)){
                 cout << "verificando mensagem recebida " << endl;
+                string mensagem;
 
                 if(!receive_msg(socket, mensagem)){
                     reconexao(fd);

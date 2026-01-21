@@ -15,6 +15,7 @@ const string    Tabuleiro::RESETA_COR      = "\033[0m";
 Tabuleiro::Tabuleiro(shared_ptr <Jogada> jo): jo(jo){
     qntde_pecas_brancas = QNTDE_PECAS;
     qntde_pecas_pretas = QNTDE_PECAS;
+
     player_principal = jo->getJogador();
     criaTabuleiro();
 }
@@ -294,10 +295,10 @@ bool Tabuleiro::validaMovDama(){
             m_tabuleiro[i][j] = POS_VAZIO;
             (jo->getJogador() == PECAS_BRANCAS)? qntde_pecas_pretas--: qntde_pecas_brancas--;
         }
-    
+        jo->setCaptura(true);
     }
 
-    jo->setCaptura(true);
+    
 
     return true;
 

@@ -141,6 +141,9 @@ bool Jogo::finalPartida(int tipo, shared_ptr <Tabuleiro> tab){
 
     string retorno;
 
+    cin.clear();
+    cin.ignore(10000, '\n');
+
     system("clear");
 
     switch (tipo)

@@ -117,6 +117,7 @@ void Movimentacao::selecionarPosicao(){
                     if(tab->verificaVitoria()){
                     j->setFinalPartida(VITORIA);
                     c->send_jogada(*j);
+                    return;
                     }
 
                     if(j->getCaptura()) j->setSeqCap(true);

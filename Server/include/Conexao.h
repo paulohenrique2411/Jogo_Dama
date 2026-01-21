@@ -2,6 +2,7 @@
 #include <iostream>
 #include <sys/socket.h>
 #include <netinet/in.h>
+#include <netinet/tcp.h>
 #include <arpa/inet.h>
 #include <poll.h>
 #include <vector>
@@ -43,8 +44,9 @@ public:
     Conexao(/* args */);
     ~Conexao();
 
-    bool send_msg(int socket, string mensagem);
+    bool send_msg(int socket,const string& mensagem);
     bool receive_msg(int socket, string& mensagem);
+    bool read_n_bytes(int sockfd, void *buffer, size_t n);
 
     void loopJogo();
 
